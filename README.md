@@ -81,3 +81,4 @@ El inicio se divide en siete secciones reutilizables y un selector informativo. 
 
 Cambios, referencias, componentes y pendientes: [rediseño premium](docs/research/premium-home.md). Eventos nuevos: `hero_cta_click`, `product_finder_select`, `contact_intent_click`. Se mantiene la identidad de **Consultor independiente**, en singular.
 # compraimmunocal
+# compraimmunocal
