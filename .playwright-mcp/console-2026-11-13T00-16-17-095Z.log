@@ -1,6 +1,0 @@
-[ 5764890ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4321/@vite/client:1599
-[ 7728511ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/analytics/CookieConsent.astro?astro&type=style&index=0&lang.css:1
-[ 7728511ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/images/science-concept.webp:1
-[ 7728511ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/analytics/CookieConsent.astro?astro&type=script&index=0&lang.ts:1
-[ 7728512ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/analytics/AnalyticsScripts.astro?astro&type=script&index=0&lang.ts:1
-[ 7728512ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/layouts/EditorialLayout.astro?astro&type=script&index=0&lang.ts:1

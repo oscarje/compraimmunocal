@@ -28,6 +28,8 @@ test('every product has original art and related products that resolve to real r
       ),
     );
     assert.ok(image.size < 400_000, `${slug}: editorial image exceeds 400 kB`);
+    // These galleries show full scenes without a separate pack background.
+    if (['immunocal-original', 'immunocal-platinum'].includes(slug)) continue;
     const campaign = await stat(
       new URL(
         `../src/assets/product-campaign/${creative.image}-v2.webp`,

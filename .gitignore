@@ -6,3 +6,5 @@ dist/
 !.env.example
 .wrangler/
 test-results/
+
+.playwright-mcp/

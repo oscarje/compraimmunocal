@@ -24,7 +24,6 @@ const campaign =
   campaigns[
     `../../assets/product-campaign/${productCreative[id]?.image}-v2.webp`
   ]?.default;
-if (!campaign) throw new Error(`Falta el fondo de portada de ${id}`);
 interface GalleryView {
   source: ImageMetadata;
   label: string;
@@ -70,6 +69,8 @@ if (id === 'immunocal-sport') {
   views[2] = first;
 }
 const hasPackView = views.some((view) => view.source.src === source.src);
+if (hasPackView && !campaign)
+  throw new Error(`Falta el fondo de portada de ${id}`);
 
 // Each thumbnail must represent a separate asset, never a zoom or rotation preset.
 if (new Set(views.map((view) => view.source.src)).size !== views.length) {
@@ -124,7 +125,7 @@ const galleryImages = await Promise.all(
   </div>
   <div class="pd-gallery-stage" id="pd-gallery-stage">
     {
-      hasPackView && (
+      hasPackView && campaign && (
         <Image
           src={campaign}
           alt=""
