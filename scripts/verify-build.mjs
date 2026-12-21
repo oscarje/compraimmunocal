@@ -82,7 +82,6 @@ for (const file of pages) {
   )
     assert.match(html, /noindex, (?:follow|nofollow)/);
   if (process.env.PUBLIC_COMMERCIAL_AUTHORIZED !== 'true') {
-    assert.doesNotMatch(html, /href="https:\/\/wa.me\//);
     assert.doesNotMatch(
       html,
       /href="https:\/\/www.immunotec.com\/es-PE\/consultores/,
@@ -230,13 +229,12 @@ for (const file of pages.filter((p) =>
     /"@type":"(?:Offer|Review|AggregateRating)"|Comprar ahora|Añadir al carrito/,
     `${file}: consultation only`,
   );
-  if (process.env.PUBLIC_WHATSAPP_ENABLED === 'true') {
-    assert.match(
-      html,
-      /data-source-section="product_hero"/,
-      `${file}: contextual consultation CTA`,
-    );
-  }
+  assert.match(html, /href="https:\/\/wa\.me\/51943205979\?/);
+  assert.match(
+    html,
+    /data-source-section="product_hero"/,
+    `${file}: contextual consultation CTA`,
+  );
 }
 console.log(
   'Current design: restored carousel, Original/Platinum/Sport featured, visible ingredients, consultation-only product pages.',

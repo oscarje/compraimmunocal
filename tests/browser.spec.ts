@@ -69,12 +69,12 @@ test('nonessential tags are blocked until category consent and revoked independe
   ]);
   expect(requests).toHaveLength(1);
 });
-test('disabled commercial configuration exposes no WhatsApp links or lead forms', async ({
-  page,
-}) => {
+test('WhatsApp links reach Hilda without lead forms', async ({ page }) => {
   for (const path of ['/oportunidad-de-negocio/', '/productos/']) {
     await page.goto(path);
-    await expect(page.locator('a[href^="https://wa.me/"]')).toHaveCount(0);
+    await expect(
+      page.locator('a[href^="https://wa.me/51943205979?"]').first(),
+    ).toBeVisible();
     await expect(page.locator('input[name="phone"]')).toHaveCount(0);
   }
 });

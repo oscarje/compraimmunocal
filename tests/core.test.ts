@@ -8,29 +8,10 @@ import {
 } from '../src/lib/analytics/core.ts';
 import { whatsappUrl, officialUrl } from '../src/lib/helpers/contact.ts';
 import { onRequest } from '../functions/api/leads.ts';
-const config = {
-  commercial: true,
-  whatsapp: true,
-  privacyApproved: true,
-  phone: '+51 999 123 456',
-  consultant: 'Consultor de prueba',
-};
-test('WhatsApp requires every approval and a verified identity', () => {
-  for (const key of ['commercial', 'whatsapp', 'privacyApproved'] as const)
-    assert.equal(whatsappUrl({ ...config, [key]: false }), null);
-  assert.equal(whatsappUrl({ ...config, consultant: '' }), null);
-  for (const phone of [
-    '',
-    '51999',
-    '51999123456?text=attack',
-    '+1 999 123 4567',
-  ])
-    assert.equal(whatsappUrl({ ...config, phone }), null);
-});
 test('WhatsApp URL safely encodes product text and never takes visitor details', () => {
-  const url = new URL(whatsappUrl(config, 'Immunocal Platinum & Original')!);
+  const url = new URL(whatsappUrl('Immunocal Platinum & Original'));
   assert.equal(url.hostname, 'wa.me');
-  assert.equal(url.pathname, '/51999123456');
+  assert.equal(url.pathname, '/51943205979');
   assert.match(url.searchParams.get('text')!, /Platinum & Original/);
   assert.equal([...url.searchParams.keys()].length, 1);
 });
@@ -87,14 +68,6 @@ test('lead endpoint always fails closed and does not fake a submission', async (
   assert.equal(response.status, 503);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
   assert.match((await response.json()).error, /no habilitada/);
-});
-
-test('recruitment contact uses the requested informational message with no invented URL', () => {
-  const url = new URL(whatsappUrl(config)!);
-  assert.equal(
-    url.searchParams.get('text'),
-    'Hola, me interesa conocer la oportunidad de negocio como consultor independiente de Immunotec. ¿Podrían brindarme información sobre cómo empezar, los beneficios y los requisitos?',
-  );
 });
 
 test('referrers retain acquisition origin while stripping queries and private paths', async () => {

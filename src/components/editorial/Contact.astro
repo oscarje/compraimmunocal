@@ -1,5 +1,4 @@
 ---
-import { site } from '../../config/site';
 import { whatsappUrl } from '../../lib/helpers/contact';
 interface Props {
   product?: string;
@@ -18,7 +17,6 @@ const {
   section = 'content',
   secondary = false,
 } = Astro.props;
-const base = whatsappUrl(site, product || 'productos Immunocal');
 const defaultMessage =
   intent === 'opportunity'
     ? 'Hola, vi la oportunidad de crecimiento y quiero saber cómo funciona la actividad de consultor independiente.'
@@ -28,32 +26,22 @@ const defaultMessage =
         ? `Hola, vi ${product} en su página. Quiero consultar el precio vigente, la disponibilidad y cómo puedo recibirlo.`
         : 'Hola, llegué desde su página y quisiera conocer los productos Immunocal y cómo consultar sus presentaciones.';
 const message = Astro.props.message || defaultMessage;
-const url = base
-  ? `${base.split('?')[0]}?text=${encodeURIComponent(message)}`
-  : null;
+const url = whatsappUrl(message);
 ---
 
-{
-  url ? (
-    <a
-      class:list={['e-button', { secondary }]}
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-event="whatsapp_click"
-      data-product-id={slug}
-      data-product-slug={slug}
-      data-placement={section}
-      data-source-section={section}
-      data-intent={intent === 'opportunity' ? 'opportunity' : 'product'}
-      data-contact-type={intent === 'opportunity' ? 'recruitment' : 'product'}
-    >
-      {label}
-      <span aria-hidden="true">↗</span>
-    </a>
-  ) : (
-    <span class="e-contact-pending">
-      El contacto por WhatsApp estará disponible pronto.
-    </span>
-  )
-}
+<a
+  class:list={['e-button', { secondary }]}
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-event="whatsapp_click"
+  data-product-id={slug}
+  data-product-slug={slug}
+  data-placement={section}
+  data-source-section={section}
+  data-intent={intent === 'opportunity' ? 'opportunity' : 'product'}
+  data-contact-type={intent === 'opportunity' ? 'recruitment' : 'product'}
+>
+  {label}
+  <span aria-hidden="true">↗</span>
+</a>

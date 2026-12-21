@@ -12,9 +12,7 @@ export const site = {
   indexing:
     on(import.meta.env.PUBLIC_COMMERCIAL_AUTHORIZED) &&
     on(import.meta.env.PUBLIC_INDEXING_ENABLED),
-  whatsapp: on(import.meta.env.PUBLIC_WHATSAPP_ENABLED),
-  phone: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '',
-  consultant: import.meta.env.PUBLIC_CONSULTANT_NAME || '',
+  consultant: 'Hilda España',
   officialStore: on(import.meta.env.PUBLIC_OFFICIAL_STORE_ENABLED),
   officialUrl: import.meta.env.PUBLIC_OFFICIAL_CONSULTANT_URL || '',
   leads: on(import.meta.env.PUBLIC_LEAD_FORM_ENABLED),
