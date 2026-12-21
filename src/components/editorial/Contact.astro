@@ -1,0 +1,59 @@
+---
+import { site } from '../../config/site';
+import { whatsappUrl } from '../../lib/helpers/contact';
+interface Props {
+  product?: string;
+  message?: string;
+  slug?: string;
+  intent?: 'product' | 'opportunity' | 'science';
+  label?: string;
+  section?: string;
+  secondary?: boolean;
+}
+const {
+  product,
+  slug = 'general',
+  intent = 'product',
+  label = 'Consultar por WhatsApp',
+  section = 'content',
+  secondary = false,
+} = Astro.props;
+const base = whatsappUrl(site, product || 'productos Immunocal');
+const defaultMessage =
+  intent === 'opportunity'
+    ? 'Hola, vi la oportunidad de crecimiento y quiero saber cómo funciona la actividad de consultor independiente.'
+    : intent === 'science'
+      ? 'Hola, leí la información sobre Immunocal y glutatión. Me gustaría aclarar unas dudas.'
+      : product
+        ? `Hola, vi ${product} en su página. Quiero consultar el precio vigente, la disponibilidad y cómo puedo recibirlo.`
+        : 'Hola, llegué desde su página y quisiera conocer los productos Immunocal y cómo consultar sus presentaciones.';
+const message = Astro.props.message || defaultMessage;
+const url = base
+  ? `${base.split('?')[0]}?text=${encodeURIComponent(message)}`
+  : null;
+---
+
+{
+  url ? (
+    <a
+      class:list={['e-button', { secondary }]}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-event="whatsapp_click"
+      data-product-id={slug}
+      data-product-slug={slug}
+      data-placement={section}
+      data-source-section={section}
+      data-intent={intent === 'opportunity' ? 'opportunity' : 'product'}
+      data-contact-type={intent === 'opportunity' ? 'recruitment' : 'product'}
+    >
+      {label}
+      <span aria-hidden="true">↗</span>
+    </a>
+  ) : (
+    <span class="e-contact-pending">
+      El contacto por WhatsApp estará disponible pronto.
+    </span>
+  )
+}

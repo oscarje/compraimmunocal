@@ -1,0 +1,464 @@
+---
+import { Image } from 'astro:assets';
+import SciencePeople from '../../components/science/SciencePeople.astro';
+import {
+  ShieldCheck,
+  RefreshCw,
+  HeartPulse,
+  Waves,
+  ArrowUpRight,
+  Leaf,
+  Microscope,
+  FlaskConical,
+} from 'lucide-astro';
+import cellular from '../../../public/images/ciencia/celula-transparente.webp';
+import Layout from '../../layouts/EditorialLayout.astro';
+import VideoSection from '../../components/media/VideoSection.astro';
+import original from '../../assets/products/immunocal-azul.webp';
+import '../../styles/science.css';
+const patentList = 'https://cdn.immunotec.com/docs/study/meetourpatents-es.pdf';
+
+// Short, source-linked summaries keep each result tied to the population or model studied.
+const papers = [
+  {
+    year: '2003',
+    title: 'Más glutatión en las células estudiadas',
+    summary:
+      'En un estudio con 21 personas con fibrosis quística, el grupo que recibió Immunocal durante tres meses presentó un aumento del 46,6 % en los niveles de glutatión de sus linfocitos respecto al inicio del estudio, siendo estos un tipo de célula del sistema inmunitario.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/15463873/',
+  },
+  {
+    year: '2015',
+    title: 'Fuerza muscular y una vida más activa',
+    summary:
+      'Un estudio de 135 días en adultos mayores mostró que combinar Immunocal con entrenamiento de fuerza permitió obtener mejoras adicionales en determinadas mediciones de fuerza muscular frente al consumo de caseína entre quienes cumplieron el programa establecido.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/25923482/',
+  },
+  {
+    year: '2017',
+    title: 'El papel del glutatión en la protección celular',
+    summary:
+      'En una investigación realizada en cultivos de células nerviosas, Immunocal ayudó a conservar los niveles de glutatión y se observó protección frente a distintos agentes de estrés oxidativo, contribuyendo a comprender mejor cómo responden las células ante este tipo de estrés.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28894506/',
+  },
+  {
+    year: '2019',
+    title: 'La nutrición como parte del cuidado',
+    summary:
+      'Un estudio de seguimiento en 10 pacientes con lesiones por presión mostró una evolución favorable mientras recibían proteína de suero rica en cisteína y cistina como complemento de sus cuidados habituales.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/31295075/',
+  },
+  {
+    year: '2023',
+    title: 'Glutatión y respuesta del tejido cerebral',
+    summary:
+      'En un estudio preclínico en animales con lesiones cerebrales repetidas, los investigadores observaron una menor activación de determinadas células de apoyo del cerebro con Immunocal y exploraron la relación de estos resultados con el glutatión.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36966959/',
+  },
+  {
+    year: '2025',
+    title: 'Nuevas vías de investigación sobre el glutatión cerebral',
+    summary:
+      'Una investigación preclínica en animales sobre el Alzheimer relacionó Immunocal con la conservación de los niveles de glutatión cerebral y una menor acumulación de placas amiloides, ampliando las líneas de investigación experimental sobre el papel del glutatión en el cerebro.',
+    url: 'https://journals.sagepub.com/doi/10.1177/13872877251338323',
+  },
+];
+// Selected references from Immunotec's published patent list.
+const patentRecords = [
+  {
+    id: 'US5290571A',
+    category: 'Nutrición',
+    icon: Leaf,
+    title: 'Proteína de suero como suplemento alimenticio',
+    page: 1,
+  },
+  {
+    id: 'US5230902',
+    category: 'Respuesta inmunitaria',
+    icon: ShieldCheck,
+    title: 'Suero sin desnaturalizar y respuesta inmunitaria humoral',
+    page: 2,
+  },
+  {
+    id: 'US5456924',
+    category: 'Investigación clínica',
+    icon: Microscope,
+    title: 'Proteínas dietéticas de suero en personas con VIH',
+    page: 3,
+  },
+  {
+    id: 'CA2176946C',
+    category: 'Elaboración',
+    icon: FlaskConical,
+    title: 'Proceso de elaboración de concentrado de proteína de suero',
+    page: 5,
+  },
+];
+---
+
+<Layout
+  title="Glutatión e Immunocal | Estudios y evidencia científica"
+  description="Descubre el glutatión, los resultados de investigaciones sobre Immunocal, cómo funciona y su historia de innovación. Conoce las fuentes originales."
+  pageType="science"
+>
+  <div class="science-page" data-science-page>
+    <section
+      class="sc-hero sc-dark"
+      aria-labelledby="sc-title"
+      data-analytics-section="sc-hero"
+    >
+      <div class="e-wrap">
+        <div class="sc-hero-grid">
+          <div class="sc-hero-heading" data-enter>
+            <h1 id="sc-title">
+              El glutatión protege tus células.<br /><em
+                >Immunocal apoya su producción.</em
+              >
+            </h1>
+            <p class="sc-hero-description">
+              Su proteína de suero aporta cisteína, un componente que tu cuerpo
+              utiliza para producir este antioxidante.
+            </p>
+            <a class="sc-button" href="#como-funciona"
+              >Descubre cómo funciona <ArrowUpRight
+                size={17}
+                aria-hidden="true"
+              /></a
+            >
+          </div>
+          <div class="sc-molecule-stage">
+            <div class="sc-molecule-motion" data-sc-molecule-motion>
+              <Image
+                src={cellular}
+                width={1000}
+                widths={[480, 720, 1000]}
+                sizes="(max-width: 760px) 100vw, 52vw"
+                format="webp"
+                alt="Ilustración conceptual de una célula translúcida con su núcleo, en tonos azules; no es una microfotografía real."
+                loading="eager"
+                fetchpriority="high"
+                data-sc-molecule
+              />
+            </div>
+          </div>
+        </div>
+        <div class="sc-benefits">
+          <div class="sc-benefit">
+            <div class="sc-benefit-heading">
+              <ShieldCheck size={23} stroke-width={1.4} aria-hidden="true" /><h2
+              >
+                Protege tus células
+              </h2>
+            </div><p>
+              Ayuda a neutralizar radicales libres y a limitar el daño
+              oxidativo.
+            </p>
+          </div>
+          <div class="sc-benefit">
+            <div class="sc-benefit-heading">
+              <HeartPulse size={23} stroke-width={1.4} aria-hidden="true" /><h2>
+                Apoya tus defensas
+              </h2>
+            </div><p>
+              Contribuye al funcionamiento normal de las células del sistema
+              inmunitario.
+            </p>
+          </div>
+          <div class="sc-benefit">
+            <div class="sc-benefit-heading">
+              <RefreshCw size={23} stroke-width={1.4} aria-hidden="true" /><h2>
+                Recicla antioxidantes
+              </h2>
+            </div><p>
+              Ayuda a regenerar las vitaminas C y E para que sigan actuando como
+              antioxidantes.
+            </p>
+          </div>
+          <div class="sc-benefit">
+            <div class="sc-benefit-heading">
+              <Waves size={23} stroke-width={1.4} aria-hidden="true" /><h2>
+                Ayuda a eliminar sustancias
+              </h2>
+            </div><p>
+              Participa en procesos que permiten transformar y eliminar ciertos
+              compuestos del organismo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="sc-section sc-explanation"
+      id="como-funciona"
+      aria-labelledby="sc-difference-title"
+      data-analytics-section="como-funciona"
+    >
+      <div class="e-wrap">
+        <div class="sc-centered-heading">
+          <p class="sc-eyebrow">Cómo funciona</p>
+          <h2 id="sc-difference-title">
+            Tu cuerpo lo produce.<br /><em
+              >Los nutrientes son el punto de partida.</em
+            >
+          </h2>
+          <p>
+            Tu cuerpo produce glutatión de forma natural y necesita ciertos
+            nutrientes para hacerlo, por eso Immunocal fue desarrollado para
+            aportar cisteína a través de su proteína de suero de leche.
+          </p>
+        </div>
+        <ol
+          class="sc-process"
+          aria-label="De la proteína de suero al glutatión"
+        >
+          <li>
+            <div class="sc-process-visual sc-process-product">
+              <Image
+                src={original}
+                width={400}
+                widths={[240, 400]}
+                sizes="(max-width: 540px) 130px, 260px"
+                format="webp"
+                loading="lazy"
+                alt="Caja y sobres de Immunocal Original."
+              />
+            </div>
+            <div class="sc-process-copy">
+              <p class="sc-process-label">El origen</p><h3>Immunocal</h3><p>
+                Una proteína de suero especialmente elaborada.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div
+              class="sc-process-visual sc-process-nutrient"
+              aria-hidden="true"
+            >
+              <span>Cys</span>
+            </div>
+            <div class="sc-process-copy">
+              <p class="sc-process-label">El aporte</p><h3>La cisteína</h3><p>
+                Un nutriente que tu cuerpo utiliza como punto de partida.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="sc-process-visual sc-process-cell">
+              <Image
+                src={cellular}
+                width={400}
+                widths={[240, 400]}
+                sizes="(max-width: 540px) 130px, 230px"
+                format="webp"
+                loading="lazy"
+                alt="Ilustración conceptual de una célula, aislada sobre fondo transparente."
+              />
+            </div>
+            <div class="sc-process-copy">
+              <p class="sc-process-label">Tu organismo</p><h3>
+                Tu propio glutatión
+              </h3><p>
+                Tu cuerpo puede utilizar esa cisteína para producirlo
+                naturalmente.
+              </p>
+            </div>
+          </li>
+        </ol>
+        <p class="sc-process-thought">
+          La ciencia está en comprender<br /><em
+            >cómo trabaja tu propio cuerpo.</em
+          >
+        </p>
+      </div>
+    </section>
+
+    <SciencePeople />
+
+    <section
+      class="sc-section sc-studies"
+      id="investigaciones"
+      aria-labelledby="sc-more-studies"
+      data-analytics-section="investigaciones"
+    >
+      <div class="e-wrap">
+        <div class="sc-research-library" aria-labelledby="sc-more-studies">
+          <div class="sc-library-heading">
+            <div>
+              <h2 id="sc-more-studies">La investigación continúa.</h2>
+            </div>
+          </div>
+          <div class="sc-paper-list">
+            {
+              papers
+                .toSorted((a, b) => Number(b.year) - Number(a.year))
+                .map((paper) => (
+                  <article class="sc-paper">
+                    <span class="sc-paper-year">{paper.year}</span>
+                    <div class="sc-paper-body">
+                      <h3>{paper.title}</h3>
+                      <p>{paper.summary}</p>
+                      <a
+                        class="sc-link"
+                        href={paper.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Leer publicación de ${paper.year}: ${paper.title}`}
+                      >
+                        Leer publicación{' '}
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </article>
+                ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="sc-section sc-innovation sc-dark"
+      id="patentes"
+      aria-labelledby="sc-innovation-title"
+      data-analytics-section="patentes"
+    >
+      <div class="e-wrap">
+        <div class="sc-innovation-grid">
+          <div class="sc-innovation-copy">
+            <p class="sc-eyebrow">Investigación que deja huella</p>
+            <h2 id="sc-innovation-title">
+              De la investigación<br /><em>a la innovación.</em>
+            </h2>
+            <p>
+              Detrás de Immunocal existe una larga historia de investigación y
+              desarrollo, una trayectoria que ha dado lugar a invenciones
+              registradas en diferentes países.
+            </p>
+          </div>
+          <div class="sc-patent-visual">
+            <div class="sc-patent-count" data-sc-reveal>
+              <span class="sc-patent-number">79</span>
+              <p>
+                <strong>Patentes a nivel mundial</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="sc-patent-collection" id="seleccion-patentes">
+          <div class="sc-patent-gallery">
+            {
+              patentRecords.map(({ icon: Icon, ...record }) => (
+                <a
+                  class="sc-patent-item"
+                  href={`${patentList}#page=${record.page}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Ver ${record.id} en el listado de patentes de Immunotec`}
+                >
+                  <div class="sc-patent-item-top">
+                    <>
+                      <span class="sc-patent-category">
+                        <>
+                          <span class="sc-patent-icon">
+                            <Icon
+                              size={23}
+                              stroke-width={1.35}
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span>{record.category}</span>
+                        </>
+                      </span>
+                      <ArrowUpRight
+                        size={20}
+                        stroke-width={1.3}
+                        aria-hidden="true"
+                      />
+                    </>
+                  </div>
+                  <h4>{record.title}</h4>
+                  <div class="sc-patent-item-meta">
+                    <span>PATENTE: {record.id}</span>
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+        <div class="sc-patent-note">
+          <p>
+            La innovación se construye con ideas. Conoce las que forman parte de
+            la trayectoria de Immunocal.
+          </p>
+          <a
+            class="sc-button sc-patent-cta"
+            href={patentList}
+            target="_blank"
+            rel="noopener noreferrer"
+            >Descubrir todas las patentes <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <VideoSection
+      id="science-video"
+      videoId="MGeuzX70OEQ"
+      eyebrow=""
+      title="Conoce más sobre el glutatión"
+      analyticsSection="science_video"
+    />
+
+    <section
+      class="sc-section sc-product-close"
+      aria-labelledby="sc-close-title"
+      data-analytics-section="sc-section"
+    >
+      <div class="e-wrap sc-close-grid">
+        <div class="sc-close-copy">
+          <p class="sc-eyebrow">Descubre Immunocal</p>
+          <h2 id="sc-close-title">
+            Ahora sabes<br /><em>lo que hay detrás.</em>
+          </h2>
+          <p>
+            Elige Immunocal, incorpóralo a tu rutina y comienza a darle a tu
+            cuerpo el cuidado que merece.
+          </p>
+          <div class="sc-actions">
+            <a
+              class="sc-button"
+              href="/productos/immunocal-original/"
+              data-event="select_item"
+              data-product-id="immunocal-original"
+              data-placement="science_close"
+              >Quiero descubrir Immunocal <ArrowUpRight
+                size={18}
+                aria-hidden="true"
+              /></a
+            >
+            <a class="sc-link" href="/productos/"
+              >Ver productos <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+        <div class="sc-close-product">
+          <Image
+            src={original}
+            alt="Caja azul y sobres auténticos de Immunocal Original."
+            widths={[400, 700, 1000]}
+            width={1000}
+            sizes="(max-width: 760px) 100vw, 50vw"
+            format="webp"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+<script>
+  import { initSciencePage } from '../../lib/sciencePage';
+  const root = document.querySelector<HTMLElement>('[data-science-page]');
+  if (root) initSciencePage(root);
+</script>

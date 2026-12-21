@@ -1,0 +1,7 @@
+[      23ms] [ERROR] WebSocket connection to 'ws://localhost:4321/?token=DM0pBGSdMflz' failed:  @ http://localhost:4321/@vite/client:1479
+[      85ms] [ERROR] WebSocket connection to 'ws://127.0.0.1:4321/?token=DM0pBGSdMflz' failed:  @ http://localhost:4321/@vite/client:1489
+[      87ms] [ERROR] [vite] failed to connect to websocket.
+your current setup:
+  (browser) localhost:4321/ <--[HTTP]--> 127.0.0.1:4321/ (server)
+  (browser) localhost:4321/ <--[WebSocket (failing)]--> 127.0.0.1:4321/ (server)
+Check out your Vite / network configuration and https://vite.dev/config/server-options.html#server-hmr . @ http://localhost:4321/@vite/client:1499

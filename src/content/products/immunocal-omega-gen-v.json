@@ -1,0 +1,43 @@
+{
+  "verified": "2026-11-09",
+  "status": "parcial",
+  "nutrition": "Pendiente de validar con la tabla nutricional de la presentación comercializada en Perú. No se trasladan cantidades de otros países.",
+  "presentation": "Cantidad de sobres y peso neto de la presentación peruana: pendientes de validación.",
+  "preparation": "Revisa las instrucciones de la etiqueta peruana antes de preparar el producto. La cantidad de líquido, porción, temperatura y frecuencia no se han confirmado para esta presentación.",
+  "warnings": "Revisa alérgenos y advertencias de la etiqueta local. Si tienes una condición médica, utilizas medicamentos, estás embarazada o en lactancia, consulta a un profesional de salud antes de consumir suplementos. Esta información no sustituye una evaluación individual.",
+  "sources": [
+    {
+      "title": "Catálogo oficial para Perú (ficha local pendiente de extracción)",
+      "url": "https://www.immunotec.com/es-PE/products"
+    }
+  ],
+  "name": "Omega Gen V",
+  "shortName": "Omega Gen V",
+  "order": 6,
+  "category": "Omega-3 y otros componentes",
+  "color": "silver",
+  "description": "Una combinación de omega-3, coenzima Q10, vitamina E, cúrcuma y pimienta, desarrollada para complementar tu nutrición cotidiana.",
+  "shortDescription": "Conoce esta fórmula de omega-3 con componentes adicionales",
+  "cardFeatures": ["Omega-3", "CoQ10"],
+  "finderLabel": "Conocer Omega Gen V®",
+  "context": "Omega Gen V® pertenece a una categoría distinta de los aislados de proteína de suero. Su elección debe considerar la composición, la etiqueta y tus necesidades individuales.",
+  "formulation": "Descripción proporcionada por el titular del sitio, pendiente de contraste con la etiqueta comercializada en Perú: Una combinación de omega-3, coenzima Q10, vitamina E, cúrcuma y pimienta, desarrollada para complementar tu nutrición cotidiana.",
+  "ingredients": [
+    "Omega-3: declarado en el texto proporcionado por el titular; cantidades y etiqueta local pendientes.",
+    "CoQ10: declarado en el texto proporcionado por el titular; cantidades y etiqueta local pendientes.",
+    "Vitamina E: declarado en el texto proporcionado por el titular; cantidades y etiqueta local pendientes."
+  ],
+  "features": ["Omega-3", "CoQ10", "Vitamina E"],
+  "limits": "El texto comercial no acredita eficacia clínica, disponibilidad ni equivalencia entre mercados. No se han validado ensayos de esta presentación peruana en la revisión inicial. No se ofrecen resultados garantizados.",
+  "studies": [],
+  "faqs": [
+    {
+      "question": "¿Cómo puedo conocer la presentación de Omega Gen V®?",
+      "answer": "Consulta el canal autorizado para comprobar etiqueta, presentación, precio vigente y disponibilidad antes de comprar."
+    },
+    {
+      "question": "¿Dónde encuentro las instrucciones y advertencias?",
+      "answer": "Revisa la etiqueta de la presentación peruana. Las cantidades, dosis y precauciones específicas no se han confirmado en esta página."
+    }
+  ]
+}

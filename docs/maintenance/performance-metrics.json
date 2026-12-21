@@ -1,0 +1,14 @@
+{
+  "before": {
+    "publishedBytes": 67244062,
+    "files": 309,
+    "contentPages": 26
+  },
+  "after": {
+    "publishedBytes": 15655391,
+    "files": 267,
+    "contentPages": 16
+  },
+  "reductionPercent": 76.7,
+  "measurement": "Size of static output, not browser load time"
+}

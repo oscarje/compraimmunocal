@@ -1,0 +1,15 @@
+[ 1006197ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4321/images/oportunidad-tiempo.webp:1
+[ 1008999ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4321/images/oportunidad-tiempo.webp:1
+[ 3806794ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 3810985ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4321/favicon.ico:1
+[ 4798486ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4864662ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4869465ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4875607ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4877439ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4879176ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4880959ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4916487ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4924053ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4925836ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1
+[ 4927539ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:4321/oportunidad-de-negocio/:1

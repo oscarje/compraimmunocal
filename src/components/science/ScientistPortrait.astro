@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { Scientist } from '../../data/sciencePeople';
+interface Props {
+  person: Scientist;
+}
+const { person } = Astro.props;
+---
+
+<div
+  class:list={[
+    'sp-portrait',
+    {
+      'sp-portrait-pending': !person.image,
+    },
+  ]}
+  data-photo-status={person.image ? 'verified-identity' : 'pending'}
+>
+  {
+    person.image ? (
+      <Image
+        src={person.image.asset}
+        alt={person.image.alt}
+        widths={[160, 280]}
+        width={280}
+        sizes="140px"
+        format="webp"
+        loading="lazy"
+        style={`object-position: ${person.image.position}`}
+      />
+    ) : (
+      <div
+        class="sp-portrait-initials"
+        role="img"
+        aria-label={`Retrato fotográfico pendiente de ${person.name}`}
+        data-pending-portrait={person.id}
+      >
+        <span aria-hidden="true">{person.initials}</span>
+      </div>
+    )
+  }
+</div>

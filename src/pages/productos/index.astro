@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/EditorialLayout.astro';
+import ProductCard from '../../components/products/ProductCard.astro';
+import { getCollection } from 'astro:content';
+const products = (await getCollection('products')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+import Contact from '../../components/editorial/Contact.astro';
+---
+
+<Layout
+  title="Productos Immunotec en Perú | Línea Immunocal"
+  description="Explora Immunocal Original, Platinum, Sport y los complementos Immunotec. Consulta composición, presentación y disponibilidad por WhatsApp."
+  pageType="catalog"
+>
+  <section class="e-intro e-wrap">
+    <p class="e-eyebrow">Elige qué quieres conocer</p><h1>
+      Productos Immunotec<br /><em>en Perú.</em>
+    </h1><p class="e-lead">
+      Conoce nuestros productos Immunotec. Explora su presentación, composición
+      y características antes de tomar una decisión.
+    </p>
+  </section><section
+    data-analytics-section="catalog_products"
+    class="e-section"
+    style="padding-top:25px"
+  >
+    <div class="e-wrap">
+      <div class="restored-product-grid" data-product-list>
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+    </div>
+  </section>
+  <section class="e-close">
+    <div class="e-wrap">
+      <h2>¿Qué producto te interesa?</h2><p>
+        Cuéntanos qué quieres conocer. Te ayudamos a revisar la información de
+        cada presentación.
+      </p><div class="e-actions"><Contact section="catalog_close" /></div>
+    </div>
+  </section></Layout
+>

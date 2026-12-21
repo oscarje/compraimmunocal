@@ -1,0 +1,269 @@
+<aside
+  class="consent-banner"
+  id="consent-banner"
+  hidden
+  aria-labelledby="consent-title"
+>
+  <div class="consent-heading">
+    <strong id="consent-title">Tus cookies</strong>
+    <button
+      type="button"
+      class="consent-close"
+      data-consent-close
+      aria-label="Cerrar aviso de cookies"
+      title="Continuar con tu elección actual o solo cookies esenciales"
+      ><span aria-hidden="true">×</span></button
+    >
+  </div>
+  <div id="consent-summary">
+    <p>Usamos cookies de analítica y publicidad. Tú eliges.</p>
+    <div class="consent-actions">
+      <button type="button" class="consent-choice" data-choice="reject"
+        >Rechazar</button
+      >
+      <button type="button" class="consent-choice" data-choice="accept"
+        >Aceptar</button
+      >
+      <button
+        type="button"
+        class="consent-choice"
+        data-consent-open
+        aria-controls="consent-preferences"
+        aria-expanded="false">Opciones</button
+      >
+    </div>
+  </div>
+  <div id="consent-preferences" hidden>
+    <p class="consent-essential">Esenciales siempre activas.</p>
+    <label class="consent-row">
+      <span>Analítica</span><input id="consent-analytics" type="checkbox" />
+    </label>
+    <label class="consent-row">
+      <span>Marketing</span><input id="consent-marketing" type="checkbox" />
+    </label>
+    <div class="consent-save-actions">
+      <button type="button" class="consent-choice" data-consent-back
+        >Volver</button
+      >
+      <button type="button" class="consent-choice" id="save-consent"
+        >Guardar preferencias</button
+      >
+    </div>
+  </div>
+  <p id="consent-status" role="status" hidden></p>
+</aside>
+<script>
+  import {
+    CONSENT_KEY,
+    parseConsent,
+    type Consent,
+  } from '../../lib/analytics/core';
+  const banner = document.querySelector<HTMLElement>('#consent-banner');
+  const summary = document.querySelector<HTMLElement>('#consent-summary');
+  const preferences = document.querySelector<HTMLElement>(
+    '#consent-preferences',
+  );
+  const analytics =
+    document.querySelector<HTMLInputElement>('#consent-analytics');
+  const marketing =
+    document.querySelector<HTMLInputElement>('#consent-marketing');
+  const options = banner?.querySelector<HTMLButtonElement>(
+    '[data-consent-open]',
+  );
+  let opener: HTMLElement | null = null;
+  function current() {
+    try {
+      return parseConsent(localStorage.getItem(CONSENT_KEY));
+    } catch {
+      return null;
+    }
+  }
+  function showPreferences(open: boolean) {
+    if (summary) summary.hidden = open;
+    if (preferences) preferences.hidden = !open;
+    options?.setAttribute('aria-expanded', String(open));
+  }
+  function hide() {
+    banner?.setAttribute('hidden', '');
+    if (opener?.isConnected && !banner?.contains(opener)) opener.focus();
+  }
+  if (
+    !current() &&
+    document.querySelector<HTMLElement>('#analytics-config')?.dataset
+      .enabled === 'true'
+  ) {
+    banner?.removeAttribute('hidden');
+  }
+  function save(a: boolean, m: boolean) {
+    const previous = current();
+    const next: Consent = {
+      version: 1,
+      analytics: a,
+      marketing: m,
+      savedAt: Date.now(),
+    };
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(next));
+    } catch {
+      const status = document.querySelector<HTMLElement>('#consent-status');
+      if (status) {
+        status.hidden = false;
+        status.textContent =
+          'No pudimos guardar tu elección. Las cookies opcionales siguen desactivadas.';
+      }
+      return;
+    }
+    document.dispatchEvent(new CustomEvent('consultores:consent'));
+    hide();
+    if ((previous?.analytics && !a) || (previous?.marketing && !m))
+      location.reload();
+  }
+  document.querySelectorAll<HTMLElement>('[data-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const accept = button.dataset.choice === 'accept';
+      save(accept, accept);
+    });
+  });
+  document
+    .querySelectorAll<HTMLElement>('[data-consent-open]')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!banner?.contains(button)) opener = button;
+        const consent = current();
+        if (analytics) analytics.checked = !!consent?.analytics;
+        if (marketing) marketing.checked = !!consent?.marketing;
+        banner?.removeAttribute('hidden');
+        showPreferences(true);
+        analytics?.focus({ preventScroll: true });
+      });
+    });
+  function dismiss() {
+    if (current()) hide();
+    else save(false, false);
+  }
+  banner
+    ?.querySelector('[data-consent-close]')
+    ?.addEventListener('click', dismiss);
+  banner
+    ?.querySelector('[data-consent-back]')
+    ?.addEventListener('click', () => {
+      showPreferences(false);
+      options?.focus({ preventScroll: true });
+    });
+  banner?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') dismiss();
+  });
+  document
+    .querySelector('#save-consent')
+    ?.addEventListener('click', () =>
+      save(!!analytics?.checked, !!marketing?.checked),
+    );
+</script>
+<style>
+  .consent-banner {
+    position: fixed;
+    right: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 60;
+    width: min(380px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: 0 6px 28px rgb(24 51 67 / 14%);
+  }
+  .consent-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .consent-heading strong {
+    font: 650 15px/1.4 var(--font-body);
+  }
+  .consent-close {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 24px;
+    line-height: 1;
+    border-radius: var(--radius-control);
+  }
+  .consent-close:hover {
+    background: var(--pale);
+    color: var(--ink);
+  }
+  .consent-banner p {
+    margin: 4px 0 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: none;
+  }
+  .consent-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .consent-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 8px;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--ink);
+    font: 600 12px/1.4 var(--font-body);
+  }
+  .consent-choice:hover {
+    background: var(--pale);
+  }
+  .consent-choice:active {
+    transform: translateY(1px);
+  }
+  .consent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .consent-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+  .consent-save-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .consent-banner .consent-essential {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  #consent-status {
+    margin: 10px 0 0;
+  }
+  @media (max-width: 640px) {
+    .consent-banner {
+      right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+    }
+  }
+</style>

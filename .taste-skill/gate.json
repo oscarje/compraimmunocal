@@ -1,0 +1,96 @@
+{
+ "start": "2026-11-12T01:20:06.109Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 6,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-11-12T01:34:18.773Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-13T08:55:28.933Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-15T07:13:45.667Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-15T08:59:35.664Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-20T05:18:17.192Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-20T08:52:00.509Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/productos/immunocal-original/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "product",
+  "category": "suplementos nutricionales",
+  "primary": "Comprar por WhatsApp",
+  "rounds": 3,
+  "start": "2026-11-12T01:20:06.109Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "967db908348a076b",
+ "page": "dist/productos/immunocal-original/index.html",
+ "found": {
+  "fails": [],
+  "warns": [],
+  "crashed": [
+   "copy-lint.mjs could not run (exit 0: spawnSync /usr/bin/node-22 EPERM)",
+   "consistency.mjs gave no report (exit 2)",
+   "check.mjs could not run (exit 2)"
+  ],
+  "seconds": {
+   "consistency": 0,
+   "layout": 0
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 0,
+ "note": "copy-lint.mjs could not run (exit 0: spawnSync /usr/bin/node-22 EPERM); consistency.mjs gave no report (exit 2); check.mjs could not run (exit 2)",
+ "at": "2026-11-20T08:52:00.510Z"
+}

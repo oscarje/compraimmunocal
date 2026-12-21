@@ -1,0 +1,11 @@
+# Oportunidad de negocio — sección del inicio
+
+Composición editorial: título «Tu negocio. Tu camino.», texto breve, CTA principal y cuatro beneficios con divisores finos. Se eliminó el panel conceptual y sus tarjetas. La fotografía editorial procede de `public/oportunidad/Colaboración.png`, proporcionada por el titular. Sustituye la composición de empaques. Se muestra como escena ilustrativa de colaboración, sin identificar a las personas como consultores ni como testimonios de Immunotec. Astro genera WebP y variantes responsive. El encuadre es 5:4 en escritorio y 3:2 en móvil, preservando la composición completa en pantallas pequeñas. Confirmar los derechos de uso y autorizaciones de imagen antes de publicar.
+
+El CTA usa `whatsappUrl(site)` y su mensaje de interés en consultoría independiente. Solo se habilita con número peruano válido, nombre del consultor y autorizaciones comercial, de privacidad y WhatsApp configuradas. Si faltan, el botón está desactivado y se ofrece un enlace a la página informativa de oportunidad. No se inventan números ni se sustituyen silenciosamente los destinos.
+
+Un clic autorizado registra `business_opportunity_cta_click` y un único `whatsapp_click` de tipo `recruitment`, a través de la analítica existente y sujeto al consentimiento. No se registra un lead por abrir WhatsApp.
+
+Las comisiones, capacitación, recursos y programas están sujetos a disponibilidad y condiciones. La nota visible identifica la actividad independiente y aclara que no hay ganancias garantizadas. Validar autorización del sitio, contrato y plan vigentes para Perú, costos, acceso a capacitación y herramientas, condiciones de incentivos y manejo de datos antes de producción. El folleto publicado en https://cdn.immunotec.com/docs/SP/PE/CompPlan_booklet.pdf es una referencia documental cuya disponibilidad no confirma su vigencia.
+
+Responsive: dos columnas 55/45 en escritorio; composición vertical con imagen bajo el texto hasta 760 px; beneficios en cuatro columnas, dos hasta 1000 px y una hasta 380 px. Las imágenes reservan espacio; la animación de entrada se ejecuta una sola vez con Intersection Observer y respeta movimiento reducido. El contenido permanece visible sin JavaScript. Verificación visual en navegador y Lighthouse pendientes en un entorno que permita iniciar el servidor local.

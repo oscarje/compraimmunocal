@@ -1,0 +1,165 @@
+---
+import '../styles/global.css';
+import bodyFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import '../styles/editorial.css';
+import '../styles/restored-components.css';
+import SEOHead from '../components/layout/SEOHead.astro';
+import BrandLogo from '../components/layout/BrandLogo.astro';
+import ProductNavigation from '../components/layout/ProductNavigation.astro';
+import Contact from '../components/editorial/Contact.astro';
+import { site } from '../config/site';
+import AnalyticsScripts from '../components/analytics/AnalyticsScripts.astro';
+import CookieConsent from '../components/analytics/CookieConsent.astro';
+interface Props {
+  title: string;
+  description: string;
+  pageType?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  schema?: Record<string, unknown>;
+  image?: string;
+  imageAlt?: string;
+}
+const {
+  title,
+  description,
+  pageType = 'information',
+  noindex,
+  type,
+  schema,
+  image,
+  imageAlt,
+} = Astro.props;
+const links = [
+  ['/', 'Inicio'],
+  ['/productos/', 'Productos'],
+  ['/ciencia/', 'Ciencia'],
+  ['/oportunidad-de-negocio/', 'Oportunidad de crecimiento'],
+];
+---
+
+<!doctype html>
+<html
+  lang="es-PE"
+  data-type="product"
+  class:list={{ 'hero-assets-js': pageType === 'home' }}
+>
+  <head
+    ><SEOHead
+      title={title}
+      description={description}
+      noindex={noindex}
+      type={type}
+      schema={schema}
+      image={image}
+      imageAlt={imageAlt}
+    /><link
+      rel="preload"
+      href={bodyFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    /><slot name="head" /><meta name="page-type" content="product" /><meta
+      name="site-kind"
+      content="other"
+    /></head
+  ><body class="editorial">
+    <a class="e-skip" href="#contenido">Saltar al contenido</a>
+    <header class="e-header">
+      <div class="e-wrap e-nav">
+        <BrandLogo /><button
+          class="e-menu"
+          disabled
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Abrir menú"
+          >Menú <span aria-hidden="true">☰</span></button
+        ><nav id="navigation" aria-label="Navegación principal">
+          {
+            links.map(([href, label]) =>
+              href === '/productos/' ? (
+                <ProductNavigation />
+              ) : (
+                <a
+                  href={href}
+                  aria-current={
+                    Astro.url.pathname === href ? 'page' : undefined
+                  }
+                >
+                  {label}
+                </a>
+              ),
+            )
+          }<Contact section="navigation" />
+        </nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="e-footer">
+      <div class="e-wrap">
+        <div class="e-footer-top">
+          <div>
+            <BrandLogo footer /><p>
+              Consultora independiente de Immunotec · Perú
+            </p>
+          </div><div>
+            <p class="e-eyebrow">Explora con calma</p>{
+              links.map(([href, label]) => <a href={href}>{label}</a>)
+            }
+          </div><div>
+            <p class="e-eyebrow">Conversemos</p><p>
+              Presentaciones, disponibilidad y opciones de entrega.
+            </p><Contact section="footer" />
+          </div>
+        </div><div class="e-footer-bottom">
+          <aside
+            class="e-footer-disclaimer"
+            aria-labelledby="footer-disclaimer-title"
+          >
+            <h2 id="footer-disclaimer-title">Descargo de Responsabilidad</h2>
+            <p>
+              Los puntos de vista, pensamientos y opiniones expresados
+              pertenecen únicamente al autor o presentador, y no necesariamente
+              a ninguna marca, empresa, grupo u otro individuo. Las opiniones
+              expresadas por los presentadores no pretenden representar un
+              consejo médico ni servir como recomendación para el tratamiento,
+              la mitigación o la prevención de ningún proceso de enfermedad.
+            </p>
+          </aside>{
+            site.analytics && site.privacyApproved && (
+              <button data-consent-open>Preferencias de cookies</button>
+            )
+          }
+        </div>
+      </div>
+    </footer>
+    <CookieConsent /><AnalyticsScripts pageType={pageType} />
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.e-menu');
+      const nav = document.querySelector<HTMLElement>('#navigation');
+      function closeMenu() {
+        toggle?.setAttribute('aria-expanded', 'false');
+        nav?.classList.remove('open');
+        nav?.dispatchEvent(new Event('navigation:close'));
+      }
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        nav?.classList.toggle('open', open);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.key === 'Escape' &&
+          toggle?.getAttribute('aria-expanded') === 'true'
+        ) {
+          closeMenu();
+          toggle?.focus();
+        }
+      });
+      nav
+        ?.querySelectorAll('a')
+        .forEach((a) => a.addEventListener('click', closeMenu));
+      if (toggle) toggle.disabled = false;
+    </script>
+  </body>
+</html>

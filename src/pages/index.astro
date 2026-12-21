@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/EditorialLayout.astro';
+import HeroSlider from '../components/home/HeroSlider.astro';
+import ProductLine from '../components/home/ProductLine.astro';
+import ScienceProof from '../components/home/ScienceProof.astro';
+import VideoSection from '../components/media/VideoSection.astro';
+import GlutathioneSection from '../components/home/GlutathioneSection.astro';
+import OpportunityEditorial from '../components/home/OpportunityEditorial.astro';
+import { getCollection } from 'astro:content';
+const products = (await getCollection('products')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Layout
+  title="Immunocal en Perú | Productos y asesoría independiente"
+  description="Conoce la línea Immunocal, su formulación y la oportunidad de ser consultor independiente de Immunotec en Perú."
+  pageType="home"
+>
+  <HeroSlider /><ScienceProof />
+  <VideoSection
+    id="home-video"
+    videoId="UdMNa_SxJm8"
+    eyebrow=""
+    title="Conoce Immunotec"
+    secondVideoId="BwcZgH4SF70"
+    secondTitle="Otro video de Immunotec"
+    analyticsSection="home_video"
+  />
+  <ProductLine products={products} />
+  <GlutathioneSection />
+  <OpportunityEditorial />
+</Layout>

@@ -1,0 +1,708 @@
+/* Opportunity-only editorial system; all colours and layouts stay inside this page. */
+.opp-page {
+  --opp-ink: var(--ink);
+  --opp-accent: var(--blue);
+  --opp-deep: #10335e;
+
+  --opp-surface: #ffffff;
+  --opp-pale: var(--pale);
+  --opp-line: var(--line);
+  color: var(--opp-ink);
+}
+.opp-page > section {
+  scroll-margin-top: 110px;
+}
+.opp-page h1,
+.opp-page h2,
+.opp-page h3 {
+  color: var(--opp-ink);
+}
+.opp-page h1,
+.opp-page h2 {
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+.opp-page h1 em,
+.opp-page h2 em {
+  color: var(--opp-accent);
+  font-weight: 400;
+  padding-bottom: 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 Q173 -3 347 8' fill='none' stroke='%23486e9f' stroke-width='1.3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 10px;
+  background-position: center bottom;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.opp-page .e-button span {
+  flex-shrink: 0;
+}
+
+.opp-lead {
+  font-size: 17px;
+  line-height: 1.85;
+}
+.opp-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.opp-caption {
+  font-size: 12px;
+  line-height: 1.8;
+  font-style: italic;
+  margin-top: 20px;
+  max-width: 430px;
+}
+.opp-section {
+  background: var(--opp-surface);
+  padding: 110px 0;
+}
+.opp-pale {
+  background: var(--opp-pale);
+}
+.opp-section-head {
+  max-width: 850px;
+  margin-bottom: 55px;
+}
+.opp-heading {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 95px;
+  align-items: end;
+  margin-bottom: 60px;
+}
+.opp-heading > div > p:last-child {
+  margin-top: 22px;
+}
+.opp-heading > .opp-lead {
+  max-width: 440px;
+}
+.opp-page h2 {
+  font-size: clamp(36px, 3.9vw, 58px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.opp-page h3 {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.opp-number {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--opp-accent);
+  margin-bottom: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A complete photographic opening, rather than a text-and-card banner. */
+.opp-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--opp-surface);
+}
+.opp-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  z-index: -2;
+}
+.opp-hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #fffffffa 0%,
+    #ffffffe0 32%,
+    #ffffff70 46%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
+.opp-hero-grid {
+  min-height: 780px;
+  display: flex;
+  align-items: center;
+  padding-block: 65px;
+}
+.opp-hero-copy {
+  width: 47%;
+  max-width: 590px;
+  animation: opp-arrive 0.7s ease both;
+}
+
+.opp-hero h1 {
+  font-size: clamp(36px, 3.9vw, 58px);
+  line-height: 1.08;
+  margin-bottom: 28px;
+  letter-spacing: -0.035em;
+}
+.opp-hero h1 > span {
+  display: block;
+  font-size: 1em;
+}
+.opp-hero h1 em {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 1em;
+  line-height: 1.15;
+  margin-top: 13px;
+}
+.opp-hero .opp-lead {
+  font-size: 16px;
+  margin-bottom: 16px;
+  max-width: 490px;
+}
+.opp-hero-copy > p:not(.opp-caption) {
+  max-width: 490px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.opp-hero .opp-caption {
+  font-size: 11px;
+  max-width: 380px;
+}
+.opp-hero .opp-actions {
+  margin-top: 25px;
+}
+/* A typographic lead panel with a balanced six-part benefits layout. */
+.opp-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 35px;
+}
+.opp-benefit {
+  padding: 28px 0;
+  border-top: 1px solid var(--opp-line);
+}
+.opp-benefit p {
+  font-size: 14px;
+  line-height: 1.85;
+  margin-top: 17px;
+}
+.opp-benefit-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  color: var(--opp-accent);
+}
+.opp-benefit-meta h3 {
+  margin: 0;
+  min-width: 0;
+}
+.opp-benefit-meta svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.opp-benefit-featured {
+  grid-row: span 3;
+  background-color: var(--opp-deep);
+  background-image:
+    linear-gradient(
+      180deg,
+      #0d2c5659 0%,
+      #0d2c5614 32%,
+      #0d2c56ba 66%,
+      #0d2c56f5 100%
+    ),
+    url('/images/oportunidad-tiempo.webp');
+  background-size: cover;
+  background-position: center 25%;
+  min-height: 560px;
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  margin-right: 8px;
+  border: 0;
+}
+.opp-benefit-featured .opp-benefit-meta {
+  color: #fff;
+  justify-content: flex-end;
+}
+.opp-benefit-featured h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(42px, 4.2vw, 63px);
+  line-height: 1.1;
+  color: #fff;
+  margin: auto 0 25px;
+}
+.opp-benefit-featured p {
+  color: #e0eafa;
+  margin: 0;
+  font-size: 15px;
+}
+.opp-benefit-featured .opp-actions {
+  margin-top: 25px;
+}
+.opp-page .opp-benefit-featured .e-button {
+  width: 100%;
+  background: var(--opp-surface);
+  border-color: var(--opp-surface);
+  color: var(--opp-ink);
+  font-size: 11px;
+  padding: 14px 18px;
+  gap: 16px;
+}
+.opp-page .opp-benefit-featured .e-button:hover {
+  background: #e0eafa;
+  border-color: #e0eafa;
+  color: var(--opp-ink);
+}
+
+/* Figures remain attached to their explanation and conditions. */
+.opp-income-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 70px;
+}
+.opp-income-list li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 14px;
+  border-top: 1px solid #c8d6e8;
+  padding: 30px 0;
+}
+.opp-income-list .opp-number {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+  margin: 2px 0 0;
+  color: #6285b0;
+  letter-spacing: -0.04em;
+}
+.opp-income-list h3 {
+  margin-bottom: 12px;
+}
+.opp-income-list p {
+  font-size: 14px;
+  line-height: 1.85;
+}
+.opp-start-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: stretch;
+}
+.opp-planning-photo {
+  overflow: hidden;
+  background: var(--opp-surface);
+  min-height: 540px;
+}
+.opp-planning-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.opp-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.opp-steps li {
+  display: flex;
+  flex-direction: column;
+  padding: 25px 0;
+  border-top: 1px solid var(--opp-line);
+}
+.opp-steps li:last-child {
+  border-bottom: 1px solid var(--opp-line);
+}
+.opp-step-marker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--opp-accent);
+  margin-bottom: 12px;
+}
+.opp-steps h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+.opp-steps p {
+  font-size: 14px;
+  line-height: 1.85;
+}
+.opp-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 45px;
+}
+.opp-faq-grid .e-faq {
+  counter-reset: opp-question;
+}
+.opp-faq-grid details {
+  counter-increment: opp-question;
+}
+.opp-faq-grid .e-faq summary {
+  font-size: 16px;
+  color: var(--opp-ink);
+  padding: 26px 30px 26px 40px;
+  line-height: 1.5;
+}
+.opp-faq-grid .e-faq summary:before {
+  content: counter(opp-question, decimal-leading-zero);
+  font-size: 10px;
+  position: absolute;
+  left: 0;
+  top: 29px;
+  color: #5b7da7;
+}
+.opp-faq-grid .e-faq summary:after {
+  top: 20px;
+}
+.opp-faq-grid .e-faq details p {
+  font-size: 14px;
+  line-height: 1.85;
+  padding-left: 40px;
+  max-width: none;
+}
+.opp-end {
+  background: var(--opp-surface);
+  text-align: center;
+  padding-block: 110px;
+}
+.opp-end-grid {
+  max-width: 950px;
+}
+
+.opp-end h2 {
+  font-size: clamp(42px, 5.1vw, 72px);
+  margin: 0 auto 32px;
+  max-width: 900px;
+  line-height: 1.1;
+}
+.opp-end .opp-lead {
+  margin: 0 auto 20px;
+}
+.opp-end p {
+  max-width: 700px;
+  margin-inline: auto;
+}
+.opp-end-emphasis {
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.5;
+  color: var(--opp-ink);
+  margin-top: 30px;
+}
+.opp-end .opp-actions {
+  justify-content: center;
+}
+.opp-end .opp-caption {
+  margin-top: 20px;
+}
+.opp-disclosure {
+  border-top: 1px solid var(--line);
+  padding-block: 30px 45px;
+}
+.opp-disclosure p {
+  font-size: 12px;
+  line-height: 1.85;
+  max-width: 1120px;
+}
+@keyframes opp-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 1600px) {
+  .opp-hero-copy {
+    width: 45%;
+  }
+  .opp-hero-grid {
+    min-height: 810px;
+  }
+  .opp-hero-backdrop {
+    object-position: center 43%;
+  }
+}
+@media (max-width: 1100px) {
+  .opp-heading {
+    gap: 45px;
+  }
+  .opp-hero-copy {
+    width: 48%;
+  }
+  .opp-hero-grid {
+    min-height: 780px;
+  }
+  .opp-hero-backdrop {
+    object-position: 48% center;
+  }
+  .opp-hero:before {
+    background: linear-gradient(
+      90deg,
+      #fffffff5 0%,
+      #ffffffc0 28%,
+      transparent 65%
+    );
+  }
+  .opp-start-grid {
+    gap: 40px;
+  }
+  .opp-benefits {
+    column-gap: 25px;
+  }
+  .opp-benefit-featured {
+    padding: 28px;
+    margin-right: 0;
+  }
+  .opp-benefit-featured h3 {
+    font-size: 46px;
+  }
+}
+@media (max-width: 980px) {
+  .opp-benefit-featured {
+    background-position: 25% 25%;
+  }
+  .opp-hero-backdrop {
+    object-position: 30% center;
+  }
+  .opp-hero-copy {
+    width: 49%;
+  }
+  .opp-hero-copy > p:not(.opp-caption) {
+    font-size: 14px;
+  }
+  .opp-hero-grid {
+    min-height: 740px;
+  }
+  .opp-benefit-featured h3 {
+    font-size: 39px;
+  }
+  .opp-benefit-featured p {
+    font-size: 14px;
+  }
+  .opp-start-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .opp-steps h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 760px) {
+  .opp-section {
+    padding: 65px 0;
+  }
+  .opp-page > section {
+    scroll-margin-top: 95px;
+  }
+  .opp-page h1,
+  .opp-page h2 {
+    font-size: 39px;
+  }
+  .opp-heading,
+  .opp-start-grid,
+  .opp-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .opp-heading {
+    margin-bottom: 35px;
+  }
+  .opp-section-head {
+    margin-bottom: 38px;
+  }
+  .opp-hero:before {
+    background: linear-gradient(
+      90deg,
+      #fffffffa 0%,
+      #ffffffe6 44%,
+      #ffffff80 66%,
+      transparent 100%
+    );
+  }
+  .opp-hero-backdrop {
+    object-position: 46% center;
+  }
+  .opp-hero-grid {
+    min-height: 740px;
+    padding-block: 48px;
+    align-items: flex-start;
+  }
+  .opp-hero-copy {
+    width: 65%;
+    max-width: 460px;
+    animation: none;
+  }
+  .opp-hero h1 {
+    max-width: 600px;
+    margin-bottom: 27px;
+  }
+  .opp-hero-copy > p:not(.opp-caption) {
+    font-size: 14px;
+    max-width: 560px;
+  }
+  .opp-hero-copy > p.opp-caption {
+    font-size: 12px;
+  }
+  .opp-lead {
+    font-size: 16px;
+  }
+  .opp-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 26px;
+  }
+  .opp-benefit-featured {
+    background-position: center top;
+    grid-column: 1/-1;
+    grid-row: auto;
+    padding: 32px;
+    margin-bottom: 10px;
+  }
+  .opp-benefit-featured h3 {
+    font-size: 48px;
+    max-width: 350px;
+    margin: auto 0 20px;
+  }
+  .opp-benefit-featured p {
+    font-size: 15px;
+    max-width: 480px;
+  }
+  .opp-benefit {
+    padding: 26px 0;
+  }
+  .opp-benefit h3 {
+    font-size: 23px;
+  }
+  .opp-benefit p {
+    font-size: 15px;
+  }
+  .opp-income-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .opp-income-list li {
+    grid-template-columns: 45px 1fr;
+    padding: 26px 0;
+  }
+  .opp-income-list h3 {
+    font-size: 24px;
+  }
+  .opp-income-list p {
+    font-size: 15px;
+  }
+  .opp-planning-photo {
+    min-height: 0;
+    height: 380px;
+  }
+  .opp-planning-photo img {
+    object-position: center;
+  }
+  .opp-steps {
+    margin-top: 0;
+  }
+  .opp-steps h3 {
+    font-size: 24px;
+  }
+  .opp-steps p {
+    font-size: 15px;
+  }
+  .opp-faq-grid .e-faq summary {
+    font-size: 16px;
+  }
+  .opp-end {
+    padding-block: 75px;
+  }
+  .opp-end h2 {
+    font-size: 46px;
+  }
+  .opp-end-emphasis {
+    font-size: 25px;
+  }
+  .opp-disclosure {
+    padding-block: 25px 35px;
+  }
+}
+@media (max-width: 480px) {
+  .opp-page h1,
+  .opp-page h2 {
+    font-size: 36px;
+  }
+  .opp-hero-backdrop {
+    object-position: 53% center;
+  }
+  .opp-hero-grid {
+    min-height: 800px;
+  }
+  .opp-hero-copy {
+    width: 70%;
+  }
+
+  .opp-page .e-button {
+    font-size: 12px;
+    padding: 16px 19px;
+    gap: 18px;
+    width: 100%;
+    text-align: left;
+  }
+  .opp-hero .e-button {
+    width: 100%;
+    min-width: 0;
+  }
+  .opp-actions {
+    width: 100%;
+  }
+
+  .opp-benefits {
+    grid-template-columns: 1fr;
+  }
+  .opp-benefit-featured {
+    grid-column: auto;
+    padding: 30px;
+    margin-bottom: 5px;
+  }
+  .opp-benefit-featured h3 {
+    font-size: 47px;
+  }
+  .opp-benefit-featured .opp-benefit-meta {
+    margin-bottom: 10px;
+  }
+  .opp-planning-photo {
+    height: 300px;
+  }
+  .opp-step-marker {
+    font-size: 10px;
+  }
+  .opp-end h2 {
+    font-size: 42px;
+  }
+
+  .opp-end .opp-caption {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opp-hero-copy {
+    animation: none;
+  }
+}

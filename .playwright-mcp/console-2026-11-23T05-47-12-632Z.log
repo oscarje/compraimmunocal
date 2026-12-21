@@ -1,0 +1,20 @@
+[    5259ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4321/favicon.svg:1
+[  267864ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4321/@vite/client:1599
+[ 1475745ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4321/@vite/client:1599
+[62857844ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2:1
+[62857849ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/styles/science-people.css:1
+[62857849ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/styles/science.css:1
+[63764820ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4321/@vite/client:1599
+[76443512ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/styles/science-people.css:1
+[76443513ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/styles/restored-components.css:1
+[76443514ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/layout/BrandLogo.astro?astro&type=style&index=0&lang.css:1
+[76443514ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/layout/ProductNavigation.astro?astro&type=style&index=0&lang.css:1
+[76443514ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/analytics/CookieConsent.astro?astro&type=style&index=0&lang.css:1
+[76443515ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/media/VideoSection.astro?astro&type=style&index=0&lang.css:1
+[76443515ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/styles/science.css:1
+[76443515ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/layout/ProductNavigation.astro?astro&type=script&index=0&lang.ts:1
+[76443515ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/science/SciencePeople.astro?astro&type=script&index=0&lang.ts:1
+[76443516ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/analytics/CookieConsent.astro?astro&type=script&index=0&lang.ts:1
+[76443516ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/components/analytics/AnalyticsScripts.astro?astro&type=script&index=0&lang.ts:1
+[76443516ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/layouts/EditorialLayout.astro?astro&type=script&index=0&lang.ts:1
+[76443516ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:4321/src/pages/ciencia/index.astro?astro&type=script&index=0&lang.ts:1

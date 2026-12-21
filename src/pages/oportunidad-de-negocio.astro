@@ -1,0 +1,267 @@
+---
+import { Image } from 'astro:assets';
+import collaboration from '../assets/opportunity/Colaboración.webp';
+import {
+  Clock,
+  TrendingUp,
+  Gift,
+  Laptop,
+  BookOpen,
+  Users,
+  Award,
+} from 'lucide-astro';
+import Layout from '../layouts/EditorialLayout.astro';
+import Contact from '../components/editorial/Contact.astro';
+import VideoSection from '../components/media/VideoSection.astro';
+import {
+  benefits,
+  incomeWays,
+  startingSteps,
+  opportunityFaqs,
+} from '../data/opportunity';
+import '../styles/opportunity.css';
+const benefitIcons = [Clock, TrendingUp, Gift, Laptop, BookOpen, Users, Award];
+---
+
+<Layout
+  title="Oportunidad de negocio Immunotec en Perú | Información"
+  description="Descubre cómo ser Consultor Independiente de Immunotec: beneficios, formas de ganar y opciones para comenzar en Perú."
+  pageType="recruitment"
+>
+  <div class="opp-page">
+    <section
+      class="opp-hero"
+      id="tu-oportunidad"
+      aria-labelledby="opp-title"
+      data-analytics-section="tu-oportunidad"
+    >
+      <img
+        class="opp-hero-backdrop"
+        src="/images/oportunidad-editorial.webp"
+        alt=""
+        width="1672"
+        height="941"
+        fetchpriority="high"
+        loading="eager"
+      />
+      <div class="e-wrap opp-hero-grid">
+        <div class="opp-hero-copy" data-enter>
+          <h1 id="opp-title">
+            <span>Tu propio negocio</span><em>A tu manera!</em>
+          </h1>
+          <p class="opp-lead">
+            Imagina tener la oportunidad de desarrollar tu propio negocio,
+            generar ingresos adicionales y crecer personal y profesionalmente,
+            mientras compartes productos de bienestar.
+          </p>
+          <p>
+            Con Immunotec puedes dar ese primer paso y comenzar a construir un
+            proyecto a tu ritmo.
+          </p>
+          <div class="opp-actions">
+            <Contact
+              intent="opportunity"
+              section="opportunity_hero"
+              label="QUIERO SER PARTE"
+              message="Hola, vi la oportunidad de negocio Immunotec y quiero ser parte. Me gustaría conocer cómo empezar como consultor independiente."
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="opp-section"
+      id="como-empezar"
+      aria-labelledby="opp-start-title"
+      data-analytics-section="como-empezar"
+    >
+      <div class="e-wrap">
+        <div class="opp-section-head">
+          <h2 id="opp-start-title">
+            Tu próximo capítulo<br /><em>comienza aquí.</em>
+          </h2>
+        </div>
+        <div class="opp-start-grid">
+          <div class="opp-planning-photo">
+            <Image
+              src={collaboration}
+              alt="Escena ilustrativa de personas compartiendo ideas alrededor de una computadora."
+              width={1536}
+              widths={[400, 700, 1000, 1536]}
+              sizes="(max-width: 760px) 100vw, 50vw"
+              format="webp"
+              loading="lazy"
+            />
+          </div>
+          <ol class="opp-steps">
+            {
+              startingSteps.map(([title, text], i) => (
+                <li>
+                  <>
+                    <span class="opp-step-marker">Paso {i + 1}</span>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="opp-section opp-pale"
+      id="beneficios"
+      aria-labelledby="opp-benefits-title"
+      data-analytics-section="beneficios"
+    >
+      <div class="e-wrap">
+        <div class="opp-section-head">
+          <h2 id="opp-benefits-title">
+            Descubre todo lo que<br /><em>puedes construir.</em>
+          </h2>
+        </div>
+        <div class="opp-benefits">
+          {
+            benefits.map(([title, text], i) => {
+              const Icon = benefitIcons[i];
+              return (
+                <article
+                  class:list={[
+                    'opp-benefit',
+                    { 'opp-benefit-featured': i === 0 },
+                  ]}
+                >
+                  <div class="opp-benefit-meta">
+                    {i !== 0 && <h3>{title}</h3>}
+                    {Icon && (
+                      <Icon size={23} stroke-width={1.35} aria-hidden="true" />
+                    )}
+                  </div>
+                  <>
+                    {i === 0 && <h3>{title}</h3>}
+                    <p>{text}</p>
+                    {i === 0 && (
+                      <div class="opp-actions">
+                        <Contact
+                          intent="opportunity"
+                          section="opportunity_benefits"
+                          label="QUIERO CONOCER LOS BENEFICIOS"
+                          message="Hola, quiero conocer los beneficios de ser Consultor Independiente de Immunotec y las condiciones para acceder a ellos."
+                        />
+                      </div>
+                    )}
+                  </>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="opp-section"
+      id="formas-de-ganar"
+      aria-labelledby="opp-income-title"
+      data-analytics-section="formas-de-ganar"
+    >
+      <div class="e-wrap">
+        <div class="opp-heading">
+          <div>
+            <h2 id="opp-income-title">
+              Entiende de dónde<br /><em>pueden venir tus ganancias.</em>
+            </h2>
+          </div><p class="opp-lead">
+            Cada venta, cada cliente y cada paso que das para hacer crecer tu
+            negocio puede abrirte nuevas oportunidades de generar ingresos.
+          </p>
+        </div>
+        <ol class="opp-income-list">
+          {
+            incomeWays.map(([title, text], i) => (
+              <li>
+                <>
+                  <span class="opp-number">0{i + 1}</span>
+                  <div>
+                    <>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </>
+                  </div>
+                </>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <VideoSection
+      id="opportunity-video"
+      videoId="8OvRsycVJuI"
+      eyebrow=""
+      title="Conoce la oportunidad de negocio"
+      analyticsSection="opportunity_video"
+    />
+
+    <section
+      class="opp-section opp-pale"
+      id="preguntas"
+      aria-labelledby="opp-faq-title"
+      data-analytics-section="preguntas"
+    >
+      <div class="e-wrap opp-faq-grid">
+        <div>
+          <h2 id="opp-faq-title">
+            ¿Tienes preguntas?<br /><em>Aquí comenzamos a resolverlas.</em>
+          </h2>
+        </div><div class="e-faq">
+          {
+            opportunityFaqs.map(([question, answer]) => (
+              <details>
+                <>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="opp-section opp-end"
+      id="quiero-ser-parte"
+      aria-labelledby="opp-close-title"
+      data-analytics-section="quiero-ser-parte"
+    >
+      <div class="e-wrap opp-end-grid">
+        <div>
+          <h2 id="opp-close-title">
+            Las grandes historias comienzan<br /><em>con un primer paso.</em>
+          </h2>
+          <p class="opp-lead">
+            Quizás buscas generar ingresos adicionales o sueñas con tener tu
+            propio negocio y compartir nuevas oportunidades con otras personas.
+          </p>
+          <p class="opp-end-emphasis">
+            No necesitas tener todo resuelto para dar el primer paso hacia lo
+            que quieres construir.
+          </p>
+          <div class="opp-actions">
+            <Contact
+              intent="opportunity"
+              section="opportunity_close"
+              label="QUIERO SER PARTE DE IMMUNOTEC"
+              message="Hola, quiero ser parte de Immunotec. Me gustaría conversar y resolver mis dudas sobre cómo comenzar como consultor independiente en Perú."
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

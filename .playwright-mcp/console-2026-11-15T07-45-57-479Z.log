@@ -1,0 +1,2 @@
+[     565ms] [ERROR] Failed to load resource: net::ERR_FAILED @ chrome-extension://invalid/:1
+[    1012ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://cdn.immunotec.com/favicon.ico:1

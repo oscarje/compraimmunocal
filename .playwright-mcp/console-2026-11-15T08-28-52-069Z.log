@@ -1,0 +1,2 @@
+[ 3258513ms] [LOG] [vite] server connection lost. Polling for restart... @ http://127.0.0.1:4321/@vite/client:1599
+[30394184ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://127.0.0.1:4321/src/lib/analytics/core.ts:1

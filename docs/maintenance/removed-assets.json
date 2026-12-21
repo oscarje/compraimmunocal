@@ -1,0 +1,254 @@
+{
+  "unused_images_removed": [
+    {
+      "file": "public/LogotipoImmunotec.png",
+      "bytes": 1000302
+    },
+    {
+      "file": "public/ExhibiciónProductos.png",
+      "bytes": 2052029
+    },
+    {
+      "file": "public/favicon.svg",
+      "bytes": 346
+    },
+    {
+      "file": "public/images/editorial-background.webp",
+      "bytes": 50690
+    },
+    {
+      "file": "public/images/science-concept.webp",
+      "bytes": 28856
+    },
+    {
+      "file": "public/images/glutathione-molecule.svg",
+      "bytes": 5310
+    },
+    {
+      "file": "public/images/oportunidad-planificar.webp",
+      "bytes": 131250
+    },
+    {
+      "file": "public/images/ciencia/celula-editorial.webp",
+      "bytes": 199558
+    },
+    {
+      "file": "public/images/ciencia/molecula.svg",
+      "bytes": 4995
+    },
+    {
+      "file": "public/images/ciencia/laboratorio.webp",
+      "bytes": 81366
+    },
+    {
+      "file": "src/assets/product-gallery/cafe-bebidas.webp",
+      "bytes": 53874
+    },
+    {
+      "file": "src/assets/product-gallery/cafe-etiqueta-referencia.png",
+      "bytes": 1747589
+    },
+    {
+      "file": "src/assets/product-gallery/omega-etiqueta.webp",
+      "bytes": 127388
+    },
+    {
+      "file": "src/assets/product-gallery/omega-frontal.webp",
+      "bytes": 22938
+    },
+    {
+      "file": "src/assets/product-gallery/omega-vista-posterior.webp",
+      "bytes": 53800
+    },
+    {
+      "file": "src/assets/product-gallery/optimizer-ambiente-v2.webp",
+      "bytes": 262006
+    },
+    {
+      "file": "src/assets/product-gallery/optimizer-ambiente.webp",
+      "bytes": 122348
+    },
+    {
+      "file": "src/assets/product-gallery/optimizer-etiqueta-referencia.png",
+      "bytes": 338927
+    },
+    {
+      "file": "src/assets/product-gallery/optimizer-etiqueta.webp",
+      "bytes": 88310
+    },
+    {
+      "file": "src/assets/product-gallery/optimizer-frontal.webp",
+      "bytes": 68140
+    },
+    {
+      "file": "src/assets/product-gallery/original-ambiente-v2.webp",
+      "bytes": 261968
+    },
+    {
+      "file": "src/assets/product-gallery/original-ambiente.webp",
+      "bytes": 106638
+    },
+    {
+      "file": "src/assets/product-gallery/original-beneficios-referencia.png",
+      "bytes": 214005
+    },
+    {
+      "file": "src/assets/product-gallery/original-estudio-v2.webp",
+      "bytes": 144456
+    },
+    {
+      "file": "src/assets/product-gallery/original-frontal.webp",
+      "bytes": 33758
+    },
+    {
+      "file": "src/assets/product-gallery/performance-frontal.webp",
+      "bytes": 64540
+    },
+    {
+      "file": "src/assets/product-gallery/platinum-ambiente.webp",
+      "bytes": 159924
+    },
+    {
+      "file": "src/assets/product-gallery/platinum-beneficios-referencia.png",
+      "bytes": 938444
+    },
+    {
+      "file": "src/assets/product-gallery/platinum-etiqueta-referencia.png",
+      "bytes": 1620366
+    },
+    {
+      "file": "src/assets/product-gallery/platinum-etiqueta.webp",
+      "bytes": 99768
+    },
+    {
+      "file": "src/assets/product-gallery/platinum-frontal.webp",
+      "bytes": 24078
+    },
+    {
+      "file": "src/assets/product-gallery/preparacion-proteina.webp",
+      "bytes": 72388
+    },
+    {
+      "file": "src/assets/product-gallery/probio-ambiente.webp",
+      "bytes": 100544
+    },
+    {
+      "file": "src/assets/product-gallery/probio-etiqueta-referencia.png",
+      "bytes": 1997452
+    },
+    {
+      "file": "src/assets/product-gallery/probio-etiqueta.webp",
+      "bytes": 103056
+    },
+    {
+      "file": "src/assets/product-gallery/sport-ambiente-v2.webp",
+      "bytes": 300616
+    },
+    {
+      "file": "src/assets/product-gallery/sport-ambiente.webp",
+      "bytes": 76264
+    },
+    {
+      "file": "src/assets/product-gallery/sport-beneficios-referencia.png",
+      "bytes": 836129
+    },
+    {
+      "file": "src/assets/product-gallery/sport-etiqueta-referencia.png",
+      "bytes": 3186075
+    },
+    {
+      "file": "src/assets/product-gallery/sport-etiqueta.webp",
+      "bytes": 82276
+    },
+    {
+      "file": "src/assets/product-gallery/sport-frontal.webp",
+      "bytes": 22558
+    },
+    {
+      "file": "src/assets/home/proteccion-celular.webp",
+      "bytes": 34454
+    },
+    {
+      "file": "src/assets/backgrounds/oportunidad.webp",
+      "reason": "Fondo sin campaña activa"
+    }
+  ],
+  "images_moved_and_optimized": [
+    {
+      "file": "public/productos/immunocal-azul.png",
+      "bytes": 1767421
+    },
+    {
+      "file": "public/productos/immunocal-cafe.png",
+      "bytes": 1585547
+    },
+    {
+      "file": "public/productos/immunocal-omega-gen-v.png",
+      "bytes": 1170040
+    },
+    {
+      "file": "public/productos/immunocal-optimizer.png",
+      "bytes": 1847285
+    },
+    {
+      "file": "public/productos/immunocal-performance.png",
+      "bytes": 2047589
+    },
+    {
+      "file": "public/productos/immunocal-plateado.png",
+      "bytes": 2065238
+    },
+    {
+      "file": "public/productos/immunocal-probio-3.png",
+      "bytes": 1185196
+    },
+    {
+      "file": "public/productos/immunocal-sport.png",
+      "bytes": 1764362
+    },
+    {
+      "file": "public/fondos/immunocal-azul.png",
+      "bytes": 1454322
+    },
+    {
+      "file": "public/fondos/immunocal-cafe.png",
+      "bytes": 1497576
+    },
+    {
+      "file": "public/fondos/immunocal-omega-gen-v.webp",
+      "bytes": 13264
+    },
+    {
+      "file": "public/fondos/immunocal-optimizer.png",
+      "bytes": 1491887
+    },
+    {
+      "file": "public/fondos/immunocal-performance.webp",
+      "bytes": 12704
+    },
+    {
+      "file": "public/fondos/immunocal-plateado.webp",
+      "bytes": 16008
+    },
+    {
+      "file": "public/fondos/immunocal-probio-3.png",
+      "bytes": 1321099
+    },
+    {
+      "file": "public/fondos/immunocal-sport.png",
+      "bytes": 1612967
+    },
+    {
+      "file": "public/fondos/oportunidad.png",
+      "bytes": 1689228
+    },
+    {
+      "file": "public/oportunidad/Colaboración.png",
+      "bytes": 2330871
+    }
+  ],
+  "covers_converted_to_webp": [
+    "src/assets/product-gallery/original-portada.png",
+    "src/assets/product-gallery/platinum-portada.png"
+  ]
+}

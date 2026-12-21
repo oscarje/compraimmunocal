@@ -1,0 +1,288 @@
+---
+import { Image } from 'astro:assets';
+import cellularProtection from '../../assets/home/celula-aislada.webp';
+---
+
+<section
+  data-analytics-section="home_glutathione"
+  class="glutathione"
+  aria-labelledby="glutathione-title"
+  data-glutathione
+>
+  <div class="e-wrap glutathione-grid">
+    <div class="glutathione-copy intro" data-glutathione-copy>
+      <p class="e-eyebrow">DÉCADAS DE INVESTIGACIÓN</p>
+      <h2 id="glutathione-title">
+        Glutatión.<br /><em>Mucho más que una molécula.</em>
+      </h2>
+      <p class="intro-description">
+        El papel del glutatión en la protección de nuestras células ha sido objeto de décadas de investigación científica, permitiendo comprender mejor cómo la nutrición puede contribuir a nuestra salud y bienestar.
+      </p>
+    </div>
+    <div class="molecule-stage">
+      <div class="molecule-motion" data-molecule-motion>
+        <Image
+          src={cellularProtection}
+          width={1000}
+          widths={[320, 600, 1000]}
+          sizes="(max-width: 760px) calc(100vw - 40px), 44vw"
+          format="webp"
+          alt="Ilustración conceptual de una célula azul con núcleo violeta y reflejos dorados, aislada sobre fondo transparente."
+          loading="lazy"
+        />
+      </div>
+    </div>
+    <div class="glutathione-copy invitation" data-glutathione-copy>
+      <span class="science-index">LA CIENCIA DETRÁS DE IMMUNOCAL</span>
+      <h3>No todas las proteínas son iguales.</h3>
+      <p>
+        Lo que distingue a Immunocal es su proceso de elaboración patentado, diseñado para conservar la estructura natural de las proteínas del suero de leche y mantener sus propiedades originales.
+      </p>
+      <a class="glutathione-link" href="/ciencia/"
+        >Conoce qué hace diferente a Immunocal <span aria-hidden="true">↗</span
+        ></a
+      >
+    </div>
+  </div>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>('[data-glutathione]');
+  if (section) {
+    const molecule = section.querySelector<HTMLElement>(
+      '[data-molecule-motion]',
+    );
+    const copies = section.querySelectorAll<HTMLElement>(
+      '[data-glutathione-copy]',
+    );
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = false;
+    let frame = 0;
+    const draw = () => {
+      frame = 0;
+      if (!molecule || reduced.matches || !inView) return;
+      const bounds = section.getBoundingClientRect();
+      const progress = Math.max(
+        -1,
+        Math.min(
+          1,
+          (window.innerHeight / 2 - bounds.top - bounds.height / 2) /
+            ((window.innerHeight + bounds.height) / 2),
+        ),
+      );
+      molecule.style.transform = `translate3d(0,${(progress * -16).toFixed(2)}px,0) rotate(${(progress * 2).toFixed(2)}deg)`;
+    };
+    const schedule = () => {
+      if (!frame && inView && !reduced.matches)
+        frame = requestAnimationFrame(draw);
+    };
+    const reset = () => {
+      if (reduced.matches) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        if (molecule) molecule.style.transform = 'none';
+        copies.forEach((copy) => copy.classList.add('is-visible'));
+      } else schedule();
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          if (inView) {
+            copies.forEach((copy) => copy.classList.add('is-visible'));
+            schedule();
+          }
+        },
+        { rootMargin: '60px 0px', threshold: 0 },
+      );
+      if (!reduced.matches) section.classList.add('motion-ready');
+      observer.observe(section);
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      reduced.addEventListener('change', reset);
+    }
+    reset();
+  }
+</script>
+<style>
+  .glutathione {
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    padding: 70px 0;
+    overflow: hidden;
+  }
+  .glutathione-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 24px;
+    align-items: center;
+    min-height: 360px;
+  }
+  .glutathione-copy {
+    position: relative;
+    z-index: 2;
+  }
+  .glutathione-copy .e-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    margin-bottom: 22px;
+  }
+  .glutathione h2 {
+    font-size: clamp(33px, 3.1vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .glutathione h2 em {
+    font-weight: 400;
+  }
+  .intro-description {
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 1.85;
+    max-width: 275px;
+  }
+  .science-index {
+    display: block;
+    font-size: 9px;
+    line-height: 1.6;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    color: var(--muted);
+    margin-bottom: 23px;
+  }
+  .invitation h3 {
+    font-family: var(--serif);
+    font-size: 31px;
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+  }
+  .invitation > p {
+    font-size: 14px;
+    line-height: 1.85;
+    max-width: 265px;
+  }
+  .glutathione-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 26px;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 1px solid #a4b5c5;
+    margin-top: 24px;
+    padding-block: 10px;
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .glutathione-link span {
+    transition: transform 0.2s;
+  }
+  .glutathione-link:hover span {
+    transform: translate(2px, -2px);
+  }
+  .glutathione-link:hover {
+    border-color: var(--blue);
+  }
+  .molecule-stage {
+    position: relative;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    isolation: isolate;
+  }
+  .molecule-motion {
+    position: relative;
+    width: 88%;
+    max-width: 608px;
+    will-change: transform;
+  }
+  .molecule-motion img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .motion-ready [data-glutathione-copy] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
+  }
+  .motion-ready .invitation {
+    transition-delay: 0.12s;
+  }
+  .motion-ready [data-glutathione-copy].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 1100px) {
+    .glutathione-grid {
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 16px;
+    }
+    .glutathione h2 {
+      font-size: 36px;
+    }
+    .invitation h3 {
+      font-size: 28px;
+    }
+  }
+  @media (max-width: 760px) {
+    .glutathione {
+      padding: 48px 0;
+    }
+    .glutathione-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .glutathione h2 {
+      font-size: 39px;
+    }
+
+    .intro-description {
+      margin-top: 18px;
+      max-width: 340px;
+      font-size: 15px;
+    }
+    .molecule-stage {
+      width: min(100%, 380px);
+      justify-self: center;
+      aspect-ratio: 1;
+      margin: 26px 0;
+    }
+    .invitation {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .science-index {
+      margin-bottom: 16px;
+    }
+    .invitation h3 {
+      font-size: 30px;
+    }
+
+    .invitation > p {
+      max-width: 340px;
+      font-size: 15px;
+    }
+    .glutathione-link {
+      margin-top: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-ready [data-glutathione-copy] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .molecule-motion {
+      will-change: auto;
+      transform: none !important;
+    }
+    .glutathione-link span {
+      transition: none;
+    }
+  }
+</style>

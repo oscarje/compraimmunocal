@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="Esta ruta no está disponible. Vuelve a explorar productos, ciencia y lecturas de este sitio."
+  noindex
+  pageType="not_found"
+  ><section class="section">
+    <div class="container" style="text-align:center;padding:60px 0">
+      <span class="eyebrow" style="justify-content:center">ERROR 404</span><h1>
+        Volvamos a un buen punto de partida.
+      </h1><p class="muted">No encontramos la página que buscas.</p><div
+        class="actions"
+        style="justify-content:center"
+      >
+        <a href="/" class="btn">Ir al inicio</a><a
+          href="/productos/"
+          class="btn secondary">Explorar productos</a
+        >
+      </div>
+    </div>
+  </section></BaseLayout
+>

@@ -1,0 +1,244 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowLeft, ArrowRight } from 'lucide-astro';
+import ProductCard from '../products/ProductCard.astro';
+interface Props {
+  products: CollectionEntry<'products'>[];
+}
+const { products } = Astro.props;
+---
+
+<section
+  data-analytics-section="product_list"
+  class="product-line section"
+  id="productos"
+>
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <span class="eyebrow">DESCUBRE LAS PRESENTACIONES</span><h2>
+          Encuentra tu próximo<br /><em>ritual de bienestar.</em>
+        </h2>
+      </div>
+    </div><div
+      class="product-carousel"
+      data-product-carousel
+      role="region"
+      aria-label="Presentaciones de productos"
+    >
+      <button
+        class="carousel-arrow previous"
+        data-product-previous
+        aria-label="Ver productos anteriores"
+        hidden><ArrowLeft size={22} /></button
+      ><div
+        class="product-track"
+        data-product-list
+        tabindex="0"
+        aria-label="Productos: desplázate horizontalmente"
+      >
+        {
+          products.map((product) => (
+            <div class="product-slide">
+              <ProductCard product={product} />
+            </div>
+          ))
+        }
+      </div><button
+        class="carousel-arrow next"
+        data-product-next
+        aria-label="Ver siguientes productos"
+        hidden><ArrowRight size={22} /></button
+      >
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-product-carousel]');
+  const track = root?.querySelector<HTMLElement>('[data-product-list]');
+  if (root && track) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number | undefined;
+    let focused = false;
+    let hovered = false;
+    let interacting = false;
+    const stop = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+    };
+    const move = (direction: number) => {
+      const slide = track.querySelector<HTMLElement>('.product-slide');
+      const step = (slide?.getBoundingClientRect().width || 280) + 20;
+      const max = track.scrollWidth - track.clientWidth;
+      const end = direction > 0 && track.scrollLeft >= max - 4;
+      const start = direction < 0 && track.scrollLeft <= 4;
+      track.scrollTo({
+        left: end ? 0 : start ? max : track.scrollLeft + direction * step,
+        behavior: motion.matches ? 'instant' : 'smooth',
+      });
+    };
+    const schedule = () => {
+      stop();
+      if (
+        !motion.matches &&
+        !focused &&
+        !hovered &&
+        !interacting &&
+        !document.hidden
+      )
+        timer = window.setTimeout(() => {
+          move(1);
+          schedule();
+        }, 5000);
+    };
+    root
+      .querySelectorAll<HTMLButtonElement>('.carousel-arrow')
+      .forEach((button) => {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          move(button.hasAttribute('data-product-next') ? 1 : -1);
+          schedule();
+        });
+      });
+    root.addEventListener('mouseenter', () => {
+      hovered = true;
+      schedule();
+    });
+    root.addEventListener('mouseleave', () => {
+      hovered = false;
+      schedule();
+    });
+    root.addEventListener('focusin', () => {
+      focused = true;
+      schedule();
+    });
+    root.addEventListener('focusout', (event) => {
+      focused = root.contains(event.relatedTarget as Node | null);
+      schedule();
+    });
+    track.addEventListener('keydown', (event) => {
+      if (
+        event.target !== track ||
+        !['ArrowLeft', 'ArrowRight'].includes(event.key)
+      )
+        return;
+      event.preventDefault();
+      move(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    track.addEventListener('pointerdown', () => {
+      interacting = true;
+      schedule();
+    });
+    window.addEventListener('pointerup', () => {
+      interacting = false;
+      schedule();
+    });
+    window.addEventListener('pointercancel', () => {
+      interacting = false;
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', schedule);
+    schedule();
+  }
+</script>
+<style>
+  .product-line {
+    background: #fff;
+  }
+  .section-top {
+    margin-bottom: 40px;
+  }
+  h2 em {
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--green);
+  }
+  .product-carousel {
+    position: relative;
+  }
+  .product-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 6px 0 12px;
+    overscroll-behavior-x: contain;
+  }
+  .product-track::-webkit-scrollbar {
+    display: none;
+  }
+  .product-slide {
+    flex: 0 0 calc((100% - 60px) / 4);
+    min-width: 0;
+    scroll-snap-align: start;
+    display: flex;
+  }
+  .product-slide :global(.product-card) {
+    width: 100%;
+  }
+  .carousel-arrow {
+    position: absolute;
+    z-index: 3;
+    top: 34%;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid #d4dfd6;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 4px 18px #173a5215;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .carousel-arrow:hover {
+    background: #e8eee6;
+    transform: scale(1.05);
+  }
+  .previous {
+    left: -23px;
+  }
+  .next {
+    right: -23px;
+  }
+  @media (max-width: 1000px) {
+    .product-slide {
+      flex-basis: calc((100% - 40px) / 3);
+    }
+  }
+  @media (max-width: 760px) {
+    .previous {
+      left: -14px;
+    }
+    .next {
+      right: -14px;
+    }
+    .product-slide {
+      flex-basis: calc((100% - 20px) / 2);
+    }
+  }
+  @media (max-width: 480px) {
+    .product-slide {
+      flex-basis: 86%;
+    }
+    .carousel-arrow {
+      width: 42px;
+      height: 42px;
+    }
+    .previous {
+      left: -14px;
+    }
+    .next {
+      right: -14px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-arrow {
+      transition: none;
+    }
+  }
+</style>

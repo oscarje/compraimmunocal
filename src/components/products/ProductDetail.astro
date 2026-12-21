@@ -1,0 +1,323 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/EditorialLayout.astro';
+import ProductGallery from './ProductGallery.astro';
+import ProductBuyButton from './ProductBuyButton.astro';
+import ProductStory from './ProductStory.astro';
+import VideoSection from '../media/VideoSection.astro';
+import VideoTestimonials from '../media/VideoTestimonials.astro';
+import { productCreative } from '../../data/productCreative';
+import { Check, ArrowUpRight } from 'lucide-astro';
+import ProductCard from './ProductCard.astro';
+import { productCommerce } from '../../data/productCommerce';
+import '../../styles/product-detail.css';
+import '../../styles/product-creative.css';
+import { productSEO, canonicalUrl } from '../../config/seo';
+import { site } from '../../config/site';
+import { approvedImage } from '../../lib/helpers/assets';
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+const { product } = Astro.props;
+const id = product.id;
+const name = product.data.name;
+const content = productCommerce[id];
+if (!content) throw new Error(`Falta el contenido comercial de ${id}`);
+const showFormula = !['immunocal-platinum', 'immunocal-omega-gen-v'].includes(
+  id,
+);
+const hasPreparation =
+  showFormula && !!content.preparationTitle && !!content.steps?.length;
+const productVideos: Record<string, string> = {
+  'immunocal-original': 'yJy44pTkdb0',
+  'immunocal-platinum': 'D6Bz4gji0X4',
+  'immunocal-sport': 'uNO1aO4u4ss',
+  'immunocal-optimizer': 'aOxNjYQ2Osk',
+  'immunocal-performance': 'qdbxZbPLNRg',
+  'immunocal-omega-gen-v': '6Nqg2AsyUGA',
+  'immunocal-probio-3': 'IQKjocynE_c',
+  'immunotec-cafe': 'RR2ALGxCBYI',
+};
+const videoId = productVideos[id];
+const sportTestimonials = [
+  { id: 'Scl8a0iFZLA', title: 'Testimonio de Immunocal Sport 1' },
+  { id: '_eQQuRpgef4', title: 'Testimonio de Immunocal Sport 2' },
+  { id: 'lDZtDXMSsas', title: 'Testimonio de Immunocal Sport 3' },
+  { id: '_hLrYLfgsG4', title: 'Testimonio de Immunocal Sport 4' },
+];
+const seo = productSEO[id];
+if (!seo) throw new Error(`Faltan metadatos SEO de ${id}`);
+const image = approvedImage(id)?.src || '/images/social-immunocal.webp';
+const schema = {
+  '@type': 'ItemPage',
+  mainEntity: {
+    '@type': 'Product',
+    name,
+    description: seo.description,
+    image: new URL(image, site.url).href,
+    url: canonicalUrl(`/productos/${id}/`, site.url),
+    brand: { '@type': 'Brand', name: 'Immunotec' },
+  },
+};
+const creative = productCreative[id];
+if (!creative) throw new Error(`Falta la dirección visual de ${id}`);
+const allProducts = await getCollection('products');
+const related = creative.related
+  .map((slug) => allProducts.find((item) => item.id === slug))
+  .filter((item): item is CollectionEntry<'products'> => !!item);
+const themeStyle = `--pd-blue:${creative.accent};--pd-surface:${creative.surface};--pd-ink:${creative.ink};--pd-muted:${creative.muted};--ps-bg:${creative.storyBg};--ps-ink:${creative.storyInk};--ps-muted:${creative.storyMuted};`;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  image={image}
+  imageAlt={`Presentación de ${name}`}
+  schema={schema}
+  pageType="product"
+>
+  <article
+    class:list={['pd-page', `pd-theme-${creative.theme}`]}
+    style={themeStyle}
+    data-product-theme={creative.theme}
+    data-product-detail
+    data-product-view={id}
+    data-item-name={name}
+    data-item-category={product.data.category}
+  >
+    <section
+      data-analytics-section="product_detail"
+      class="pd-product"
+      aria-labelledby="pd-title"
+    >
+      <div class="e-wrap">
+        <nav class="pd-breadcrumb" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a><span aria-hidden="true">/</span><a
+            href="/productos/">Productos</a
+          ><span aria-hidden="true">/</span><span aria-current="page"
+            >{name}</span
+          >
+        </nav>
+        <div class="pd-product-grid">
+          <ProductGallery id={id} name={name} />
+          <div class="pd-purchase">
+            <div class="pd-product-heading">
+              <span class="pd-kicker">{creative.eyebrow}</span>
+              <h1 id="pd-title">{name}</h1>
+              <p class="pd-tagline">{creative.tagline}</p>
+            </div>
+            <div class="pd-purchase-body">
+              <p class="pd-description">{content.description}</p>
+              {
+                content.presentation && (
+                  <dl class="pd-pack">
+                    {content.presentation.map(([label, value]) => (
+                      <div>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )
+              }
+              <ProductBuyButton name={name} id={id} />
+              <p class="pd-buy-caption">
+                Escríbenos para resolver tus dudas y hacer tu pedido.
+              </p>
+              <ul class="pd-highlights">
+                {
+                  content.benefits.map((benefit) => (
+                    <li>
+                      <>
+                        <Check size={17} aria-hidden="true" />
+                        <span>{benefit}</span>
+                      </>
+                    </li>
+                  ))
+                }
+              </ul>
+              {
+                showFormula && (
+                  <div class="pd-section-links">
+                    <a href="#ingredientes">
+                      Ver ingredientes{' '}
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                    {hasPreparation && (
+                      <a href="#preparacion">
+                        {content.preparationTitle}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                )
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <ProductStory creative={creative} />
+    {
+      showFormula && (
+        <section
+          class="pd-information"
+          aria-labelledby="pd-information-title"
+          data-analytics-section="product_information"
+        >
+          <div class="e-wrap">
+            <header class="pd-information-heading">
+              <div>
+                <span class="pd-kicker">LA FÓRMULA</span>
+                <h2 id="pd-information-title">{creative.formulaTitle}</h2>
+              </div>
+              <p>{creative.formulaBody}</p>
+            </header>
+            <div
+              class:list={[
+                'pd-formula-layout',
+                { 'has-preparation': hasPreparation },
+              ]}
+            >
+              <div
+                class="pd-composition"
+                id="ingredientes"
+                data-analytics-detail="ingredients"
+              >
+                <h3>Qué contiene</h3>
+                <dl class="pd-ingredients">
+                  {content.ingredients.map(([ingredient, description]) => (
+                    <div>
+                      <dt>{ingredient}</dt>
+                      <dd>{description}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {content.allergen && <p class="pd-note">{content.allergen}</p>}
+              </div>
+              {hasPreparation && (
+                <div
+                  class="pd-preparation-panel"
+                  id="preparacion"
+                  data-analytics-detail="preparation"
+                >
+                  <h3>{content.preparationTitle}</h3>
+                  <ol class="pd-preparation">
+                    {content.steps?.map((step, index) => (
+                      <li>
+                        <span aria-hidden="true">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <div>
+                          <h4>{step.title}</h4>
+                          <p>{step.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  {content.preparationNote && (
+                    <p class="pd-note">{content.preparationNote}</p>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )
+    }
+    {
+      videoId && (
+        <VideoSection
+          id={`video-${id}`}
+          videoId={videoId}
+          start={id === 'immunocal-original' ? 14 : 0}
+          title={`Conoce ${name}`}
+          accent={creative.accent}
+          analyticsSection="product_video"
+        />
+      )
+    }
+    {id === 'immunocal-sport' && (
+      <VideoTestimonials
+        id="sport-testimonials"
+        title="Experiencias con Immunocal Sport"
+        videos={sportTestimonials}
+        accent={creative.accent}
+        analyticsSection="product_testimonials"
+      />
+    )}
+    <section
+      class="pd-guide"
+      id="preguntas"
+      aria-labelledby="pd-guide-title"
+      data-analytics-section="product_questions"
+    >
+      <div class="e-wrap">
+        <header class="pd-guide-heading">
+          <span class="pd-kicker">ANTES DE ELEGIR</span>
+          <h2 id="pd-guide-title">{content.guideTitle}</h2>
+        </header>
+        <div class="pd-questions">
+          {
+            content.questions.map(({ question, answer }) => (
+              <details
+                class="pd-question"
+                name={`questions-${id}`}
+                data-analytics-detail={question}
+              >
+                <summary>
+                  {question}
+                  <span class="pd-accordion-symbol" aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="pd-related"
+      aria-labelledby="pd-related-title"
+      data-analytics-section="product_list"
+    >
+      <div class="e-wrap">
+        <div class="pd-related-heading">
+          <h2 id="pd-related-title">También puede interesarte.</h2><a
+            href="/productos/"
+            >Ver todos los productos <ArrowUpRight
+              size={18}
+              aria-hidden="true"
+            /></a
+          >
+        </div>
+        <div class="pd-related-grid">
+          {
+            related.map((item) => (
+              <ProductCard
+                product={item}
+                description={productCommerce[item.id]?.benefits[0]}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <div class="pd-mobile-buy" data-mobile-buy hidden>
+      <span class="pd-mobile-name">{name}</span>
+      <ProductBuyButton
+        name={name}
+        id={id}
+        placement="product_mobile_bar"
+        label="Comprar"
+      />
+    </div>
+  </article>
+</Layout>
+<script>
+  import { initProductDetail } from '../../lib/productDetail';
+  const root = document.querySelector<HTMLElement>('[data-product-detail]');
+  if (root) initProductDetail(root);
+</script>

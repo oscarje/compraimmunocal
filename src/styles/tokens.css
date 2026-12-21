@@ -1,0 +1,44 @@
+/* Single source of truth for every route and component. */
+:root {
+  --font-body: 'Manrope Variable', sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+  --ink: #183343;
+  --muted: #526773;
+  --blue: #113f89;
+  --blue-hover: #082e68;
+  --green: #258365;
+  --paper: #f9f8f4;
+  --surface: #ffffff;
+  --pale: #eaf0f3;
+  --sage: #e8eddf;
+  --line: #d5dcd9;
+  --border-control: #93a4ad;
+  --surface-disabled: #e4e9ed;
+  --on-accent: #ffffff;
+  --focus: #113f89;
+  --content-width: 1280px;
+  --gutter: 56px;
+  --section-space: 88px;
+  --text-h1: clamp(46px, 5.6vw, 82px);
+  --text-h2: clamp(34px, 3.8vw, 56px);
+  --text-h3: 24px;
+  --text-body: 16px;
+  --text-control: 13px;
+  --leading-body: 1.75;
+  --control-height: 52px;
+  --radius-control: 4px;
+  --radius-card: 8px;
+  --duration-fast: 0.2s;
+}
+@media (max-width: 1150px) {
+  :root {
+    --gutter: 32px;
+    --section-space: 64px;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --gutter: 20px;
+    --section-space: 56px;
+  }
+}

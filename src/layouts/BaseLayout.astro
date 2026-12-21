@@ -1,0 +1,37 @@
+---
+import EditorialLayout from './EditorialLayout.astro';
+interface Props {
+  title: string;
+  description: string;
+  pageType?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  schema?: Record<string, unknown>;
+  image?: string;
+  imageAlt?: string;
+}
+const {
+  title,
+  description,
+  pageType = 'information',
+  noindex,
+  type,
+  schema,
+  image,
+  imageAlt,
+} = Astro.props;
+---
+
+<EditorialLayout
+  title={title}
+  description={description}
+  pageType={pageType}
+  noindex={noindex}
+  type={type}
+  schema={schema}
+  image={image}
+  imageAlt={imageAlt}
+  ><slot name="head" slot="head" /><div class="legacy-content">
+    <slot />
+  </div></EditorialLayout
+>

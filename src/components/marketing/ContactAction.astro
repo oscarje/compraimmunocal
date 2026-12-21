@@ -1,0 +1,55 @@
+---
+import { MessageCircle, ArrowUpRight } from 'lucide-astro';
+import { site } from '../../config/site';
+import { whatsappUrl } from '../../lib/helpers/contact';
+interface Props {
+  label?: string;
+  product?: string;
+  productId?: string;
+  placement: string;
+  secondary?: boolean;
+  whatsappOnly?: boolean;
+}
+const {
+  label = 'Hablar con un consultor',
+  product = 'Immunocal',
+  productId = 'general',
+  placement,
+  secondary = false,
+  whatsappOnly = false,
+} = Astro.props;
+const url = whatsappUrl(site, product);
+---
+
+{
+  url ? (
+    <a
+      class:list={['btn', { secondary: secondary }]}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-event="whatsapp_click"
+      data-product-id={productId}
+      data-contact-type="product"
+      data-placement={placement}
+    >
+      <MessageCircle size={18} />
+      {label}
+      <ArrowUpRight size={17} />
+    </a>
+  ) : whatsappOnly ? (
+    <button
+      class:list={['btn', { secondary: secondary }]}
+      disabled
+      title="WhatsApp pendiente de habilitación"
+    >
+      <MessageCircle size={18} />
+      {label}
+    </button>
+  ) : (
+    <a class:list={['btn', { secondary: secondary }]} href="/productos/">
+      Ver productos
+      <ArrowUpRight size={17} />
+    </a>
+  )
+}

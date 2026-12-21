@@ -1,0 +1,39 @@
+{
+  "verified": "2026-11-09",
+  "status": "parcial",
+  "nutrition": "Pendiente de validar con la tabla nutricional de la presentación comercializada en Perú. No se trasladan cantidades de otros países.",
+  "presentation": "Cantidad de sobres y peso neto de la presentación peruana: pendientes de validación.",
+  "preparation": "Revisa las instrucciones de la etiqueta peruana antes de preparar el producto. La cantidad de líquido, porción, temperatura y frecuencia no se han confirmado para esta presentación.",
+  "warnings": "Revisa alérgenos y advertencias de la etiqueta local. Si tienes una condición médica, utilizas medicamentos, estás embarazada o en lactancia, consulta a un profesional de salud antes de consumir suplementos. Esta información no sustituye una evaluación individual.",
+  "sources": [
+    {
+      "title": "Catálogo oficial Perú",
+      "url": "https://www.immunotec.com/es-PE/products"
+    }
+  ],
+  "name": "Immunotec Café",
+  "shortName": "Café",
+  "order": 8,
+  "category": "Immunotec Café",
+  "color": "silver",
+  "description": "Conoce Immunotec Café y consulta sus formatos disponibles.",
+  "shortDescription": "Conoce Immunotec Café y sus presentaciones",
+  "cardFeatures": ["Catálogo Immunotec Perú"],
+  "finderLabel": "Conocer Immunotec Café",
+  "context": "Conoce la presentación antes de elegir.",
+  "formulation": "Composición pendiente de ficha local.",
+  "ingredients": ["Lista exacta pendiente de etiqueta local."],
+  "features": ["Presente en catálogo Perú según el brief."],
+  "limits": "El texto comercial no acredita eficacia clínica, disponibilidad ni equivalencia entre mercados. No se han validado ensayos de esta presentación peruana en la revisión inicial. No se ofrecen resultados garantizados.",
+  "studies": [],
+  "faqs": [
+    {
+      "question": "¿Dónde consulto la presentación?",
+      "answer": "Consulta los formatos disponibles en Perú por WhatsApp."
+    },
+    {
+      "question": "¿Dónde encuentro la composición?",
+      "answer": "La etiqueta y ficha exactas de esta presentación están pendientes de cotejo."
+    }
+  ]
+}

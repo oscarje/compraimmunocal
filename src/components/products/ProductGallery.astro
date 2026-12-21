@@ -1,0 +1,214 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-astro';
+import type { ImageMetadata } from 'astro';
+import { approvedImage } from '../../lib/helpers/assets';
+import { productCreative } from '../../data/productCreative';
+import { coverPhotos } from '../../data/productCommerce';
+import {
+  additionalProductPhotos,
+  primaryProductPhotos,
+} from '../../data/productGallery';
+interface Props {
+  id: string;
+  name: string;
+}
+const { id, name } = Astro.props;
+const source = approvedImage(id);
+if (!source) throw new Error(`Falta la fotografía de ${id}`);
+const campaigns = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/product-campaign/*-v2.webp',
+  { eager: true },
+);
+const campaign =
+  campaigns[
+    `../../assets/product-campaign/${productCreative[id]?.image}-v2.webp`
+  ]?.default;
+if (!campaign) throw new Error(`Falta el fondo de portada de ${id}`);
+interface GalleryView {
+  source: ImageMetadata;
+  label: string;
+  alt: string;
+  scene?: boolean;
+  market?: string;
+}
+const sceneFirst = ['immunocal-original', 'immunocal-platinum'].includes(id);
+const views: GalleryView[] = sceneFirst
+  ? []
+  : [
+      {
+        source,
+        label: 'Envase del producto',
+        alt: `${name}: envase y presentación del producto.`,
+      },
+    ];
+if (primaryProductPhotos[id]) views.push(primaryProductPhotos[id]);
+if (coverPhotos[id])
+  views.push({
+    source: coverPhotos[id],
+    label: 'Presentación completa',
+    alt: `${name}: presentación completa aportada por el propietario.`,
+  });
+views.push(...(additionalProductPhotos[id] || []));
+
+// These products open with the scene selected by the owner, without the pack cutout.
+if (sceneFirst) {
+  const sceneIndex = views.findIndex((view) => view.scene);
+  if (sceneIndex > 0) {
+    const [scene] = views.splice(sceneIndex, 1);
+    if (scene) views.unshift(scene);
+  }
+}
+if (id === 'immunocal-sport') {
+  const first = views[0];
+  const second = views[1];
+  const third = views[2];
+  if (!first || !second || !third)
+    throw new Error('Faltan las vistas de Immunocal Sport');
+  views[0] = second;
+  views[1] = third;
+  views[2] = first;
+}
+const hasPackView = views.some((view) => view.source.src === source.src);
+
+// Each thumbnail must represent a separate asset, never a zoom or rotation preset.
+if (new Set(views.map((view) => view.source.src)).size !== views.length) {
+  throw new Error(`Fotografías repetidas en la galería de ${id}`);
+}
+const galleryImages = await Promise.all(
+  views.map((view) =>
+    getImage({
+      src: view.source,
+      width: 1000,
+      widths: [400, 700, 1000],
+      format: 'webp',
+      quality: 82,
+    }),
+  ),
+);
+---
+
+<div
+  class:list={['pd-gallery', { 'is-single': views.length === 1 }]}
+  data-pd-gallery
+>
+  <div
+    class="pd-thumbnails"
+    hidden={views.length < 2}
+    role="group"
+    aria-label={`Vistas de ${name}`}
+  >
+    {
+      views.map((view, index) => (
+        <button
+          type="button"
+          class="pd-thumbnail"
+          aria-label={`Ver ${view.label.toLowerCase()}`}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          aria-controls="pd-gallery-stage"
+          data-gallery-go={index}
+          disabled
+        >
+          <span>
+            <Image
+              src={view.source}
+              alt=""
+              width={96}
+              format="webp"
+              loading="eager"
+            />
+          </span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="pd-gallery-stage" id="pd-gallery-stage">
+    {
+      hasPackView && (
+        <Image
+          src={campaign}
+          alt=""
+          aria-hidden="true"
+          class="pd-campaign-background"
+          widths={[400, 700, 1000]}
+          width={1000}
+          sizes="(max-width: 760px) calc(100vw - 40px), 48vw"
+          format="webp"
+          quality={78}
+          loading="eager"
+        />
+      )
+    }
+    {
+      views.map((view, index) => (
+        <button
+          type="button"
+          class:list={[
+            'pd-gallery-frame',
+            {
+              'is-scene': view.scene,
+              'is-label': view.label === 'Datos nutricionales',
+              'is-pack': view.source.src === source.src,
+            },
+          ]}
+          aria-label={`Ampliar ${view.label.toLowerCase()} de ${name}`}
+          data-gallery-frame={index}
+          disabled
+          hidden={index !== 0}
+        >
+          <img
+            src={index === 0 ? galleryImages[index]!.src : undefined}
+            srcset={
+              index === 0 ? galleryImages[index]!.srcSet.attribute : undefined
+            }
+            data-gallery-src={
+              index !== 0 ? galleryImages[index]!.src : undefined
+            }
+            data-gallery-srcset={
+              index !== 0 ? galleryImages[index]!.srcSet.attribute : undefined
+            }
+            width={galleryImages[index]!.attributes.width}
+            height={galleryImages[index]!.attributes.height}
+            alt={view.alt}
+            sizes="(max-width: 760px) calc(100vw - 40px), (min-width: 1440px) 650px, 50vw"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : 'low'}
+            decoding="async"
+          />
+        </button>
+      ))
+    }
+    <span class="pd-zoom-hint" aria-hidden="true"
+      ><ZoomIn size={18} /> Ampliar</span
+    >
+  </div>
+  <p class="pd-sr-only" role="status" aria-live="polite" data-gallery-status>
+  </p>
+  <dialog
+    class="pd-gallery-dialog"
+    aria-label={`Galería ampliada de ${name}`}
+    data-gallery-dialog
+  >
+    <button
+      type="button"
+      class="pd-dialog-close"
+      aria-label="Cerrar imagen ampliada"
+      data-gallery-close><X size={22} /></button
+    >
+    <button
+      type="button"
+      class="pd-dialog-prev"
+      aria-label="Imagen anterior"
+      data-gallery-prev
+      hidden={views.length < 2}><ChevronLeft size={24} /></button
+    >
+    <div class="pd-dialog-image" data-gallery-large></div>
+    <button
+      type="button"
+      class="pd-dialog-next"
+      aria-label="Imagen siguiente"
+      data-gallery-next
+      hidden={views.length < 2}><ChevronRight size={24} /></button
+    >
+  </dialog>
+</div>

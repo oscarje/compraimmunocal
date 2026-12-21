@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { ProductCreative } from '../../data/productCreative';
+interface Props {
+  creative: ProductCreative;
+}
+const { creative: c } = Astro.props;
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/product-editorial/*.webp',
+  { eager: true },
+);
+const photo =
+  photos[`../../assets/product-editorial/${c.editorialImage || c.image}.webp`]
+    ?.default;
+if (!photo) throw new Error(`Falta la imagen editorial de ${c.theme}`);
+const wide = ['original', 'optimizer', 'omega'].includes(c.theme);
+---
+
+<section
+  class:list={['ps-story', `ps-${c.theme}`]}
+  id="experiencia"
+  aria-labelledby="ps-title"
+  data-analytics-section="product_experience"
+>
+  <div class="e-wrap ps-layout">
+    <div class="ps-heading">
+      <span class="ps-label">{c.label}</span>
+      <h2 id="ps-title">
+        {c.title.split('\n').map((line) => <span>{line}</span>)}
+      </h2>
+      <p class="ps-intro">{c.body}</p>
+    </div>
+    <div class="ps-photo">
+      <Image
+        src={photo}
+        alt={c.imageAlt}
+        widths={[400, 700, 1000, 1440]}
+        sizes="(max-width: 760px) calc(100vw - 40px), 50vw"
+        width={1440}
+        format="webp"
+        quality={82}
+        loading="lazy"
+      />
+    </div>
+    <div class:list={['ps-points', { 'ps-points-wide': wide }]}>
+      {
+        c.points.map(([title, text], index) => (
+          <div class="ps-point">
+            <>
+              <span class="ps-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </>
+              </div>
+            </>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

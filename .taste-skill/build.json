@@ -1,0 +1,11 @@
+{
+ "page": "dist/productos/immunocal-original/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "product",
+ "category": "suplementos nutricionales",
+ "primary": "Comprar por WhatsApp",
+ "rounds": 3,
+ "start": "2026-11-12T01:20:06.109Z",
+ "by": "gate.mjs --start"
+}

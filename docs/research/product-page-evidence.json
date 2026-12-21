@@ -1,0 +1,420 @@
+{
+  "references": {
+    "peru": {
+      "title": "Catálogo de Immunotec Perú",
+      "url": "https://www.immunotec.com/es-PE/products",
+      "scope": "Descripción de la línea en Perú."
+    },
+    "original": {
+      "title": "Immunocal: ficha del fabricante",
+      "url": "https://cdn.immunotec.com/docs/dev-test/IMMUNOCAL_Factsheet-US-ESP_v5.pdf",
+      "scope": "Referencia de EE. UU.; explicación de la fórmula y mezcla."
+    },
+    "platinum": {
+      "title": "Immunocal Platinum: ficha del fabricante",
+      "url": "https://cdn.immunotec.com/docs/dev-test/Immunocal-Platinum-US-ESP.pdf",
+      "scope": "Referencia de EE. UU.; componentes CMP y RMF."
+    },
+    "sport": {
+      "title": "Immunocal Sport: ficha del fabricante",
+      "url": "https://cdn.immunotec.com/docs/dev-test/Fact_sheet_Imm-Sport_ESP_US.pdf",
+      "scope": "Referencia de EE. UU.; formulación deportiva."
+    },
+    "optimizer": {
+      "title": "Immunocal Optimizer en Perú",
+      "url": "https://www.immunotec.com/es-PE/products/immunocal-booster",
+      "scope": "Descripción del sulforafano, el selenio y la mezcla vegetal."
+    },
+    "magalog": {
+      "title": "Catálogo oficial de Perú · junio de 2024",
+      "url": "https://cdn.immunotec.com/docs/BusinessBuilding/MAGALOG_PE_Jun24_v6.pdf",
+      "scope": "Referencia de composición de Performance y Omega Gen V; edición histórica."
+    },
+    "omega": {
+      "title": "Omega Gen V: ficha del fabricante",
+      "url": "https://cdn.immunotec.com/docs/dev-test/HOJAPRODUCTO_OmegaGenV.pdf",
+      "scope": "Referencia internacional; familias de ingredientes."
+    },
+    "probio": {
+      "title": "Probio 3+: ficha del fabricante",
+      "url": "https://cdn.immunotec.com/docs/dev-test/Fact_Sheet_Probiotico_MX_2024.pdf",
+      "scope": "Referencia de México; probióticos, prebiótico y arándano."
+    },
+    "cafe": {
+      "title": "Immunotec Café: ficha del fabricante",
+      "url": "https://cdn.immunotec.com/docs/dev-test/IMMUNOCAFE_Factsheet_ESP.pdf",
+      "scope": "Ingredientes, preparación y características del alimento."
+    },
+    "probiotics": {
+      "title": "NIH: cómo interpretar un probiótico",
+      "url": "https://ods.od.nih.gov/factsheets/Probiotics-Consumer/",
+      "scope": "Información general; no es un ensayo de Probio 3+."
+    },
+    "omegaNutrition": {
+      "title": "NIH: ácidos grasos omega-3",
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-Consumer/",
+      "scope": "Información general sobre EPA, DHA y etiquetado."
+    },
+    "selenium": {
+      "title": "NIH: selenio y nutrición",
+      "url": "https://ods.od.nih.gov/factsheets/Selenium-Consumer/",
+      "scope": "Información general sobre este nutriente."
+    },
+    "caffeine": {
+      "title": "FDA: la cafeína en tu alimentación",
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+      "scope": "Información general sobre cafeína y sensibilidad individual."
+    }
+  },
+  "products": {
+    "immunocal-original": {
+      "sourceIds": ["peru", "original"],
+      "questions": [
+        {
+          "question": "¿Qué significa que sea un precursor de glutatión?",
+          "source": "original"
+        },
+        {
+          "question": "¿Por qué prepararlo con una bebida fría?",
+          "source": "original"
+        },
+        {
+          "question": "¿Qué cambia si elijo Platinum?",
+          "source": "peru"
+        }
+      ],
+      "presentation": "Transcripción del propietario a partir de sus propios productos. Conservada sin cambiar cantidades ni pesos."
+    },
+    "immunocal-platinum": {
+      "sourceIds": ["peru", "platinum"],
+      "questions": [
+        {
+          "question": "¿Qué son CMP y RMF?",
+          "source": "platinum"
+        },
+        {
+          "question": "¿Se prepara de forma diferente a Original?",
+          "source": "original"
+        },
+        {
+          "question": "¿Dónde veo las cantidades de cada ingrediente?",
+          "source": "platinum"
+        }
+      ],
+      "presentation": "Transcripción del propietario a partir de sus propios productos. Conservada sin cambiar cantidades ni pesos."
+    },
+    "immunocal-sport": {
+      "sourceIds": ["peru", "sport"],
+      "questions": [
+        {
+          "question": "¿Puedo incorporarlo antes o después de entrenar?",
+          "source": "sport"
+        },
+        {
+          "question": "¿Qué diferencia hay entre Sport y Performance?",
+          "source": "peru"
+        },
+        {
+          "question": "¿Puedo prepararlo con una bebida caliente?",
+          "source": "sport"
+        }
+      ],
+      "presentation": "Transcripción del propietario a partir de sus propios productos. Conservada sin cambiar cantidades ni pesos."
+    },
+    "immunocal-optimizer": {
+      "sourceIds": ["optimizer", "selenium", "peru"],
+      "questions": [
+        {
+          "question": "¿Qué significa NRF2?",
+          "source": "optimizer"
+        },
+        {
+          "question": "¿Es una proteína como Immunocal Original?",
+          "source": "peru"
+        },
+        {
+          "question": "¿Puedo mezclarlo con Immunocal?",
+          "source": "original"
+        }
+      ],
+      "presentation": "Transcripción del propietario a partir de sus propios productos. Conservada sin cambiar cantidades ni pesos."
+    },
+    "immunocal-performance": {
+      "sourceIds": ["peru", "magalog", "caffeine"],
+      "questions": [
+        {
+          "question": "¿Tiene cafeína aunque su origen sea vegetal?",
+          "source": "caffeine"
+        },
+        {
+          "question": "¿Dónde consulto la cafeína por porción?",
+          "source": "caffeine"
+        },
+        {
+          "question": "¿Puedo elegirlo en lugar de Sport?",
+          "source": "peru"
+        }
+      ],
+      "presentation": "Transcripción del propietario a partir de sus propios productos. Conservada sin cambiar cantidades ni pesos."
+    },
+    "immunocal-omega-gen-v": {
+      "sourceIds": ["omega", "magalog", "omegaNutrition"],
+      "questions": [
+        {
+          "question": "¿Aceite de pescado y EPA/DHA significan lo mismo?",
+          "source": "omegaNutrition"
+        },
+        {
+          "question": "¿CoQ10 es otro tipo de omega-3?",
+          "source": "omega"
+        },
+        {
+          "question": "¿Qué debo comparar entre distintas presentaciones?",
+          "source": "omegaNutrition"
+        }
+      ],
+      "presentation": "Transcripción del propietario a partir de sus propios productos. Conservada sin cambiar cantidades ni pesos."
+    },
+    "immunocal-probio-3": {
+      "sourceIds": ["peru", "probio", "probiotics"],
+      "questions": [
+        {
+          "question": "¿Qué son las UFC que aparecen en algunos probióticos?",
+          "source": "probiotics"
+        },
+        {
+          "question": "¿Basta con comparar el número de cepas?",
+          "source": "probiotics"
+        },
+        {
+          "question": "¿Necesita refrigeración?",
+          "source": "probiotics"
+        }
+      ],
+      "presentation": "Transcripción del propietario a partir de sus propios productos. Conservada sin cambiar cantidades ni pesos."
+    },
+    "immunotec-cafe": {
+      "sourceIds": ["cafe", "peru", "original"],
+      "questions": [
+        {
+          "question": "¿Sin azúcar añadida significa sin edulcorantes?",
+          "source": "cafe"
+        },
+        {
+          "question": "¿Puedo añadirle Immunocal?",
+          "source": "original"
+        },
+        {
+          "question": "¿Cómo puedo darle una textura más cremosa?",
+          "source": "cafe"
+        }
+      ],
+      "presentation": "Transcripción del propietario a partir de sus propios productos. Conservada sin cambiar cantidades ni pesos."
+    }
+  },
+  "creativeRedesign": {
+    "consultedAt": "2026-11-20",
+    "sources": [
+      "https://www.immunotec.com/es-PE/products",
+      "https://cdn.immunotec.com/docs/dev-test/IMMUNOCAL_Factsheet-US-ESP_v5.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/Immunocal-Platinum-US-ESP.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/Fact_sheet_Imm-Sport_ESP_US.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/Fact_Sheet_Imm-Optimizer_MX_V2.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/HOJAPRODUCTO_OmegaGenV.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/Fact_Sheet_Probiotico_MX_2024.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/IMMUNOCAFE_Factsheet_ESP.pdf",
+      "https://cdn.immunotec.com/docs/BusinessBuilding/MAGALOG_PE_Jun24_v6.pdf"
+    ],
+    "scope": "Composición y posicionamiento nutricional. Las fichas extranjeras se usan para entender ingredientes, sin trasladar dosis, cantidades, certificaciones o resultados clínicos al producto local. El catálogo peruano confirma selenio y vitaminas C/B12 en Performance. No se añaden promesas de prevención ni tratamiento, porcentajes, tiempos de efecto o comparaciones de eficacia.",
+    "ownerValues": "Presentaciones, pesos e instrucciones de preparación cuantificadas conservados sin cambios.",
+    "designReferences": [
+      "https://www.nike.com/running",
+      "https://www.apple.com/iphone/",
+      "https://www.aesop.com/hand-and-body.html",
+      "https://www.nespresso.com/us/en/original-coffee-pods",
+      "https://seed.com/daily-synbiotic",
+      "https://ritual.com/products/essential-protein-daily-shake-18"
+    ],
+    "images": [
+      {
+        "key": "original",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-25e4178b-6b45-4057-9778-d182c98de1bf.png",
+        "generated": true,
+        "prompt": "High-end wellness ecommerce editorial photograph, square format. A quiet architectural morning at home: close detail of an adult hand setting a plain clear glass of cool water on a pale limestone kitchen counter, soft natural sunlight from left, deep cobalt-blue linen folded nearby, faint greenery outside, considered Aesop-like art direction, subtle photographic grain and authentic skin texture, serene and refined, lots of tactile detail, no text, no typography, no logos, no packaging, no supplement powders, no visible brand, not a clinical photo. Warm white and cobalt palette. Use as atmospheric lifestyle image, not as a product photograph."
+      },
+      {
+        "key": "platinum",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-60032675-3077-481c-a5e5-6a59da248458.png",
+        "generated": true,
+        "prompt": "Luxury editorial still-life photograph for a premium nutrition ecommerce, square format. Sculptural close-up of a tall glass of clear water on a brushed stainless steel tray, two smooth pale marble stones and soft white linen in a sunlit modern interior. Pearl white, cool silver and charcoal palette, precise sidelight, extraordinary tactile detail, restrained expensive art direction like premium skincare campaign. Photorealistic not 3D render. No text, no logos, no packaging, no pills, no powder, no fake science, no people."
+      },
+      {
+        "key": "sport",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-4a97b127-0a53-4288-ac03-db1dec3114b4.png",
+        "generated": true,
+        "prompt": "Premium sports ecommerce campaign photograph in square format, authentic human photography. Athletic adult Latina runner in her thirties accelerating on a charcoal running track in early morning, side angle crop capturing torso and powerful legs in motion, black unbranded performance clothing with small muted acid-yellow detail, distant empty stadium in shadow, very dynamic diagonal composition with subtle motion blur in background, dramatic hard sunlight, strong black-and-warm-grey contrast, real sweat and fabric texture, sophisticated Nike-style campaign art direction without any brand logos. No text, no typography, no product packaging, no before-after imagery."
+      },
+      {
+        "key": "optimizer",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-c5e9007a-975f-43c1-be68-0cbddff917ad.png",
+        "generated": true,
+        "prompt": "Premium botanical nutrition ecommerce editorial still life, square photograph. Fresh tiny broccoli sprouts with visible green leaves and delicate pale stems on a richly textured moss-green stone surface, a shallow warm-ivory ceramic dish holding a small scattering of real broccoli seeds, grazing soft daylight, sophisticated macro lens depth of field, crisp and lush natural detail, quiet olive and forest green palette, beautiful large negative space on the upper left. Photorealistic botanical food art direction, no text, no brand, no packaging, no tablets, no unrealistic floating objects."
+      },
+      {
+        "key": "performance",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-d6011a49-0ca6-4c2a-a85e-ef6a71faac75.png",
+        "generated": true,
+        "prompt": "Bold premium beverage ecommerce advertising photograph, square format. Close-up of a simple clear glass containing an orange-coloured iced drink, expressive splash of clear liquid and small ice cubes captured with high-speed photography, a few fresh green tea leaves and one cut orange sitting separately on a deep terracotta-orange surface, vibrant burnt orange and warm golden daylight, tactile glass condensation, sculptural shadows, energetic clean art direction. No text, no labels, no packaging, no logos, no added pills or powders, no energy drink can. Flavor-inspired editorial photograph, liquid realistic and appetizing not artificial neon."
+      },
+      {
+        "key": "omega",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-1f0aeabc-bd1d-439e-a290-20bd511f894c.png",
+        "generated": true,
+        "prompt": "Premium marine wellness editorial landscape photograph, square format. Close detailed view of deep teal-blue ocean water rolling over dark smooth coastal stones at late afternoon, thin ribbon of warm amber sunlight reflected on the surface, beautiful translucent water and sculptural tiny waves, abstract but clearly real ocean photography, calm sophisticated premium nutrition campaign, teal and honey-gold palette, natural cinematic contrast. No people, no text, no logos, no packaging, no capsules, no products, no fish, not a digital render."
+      },
+      {
+        "key": "probio",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-47e1f43b-6f2a-4391-8e56-fa44a3d15b8c.png",
+        "generated": true,
+        "prompt": "Refined contemporary digestive-wellness ecommerce still-life photograph, square format. A few fresh red cranberries and a small cranberry branch with leaves on a soft warm ivory limestone table with natural oatmeal linen, pale muted terracotta ceramic bowl in background, gentle morning light, intimate macro scale and very shallow depth of field, sophisticated cream and muted cranberry-red palette, tactile and warm, inviting food photography like an elevated apothecary brand. No text, no packaging, no supplement capsules, no labels, no dairy or yoghurt, no invented brand."
+      },
+      {
+        "key": "cafe",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-8c9b2130-3a89-466f-b0cb-5e991f8592aa.png",
+        "generated": true,
+        "prompt": "Luxury coffee ecommerce editorial photograph, square format. Close-up of a dark matte espresso-brown ceramic mug filled with black coffee, delicate rising steam catching a narrow shaft of golden morning sunlight, dark walnut tabletop, folded natural linen napkin and a small scatter of roasted coffee beans, dramatic chiaroscuro and rich warm chocolate palette, cozy premium Nespresso-meets-Aesop still-life art direction. Coffee surface is black and smooth with no thick espresso crema, no milk. Photorealistic real ceramic texture. No text, no logos, no packaging, no capsules, no visible brand, no people."
+      }
+    ]
+  },
+  "copyAndImageAudit": {
+    "reviewedAt": "2026-11-22",
+    "ownerFigures": "All eight presentation arrays and preparation instructions are preserved verbatim. No doses or additional nutrient quantities were inferred from international labels.",
+    "rewriting": "Expanded commercial descriptions, five shopper questions per product, ingredient explanations and three product-specific editorial points. No visible scientific bibliography or manufacturer-attribution prose.",
+    "sources": [
+      "https://www.immunotec.com/es-PE/products",
+      "https://www.immunotec.com/es-PE/products/immunocal-booster",
+      "https://cdn.immunotec.com/docs/dev-test/IMMUNOCAL_Factsheet-US-ESP_v5.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/Immunocal-Platinum-US-ESP.pdf",
+      "https://cdn.immunotec.com/docs/Products/FACTSHEET_IMMUNOCALSPORT.pdf",
+      "https://cdn.immunotec.com/docs/Products/Fact_Sheet_OmegaGenV_MX_V2.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/Probio32B_FAQ_Apr25_US-SPN_v1.pdf",
+      "https://cdn.immunotec.com/docs/dev-test/IMMUNOCAFE_Factsheet_ESP.pdf",
+      "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-Consumer/"
+    ],
+    "imageCorrections": [
+      {
+        "product": "immunocal-omega-gen-v",
+        "removed": "Main illustration showed 60 capsules; generated benefit art also used an incompatible presentation.",
+        "replacement": "src/assets/approved/immunocal-omega-gen-v.webp",
+        "source": "https://cdn.immunotec.com/docs/Products/Fact_Sheet_OmegaGenV_MX_V2.pdf",
+        "page": 1,
+        "originalPdfImage": 8,
+        "originalAlphaMask": 9,
+        "verifiedVisibleValue": "120 cápsulas",
+        "method": "Original embedded photo and original PDF alpha mask restored and exported to WebP. Packaging text was not redrawn."
+      },
+      {
+        "product": "immunocal-sport",
+        "removed": "Former pack photo showed 13.37 g; owner-entered weight is 12,575 g.",
+        "replacement": "src/assets/approved/immunocal-sport.webp",
+        "source": "https://cdn.immunotec.com/docs/Products/FACTSHEET_IMMUNOCALSPORT.pdf",
+        "page": 1,
+        "originalPdfImage": 8,
+        "originalAlphaMask": 9,
+        "verifiedVisibleValue": "12.575 g",
+        "method": "Original embedded photo and original PDF alpha mask restored and exported to WebP. No efficacy claims or nutrient doses imported."
+      }
+    ],
+    "galleryPolicy": "At the owner’s explicit request, all previous annotated product pictures and product scenes are restored unchanged in their galleries. Corrected primary pack photos remain available. Generated infographics are not treated as verification of claims or preparation instructions.",
+    "campaignImages": [
+      {
+        "key": "original",
+        "prompt": "Use case: ads-marketing. Asset type: square premium ecommerce product-photography backdrop. Create a photorealistic empty set for a real product pack that will be overlaid later in HTML. Composition: large empty matte foreground across the central and lower 75 percent, front-facing camera with subtle perspective, the main atmospheric detail only in the upper-right quadrant and rear edge. No product, no packaging, no labels, no lettering, no text, no people, no pills, no supplement powder, no watermark. Refined tactile natural light, realistic materials, restrained high-end commercial photography. Cool pale-blue limestone surface and backdrop, gentle ripple caustics from daylight reflected through water along the upper right, barely visible clear-glass curved edge at the rear, cobalt blue shadow, airy and fresh. Empty flat pale-blue foreground.",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-bdfbbd50-0458-4cc9-8daf-5aef0b1f7059.png",
+        "output": "src/assets/product-campaign/original-v2.webp"
+      },
+      {
+        "key": "platinum",
+        "prompt": "Use case: ads-marketing. Asset type: square premium ecommerce product-photography backdrop. Create a photorealistic empty set for a real product pack that will be overlaid later in HTML. Composition: large empty matte foreground across the central and lower 75 percent, front-facing camera with subtle perspective, the main atmospheric detail only in the upper-right quadrant and rear edge. No product, no packaging, no labels, no lettering, no text, no people, no pills, no supplement powder, no watermark. Refined tactile natural light, realistic materials, restrained high-end commercial photography. Pearl-grey brushed metal and soft pale stone surface, precise silver light with long soft architectural shadows across the rear wall, small folded white linen corner at upper right. Quiet premium nutrition studio. Empty flat light grey foreground.",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-d9f4e6e8-cc60-42e3-b683-3a0cdf6d95c6.png",
+        "output": "src/assets/product-campaign/platinum-v2.webp"
+      },
+      {
+        "key": "sport",
+        "prompt": "Use case: ads-marketing. Asset type: square premium ecommerce product-photography backdrop. Create a photorealistic empty set for a real product pack that will be overlaid later in HTML. Composition: large empty matte foreground across the central and lower 75 percent, front-facing camera with subtle perspective, the main atmospheric detail only in the upper-right quadrant and rear edge. No product, no packaging, no labels, no lettering, no text, no people, no pills, no supplement powder, no watermark. Refined tactile natural light, realistic materials, restrained high-end commercial photography. Warm light-grey concrete training-studio bench with charcoal concrete wall behind, narrow muted acid-lime stripe at the far right edge and architectural stadium-light shadows across the top. Hard directional morning light, bold athletic photography. Empty flat warm-grey foreground.",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-a675536c-8b1b-4cd7-a98f-1f00c3591cf1.png",
+        "output": "src/assets/product-campaign/sport-v2.webp"
+      },
+      {
+        "key": "optimizer",
+        "prompt": "Use case: ads-marketing. Asset type: square premium ecommerce product-photography backdrop. Create a photorealistic empty set for a real product pack that will be overlaid later in HTML. Composition: large empty matte foreground across the central and lower 75 percent, front-facing camera with subtle perspective, the main atmospheric detail only in the upper-right quadrant and rear edge. No product, no packaging, no labels, no lettering, no text, no people, no pills, no supplement powder, no watermark. Refined tactile natural light, realistic materials, restrained high-end commercial photography. Soft sage-green stone foreground, warm olive backdrop, tiny fresh broccoli sprouts out of focus only along upper right corner, natural botanical shadows across the far rear wall. Lush but spacious refined plant-based art direction. Empty flat sage foreground.",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-c3da4948-5311-4a8a-8138-db695e40b666.png",
+        "output": "src/assets/product-campaign/optimizer-v2.webp"
+      },
+      {
+        "key": "performance",
+        "prompt": "Use case: ads-marketing. Asset type: square premium ecommerce product-photography backdrop. Create a photorealistic empty set for a real product pack that will be overlaid later in HTML. Composition: large empty matte foreground across the central and lower 75 percent, front-facing camera with subtle perspective, the main atmospheric detail only in the upper-right quadrant and rear edge. No product, no packaging, no labels, no lettering, no text, no people, no pills, no supplement powder, no watermark. Refined tactile natural light, realistic materials, restrained high-end commercial photography. Warm terracotta-orange matte stone foreground and orange wall, sculptural bright golden sunlight and a few clear ice cubes only at the far upper-right rear edge with a restrained sliver of orange peel, dynamic beverage-campaign art direction. Empty flat peach-orange foreground.",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-ad9bbdd9-b3e3-463c-9fa0-8af56dafbcc4.png",
+        "output": "src/assets/product-campaign/performance-v2.webp"
+      },
+      {
+        "key": "omega",
+        "prompt": "Use case: ads-marketing. Asset type: square premium ecommerce product-photography backdrop. Create a photorealistic empty set for a real product pack that will be overlaid later in HTML. Composition: large empty matte foreground across the central and lower 75 percent, front-facing camera with subtle perspective, the main atmospheric detail only in the upper-right quadrant and rear edge. No product, no packaging, no labels, no lettering, no text, no people, no pills, no supplement powder, no watermark. Refined tactile natural light, realistic materials, restrained high-end commercial photography. Pale sea-glass teal stone foreground, soft deep teal backdrop, subtle amber sunlight reflecting from distant water at the top right and a smooth dark coastal stone at the rear edge. Marine wellness atmosphere, luminous and spacious. Empty flat light teal foreground.",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-a4118095-199a-43d7-9c3b-c44ba44f086f.png",
+        "output": "src/assets/product-campaign/omega-v2.webp"
+      },
+      {
+        "key": "probio",
+        "prompt": "Use case: ads-marketing. Asset type: square premium ecommerce product-photography backdrop. Create a photorealistic empty set for a real product pack that will be overlaid later in HTML. Composition: large empty matte foreground across the central and lower 75 percent, front-facing camera with subtle perspective, the main atmospheric detail only in the upper-right quadrant and rear edge. No product, no packaging, no labels, no lettering, no text, no people, no pills, no supplement powder, no watermark. Refined tactile natural light, realistic materials, restrained high-end commercial photography. Warm ivory limestone foreground and muted oatmeal backdrop, very small group of fresh cranberries and a natural cranberry leaf branch only in upper right background, gentle rosy morning light and soft linen edge at the rear. Nurturing refined wellness art direction. Empty flat ivory foreground.",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-03104c1f-0fc5-4043-b9b2-f32234a54937.png",
+        "output": "src/assets/product-campaign/probio-v2.webp"
+      },
+      {
+        "key": "cafe",
+        "prompt": "Use case: ads-marketing. Asset type: square premium ecommerce product-photography backdrop. Create a photorealistic empty set for a real product pack that will be overlaid later in HTML. Composition: large empty matte foreground across the central and lower 75 percent, front-facing camera with subtle perspective, the main atmospheric detail only in the upper-right quadrant and rear edge. No product, no packaging, no labels, no lettering, no text, no people, no pills, no supplement powder, no watermark. Refined tactile natural light, realistic materials, restrained high-end commercial photography. Warm cream limestone foreground in a coffee studio, soft walnut-brown backdrop, the edge of a dark unbranded coffee mug and a delicate curl of steam only at the far upper right behind the empty foreground, warm golden side light and soft cafe window shadow. Empty flat cream foreground.",
+        "source": "/home/oscarje/.codex/generated_images/01a1f761-155c-75f2-bdf1-45c36664c7dd/exec-34e204db-4888-4cd1-b790-c53981c30c08.png",
+        "output": "src/assets/product-campaign/cafe-v2.webp"
+      }
+    ],
+    "coherence": {
+      "immunocal-original": {
+        "editorialImage": "original",
+        "meaning": "Fotografía editorial : un vaso de agua fría y lino azul en una cocina iluminada por el sol."
+      },
+      "immunocal-platinum": {
+        "editorialImage": "platinum",
+        "meaning": "Fotografía editorial : un vaso de agua en una bandeja de acero con mármol y lino blanco."
+      },
+      "immunocal-sport": {
+        "editorialImage": "sport",
+        "meaning": "Fotografía editorial : una corredora adulta entrenando en una pista al amanecer, con ropa sin marcas."
+      },
+      "immunocal-optimizer": {
+        "editorialImage": "optimizer",
+        "meaning": "Fotografía editorial : brotes y semillas de brócoli sobre una superficie verde con luz natural."
+      },
+      "immunocal-performance": {
+        "editorialImage": "performance",
+        "meaning": "Fotografía editorial : una bebida de color naranja con hielo, hojas de té verde y una naranja en una composición de sabor."
+      },
+      "immunocal-omega-gen-v": {
+        "editorialImage": "omega",
+        "meaning": "Fotografía editorial : agua marina azul verdosa con reflejos ámbar sobre piedras de la costa."
+      },
+      "immunocal-probio-3": {
+        "editorialImage": "probio",
+        "meaning": "Fotografía editorial : arándanos rojos, una rama y lino natural en una mesa de piedra clara."
+      },
+      "immunotec-cafe": {
+        "editorialImage": "cafe",
+        "meaning": "Fotografía editorial : una taza de café negro humeante sobre una mesa oscura de madera con lino y granos de café."
+      }
+    },
+    "finalUserCorrections": {
+      "galleryCounter": "Removed completely from markup, script and styles.",
+      "annotatedProductImages": "Restored Omega Gen V, Probio 3+, Original, Platinum and Sport descriptive images and the previous product scenes.",
+      "unsupportedPreparation": "Removed preparation/usage fields, instructions and links for Omega Gen V and Probio 3+ rather than displaying label-checking filler.",
+      "ownerFigures": "All presentation quantities and weights remain unchanged. Valid preparation steps for the six remaining products are retained."
+    }
+  }
+}

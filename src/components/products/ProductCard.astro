@@ -1,0 +1,180 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import type { CollectionEntry } from 'astro:content';
+import ProductVisual from './ProductVisual.astro';
+import { site } from '../../config/site';
+import { officialUrl } from '../../lib/helpers/contact';
+interface Props {
+  product: CollectionEntry<'products'>;
+  description?: string;
+}
+const { product, description = product.data.shortDescription } = Astro.props;
+const p = product.data;
+const url = officialUrl(
+  site.commercial && site.officialStore && !!site.consultant.trim(),
+  site.officialUrl,
+);
+---
+
+<article
+  class={`product-card ${p.color}`}
+  data-analytics-product={product.id}
+  data-analytics-name={p.name}
+>
+  <a
+    href={`/productos/${product.id}/`}
+    class="product-visual"
+    tabindex="-1"
+    aria-hidden="true"
+    data-event="select_item"
+    data-product-id={product.id}
+    data-item-name={p.name}><ProductVisual id={product.id} name={p.name} /></a
+  ><div class="product-info">
+    <h3>
+      <a
+        href={`/productos/${product.id}/`}
+        data-event="select_item"
+        data-product-id={product.id}
+        data-item-name={p.name}>{p.name}</a
+      >
+    </h3><p>{description}</p><a
+      href={`/productos/${product.id}/`}
+      class="product-link"
+      data-event="select_item"
+      data-product-id={product.id}
+      data-item-name={p.name}>Ver producto <ArrowUpRight size={18} /></a
+    >{
+      url && (
+        <a
+          class="buy-link"
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-event="official_store_click"
+          data-product-id={product.id}
+          data-placement="product_card"
+        >
+          Comprar en el canal oficial ↗
+        </a>
+      )
+    }
+  </div>
+</article>
+<style>
+  .product-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    --product-bg: #edf0ec;
+  }
+  .silver {
+    --product-bg: #eaedef;
+  }
+  .green {
+    --product-bg: #e5eddf;
+  }
+  .dark {
+    --product-bg: #dfe7e9;
+  }
+  .product-visual {
+    display: block;
+    aspect-ratio: 1/1.12;
+    overflow: hidden;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: transform 0.35s;
+  }
+  .product-visual:hover {
+    transform: translateY(-5px);
+  }
+  .product-visual :global(.type-composition) {
+    min-height: 0;
+    padding: 24px;
+  }
+  .product-visual :global(.visual-kicker) {
+    font-size: 0.58rem;
+  }
+  .product-visual :global(.visual-title) {
+    font-size: 2.3rem;
+    margin: 25px 0;
+  }
+  .product-visual :global(.visual-baseline) {
+    font-size: 0.75rem;
+  }
+  .product-visual :global(.dev-asset) {
+    font-size: 0.6rem;
+  }
+  .product-info {
+    padding: 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .product-info h3 {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    margin: 9px 0 12px;
+  }
+  .product-info h3 a {
+    text-decoration: none;
+  }
+  .product-info p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 3.4em;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #596b64;
+    margin-bottom: 16px;
+  }
+  .product-traits {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 6px;
+    padding: 0;
+    margin: 0 0 24px;
+  }
+  .product-traits li {
+    font-size: 0.7rem;
+    padding: 5px 8px;
+    background: #f2f5f1;
+    color: #4c6258;
+    border-radius: 3px;
+  }
+  .product-link {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid #b8c8be;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .product-link:hover {
+    color: var(--green);
+  }
+  .buy-link {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: 12px;
+    color: var(--green);
+  }
+  @media (max-width: 640px) {
+    .product-visual {
+      aspect-ratio: 1.2;
+    }
+    .product-visual :global(.visual-title) {
+      font-size: 3rem;
+    }
+    .product-info h3 {
+      font-size: 1.4rem;
+    }
+  }
+</style>

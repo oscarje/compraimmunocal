@@ -1,0 +1,173 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.restored-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 28px;
+}
+.e-product-story {
+  padding: 70px 0;
+  background: #eef1ec;
+}
+.e-story-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+.e-story-art {
+  position: relative;
+  aspect-ratio: 1.25;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.e-story-art .e-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.e-story-art .e-pack {
+  width: 88%;
+  z-index: 1;
+  position: relative;
+  filter: drop-shadow(0 20px 20px #18334322);
+}
+.e-story-copy p:not(.e-eyebrow) {
+  margin-top: 25px;
+}
+.e-composition-help {
+  background: #173e52;
+  color: #fff;
+  padding: 42px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+}
+.e-composition-help .e-eyebrow {
+  color: #c5ded5;
+  margin: 0;
+}
+.e-composition-help h3 {
+  font: 42px/1.1 var(--serif);
+}
+.e-composition-help p {
+  color: #e3ecee;
+  font-size: 15px;
+}
+.e-composition-help .e-button {
+  background: #fff;
+  color: #173e52;
+  border-color: #fff;
+  margin-top: 8px;
+}
+.e-stage:has(.e-backdrop) {
+  aspect-ratio: 1.05;
+}
+.e-stage .e-pack {
+  width: 98%;
+}
+@media (max-width: 900px) {
+  .restored-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .e-story-grid {
+    gap: 30px;
+  }
+  .e-composition-help {
+    padding: 30px;
+  }
+}
+@media (max-width: 640px) {
+  .product-line.section {
+    padding: var(--section-space) 0;
+  }
+  .restored-product-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .e-story-grid {
+    grid-template-columns: 1fr;
+  }
+  .e-story-copy {
+    order: -1;
+  }
+  .e-product-story {
+    padding: 50px 0;
+  }
+  .e-composition-help {
+    padding: 28px;
+  }
+  .e-composition-help h3 {
+    font-size: 36px;
+  }
+  .e-stage:has(.e-backdrop) {
+    aspect-ratio: 1.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
+
+.hero-slider .slide-indicator {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.product-line .carousel-arrow {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+
+.e-nav .consultant-logo {
+  width: 230px;
+  flex: 0 0 230px;
+}
+.e-footer .consultant-logo {
+  width: min(260px, 100%);
+}
+@media (max-width: 640px) {
+  .e-nav .consultant-logo {
+    width: 210px;
+    flex: 0 0 210px;
+    max-width: calc(100% - 90px);
+  }
+}
+
+.e-stage.coffee,
+.e-card-visual.coffee {
+  background: #eee2d5;
+}
+
+@media (max-width: 640px) {
+  .e-nav .consultant-logo {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .e-nav .e-menu {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 640px) {
+  .e-header .e-nav .consultant-logo {
+    flex: 0 1 210px;
+    min-width: 0;
+    max-width: calc(100% - 110px);
+  }
+}

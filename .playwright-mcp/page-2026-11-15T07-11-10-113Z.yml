@@ -1,0 +1,242 @@
+- generic [active] [ref=f4e1]:
+  - link "Saltar al contenido" [ref=f4e2] [cursor=pointer]:
+    - /url: "#contenido"
+  - banner [ref=f4e3]:
+    - generic [ref=f4e4]:
+      - link "Immunotec, consultor independiente, inicio" [ref=f4e5] [cursor=pointer]:
+        - /url: /
+        - img "Immunotec · Consultor Independiente · ID 2615166" [ref=f4e6]
+      - navigation "Navegación principal" [ref=f4e7]:
+        - link "Inicio" [ref=f4e8] [cursor=pointer]:
+          - /url: /
+        - link "Productos" [ref=f4e9] [cursor=pointer]:
+          - /url: /productos/
+        - link "Ciencia" [ref=f4e10] [cursor=pointer]:
+          - /url: /ciencia/
+        - link "Oportunidad de crecimiento" [ref=f4e11] [cursor=pointer]:
+          - /url: /oportunidad-de-negocio/
+        - link "Consultar por WhatsApp" [ref=f4e12] [cursor=pointer]:
+          - /url: https://wa.me/51936788854?text=Hola%2C%20llegu%C3%A9%20desde%20su%20p%C3%A1gina%20y%20quisiera%20conocer%20los%20productos%20Immunocal%20y%20c%C3%B3mo%20consultar%20sus%20presentaciones.
+          - text: Consultar por WhatsApp
+          - generic [aria-hidden] [ref=f4e13]: ↗
+  - main [ref=f4e14]:
+    - generic [ref=f4e15]:
+      - region "Hay algo extraordinario dentro de ti." [ref=f4e16]:
+        - generic [ref=f4e17]:
+          - generic [ref=f4e18]:
+            - generic [ref=f4e19]:
+              - paragraph [ref=f4e20]: Ciencia que empieza en tus células
+              - heading [level=1] [ref=f4e22]:
+                - text: Hay algoextraordinario
+                - emphasis [ref=f4e23]: dentro de ti.
+              - paragraph [ref=f4e24]:
+                - text: Se llama
+                - strong [ref=f4e25]: glutatión.
+              - paragraph [ref=f4e26]: Tu cuerpo lo produce. La ciencia estudia su papel en la protección celular y su relación con Immunocal.
+              - link "Explorar la ciencia" [ref=f4e27] [cursor=pointer]:
+                - /url: "#investigaciones"
+            - generic [ref=f4e30]:
+              - img "Ilustración conceptual de una célula translúcida con su núcleo, en tonos azules; no es una microfotografía real." [ref=f4e32]
+              - generic [aria-hidden] [ref=f4e33]:
+                - generic [ref=f4e34]: GSH
+                - paragraph [ref=f4e35]: Glutatión El antioxidante de tus células
+              - generic [aria-hidden] [ref=f4e36]: 01 — Una mirada al interior
+          - generic [ref=f4e37]:
+            - generic [ref=f4e38]:
+              - heading "Protege tus células" [level=2] [ref=f4e42]
+              - paragraph [ref=f4e43]: Ayuda a neutralizar radicales libres y a limitar el daño oxidativo.
+            - generic [ref=f4e44]:
+              - heading "Apoya tus defensas" [level=2] [ref=f4e48]
+              - paragraph [ref=f4e49]: Contribuye al funcionamiento normal de las células del sistema inmunitario.
+            - generic [ref=f4e50]:
+              - heading "Recicla antioxidantes" [level=2] [ref=f4e56]
+              - paragraph [ref=f4e57]: Ayuda a regenerar las vitaminas C y E para que sigan actuando como antioxidantes.
+            - generic [ref=f4e58]:
+              - heading "Ayuda a eliminar sustancias" [level=2] [ref=f4e63]
+              - paragraph [ref=f4e64]: Participa en procesos que permiten transformar y eliminar ciertos compuestos del organismo.
+      - navigation "Explora los apartados de ciencia" [ref=f4e65]:
+        - generic [ref=f4e66]:
+          - generic [ref=f4e67]: Conoce la evidencia
+          - link "01 Investigación" [ref=f4e68] [cursor=pointer]:
+            - /url: "#investigaciones"
+            - generic [ref=f4e69]: "01"
+            - text: Investigación
+          - link "02 Cómo funciona" [ref=f4e72] [cursor=pointer]:
+            - /url: "#como-funciona"
+            - generic [ref=f4e73]: "02"
+            - text: Cómo funciona
+          - link "03 Calidad" [ref=f4e76] [cursor=pointer]:
+            - /url: "#calidad"
+            - generic [ref=f4e77]: "03"
+            - text: Calidad
+      - region "La investigación, en cifras." [ref=f4e80]:
+        - generic [ref=f4e81]:
+          - generic [ref=f4e82]:
+            - generic [ref=f4e83]:
+              - paragraph [ref=f4e84]: 01 / Investigación publicada
+              - heading [level=2] [ref=f4e85]:
+                - text: La investigación,
+                - emphasis [ref=f4e86]: en cifras.
+            - paragraph [ref=f4e87]: Durante años, investigadores han estudiado Immunocal para conocer su relación con el glutatión y el rendimiento físico. Algunos de esos estudios encontraron resultados que vale la pena descubrir.
+          - generic [ref=f4e88]:
+            - article [ref=f4e89]:
+              - generic [ref=f4e90]:
+                - generic [ref=f4e95]: Glutatión celular
+                - generic [ref=f4e96]: "1999"
+              - paragraph [ref=f4e97]: +35,5 %
+              - heading "Más glutatión en las células estudiadas" [level=3] [ref=f4e98]
+              - paragraph [ref=f4e99]: Fue el aumento observado en una medición de glutatión de los participantes que recibieron Immunocal. Se midió en linfocitos, un tipo de célula de la sangre.
+            - article [ref=f4e100]:
+              - generic [ref=f4e101]:
+                - generic [ref=f4e105]: Rendimiento físico
+                - generic [ref=f4e106]: "1999"
+              - paragraph [ref=f4e107]: +13 %
+              - heading "Mejores resultados en pruebas físicas" [level=3] [ref=f4e108]
+              - paragraph [ref=f4e109]: Fue la mejora observada en pruebas de potencia y capacidad de trabajo muscular.
+          - generic [ref=f4e110]:
+            - paragraph [ref=f4e111]: Resultados observados en un ensayo publicado en 1999, con 18 participantes analizados después de tres meses. Los resultados pueden variar y no representan beneficios garantizados.
+            - link "Ver investigación original" [ref=f4e112] [cursor=pointer]:
+              - /url: https://pubmed.ncbi.nlm.nih.gov/10517767/
+              - text: Ver investigación original
+              - generic [aria-hidden] [ref=f4e113]: ↗
+          - generic [ref=f4e114]:
+            - generic [aria-hidden] [ref=f4e115]: "2015"
+            - generic [ref=f4e116]:
+              - heading "La investigación no terminó allí." [level=3] [ref=f4e117]
+              - paragraph [ref=f4e118]: Otro estudio publicado en 2015 encontró mejoras adicionales en determinadas mediciones de fuerza al combinar Immunocal con entrenamiento físico en adultos mayores.
+              - paragraph [ref=f4e119]: El resultado corresponde a quienes cumplieron el protocolo y a la comparación con caseína. No hubo cambios significativos en la masa magra total.
+            - link "Conocer este estudio" [ref=f4e120] [cursor=pointer]:
+              - /url: https://pubmed.ncbi.nlm.nih.gov/25923482/
+              - text: Conocer este estudio
+              - generic [aria-hidden] [ref=f4e121]: ↗
+      - region "De la investigación a la innovación." [ref=f4e122]:
+        - generic [ref=f4e123]:
+          - generic [ref=f4e124]:
+            - generic [ref=f4e125]:
+              - paragraph [ref=f4e126]: Investigación que deja huella
+              - heading [level=2] [ref=f4e127]:
+                - text: De la investigación
+                - emphasis [ref=f4e128]: a la innovación.
+              - paragraph [ref=f4e129]: Detrás de Immunocal existe una larga historia de investigación y desarrollo. Una trayectoria que ha dado lugar a invenciones registradas en diferentes países.
+              - paragraph [ref=f4e130]: Años de investigaciónconvertidos en innovación.
+              - link "Explorar una patente original" [ref=f4e131] [cursor=pointer]:
+                - /url: https://patents.google.com/patent/US5230902A/en
+                - text: Explorar una patente original
+                - generic [aria-hidden] [ref=f4e132]: ↗
+            - generic [ref=f4e133]:
+              - generic [ref=f4e134]:
+                - generic [ref=f4e135]: "79"
+                - paragraph [ref=f4e136]: Patentes a nivel mundialcomunicadas por Immunotec
+              - link "Consultar la patente original US5230902A en Google Patents" [ref=f4e137] [cursor=pointer]:
+                - /url: https://patents.google.com/patent/US5230902A/en
+                - generic [ref=f4e138]:
+                  - generic [ref=f4e139]: United States Patent
+                  - generic [aria-hidden] [ref=f4e140]: ↗
+                - paragraph [ref=f4e141]: US 5,230,902
+                - paragraph [ref=f4e142]: Proteína de suerosin desnaturalizar
+                - generic [ref=f4e144]:
+                  - generic [ref=f4e145]:
+                    - term [ref=f4e146]: Publicación
+                    - definition [ref=f4e147]: 27 de julio de 1993
+                  - generic [ref=f4e148]:
+                    - term [ref=f4e149]: Inventores
+                    - definition [ref=f4e150]: Phil Gold · Gustavo BounousPatricia A. L. Kongshavn
+                - text: Referencia documental · US5230902A
+          - generic [ref=f4e151]:
+            - paragraph [ref=f4e152]: El número comunicado por la empresa incluye registros internacionales y no significa que todas las patentes estén vigentes. Una patente protege una invención; no equivale a una aprobación médica ni demuestra beneficios clínicos.
+            - link "Consultar la información de Immunotec" [ref=f4e153] [cursor=pointer]:
+              - /url: https://www.immunotec.com/es-MX/908227/studies-and-standards
+              - text: Consultar la información de Immunotec
+              - generic [aria-hidden] [ref=f4e154]: ↗
+      - region "Tu cuerpo lo produce. Los nutrientes son el punto de partida." [ref=f4e155]:
+        - generic [ref=f4e156]:
+          - generic [ref=f4e157]:
+            - paragraph [ref=f4e158]: 02 / Cómo funciona
+            - heading [level=2] [ref=f4e159]:
+              - text: Tu cuerpo lo produce.
+              - emphasis [ref=f4e160]: Los nutrientes son el punto de partida.
+            - paragraph [ref=f4e161]: "Tu cuerpo fabrica su propio glutatión. Para hacerlo, necesita ciertos nutrientes. Immunocal fue desarrollado para aportar uno de ellos: la cisteína, presente en su proteína de suero de leche."
+          - list "De la proteína de suero al glutatión" [ref=f4e162]:
+            - listitem [ref=f4e163]:
+              - generic [ref=f4e170]: 01 / El origen
+              - heading "Immunocal" [level=3] [ref=f4e171]
+              - paragraph [ref=f4e172]: Una proteína de suero especialmente elaborada.
+              - text: →
+            - listitem [ref=f4e173]:
+              - generic [ref=f4e178]: 02 / El aporte
+              - heading "La cisteína" [level=3] [ref=f4e179]
+              - paragraph [ref=f4e180]: Aporta cisteína, un componente que tu cuerpo utiliza.
+              - text: →
+            - listitem [ref=f4e181]:
+              - generic [ref=f4e184]: 03 / Tu organismo
+              - heading "Tu propio glutatión" [level=3] [ref=f4e185]
+              - paragraph [ref=f4e186]: Tu organismo puede utilizar esa cisteína para producirlo naturalmente.
+          - paragraph [ref=f4e187]:
+            - text: La ciencia está en comprender
+            - emphasis [ref=f4e188]: cómo trabaja tu propio cuerpo.
+      - region "La confianza también se comprueba." [ref=f4e189]:
+        - generic [ref=f4e190]:
+          - generic [ref=f4e191]:
+            - paragraph [ref=f4e192]: 03 / Calidad y evaluación
+            - heading [level=2] [ref=f4e193]:
+              - text: La confianza
+              - emphasis [ref=f4e194]: también se comprueba.
+            - paragraph [ref=f4e195]: Cuando eliges un suplemento, importa tanto lo que contiene como los controles que hay detrás.
+            - generic [ref=f4e196]:
+              - heading "Evaluaciones independientes" [level=3] [ref=f4e200]
+              - paragraph [ref=f4e201]: Immunotec cuenta con productos incluidos en los programas de evaluación de Clean Label Project, donde se revisan criterios relacionados con la pureza y determinados contaminantes.
+              - link "Consultar certificaciones" [ref=f4e202] [cursor=pointer]:
+                - /url: https://cleanlabelproject.org/immunotec/
+                - text: Consultar certificaciones
+                - generic [aria-hidden] [ref=f4e203]: ↗
+          - 'img "Escena ilustrativa de laboratorio: manos con guantes manipulan una pipeta y un vial de vidrio; no representa una instalación de Immunotec." [ref=f4e205]'
+      - region "Ahora sabes lo que hay detrás." [ref=f4e206]:
+        - generic [ref=f4e207]:
+          - generic [ref=f4e208]:
+            - paragraph [ref=f4e209]: Descubre Immunocal
+            - heading [level=2] [ref=f4e210]:
+              - text: Ahora sabes
+              - emphasis [ref=f4e211]: lo que hay detrás.
+            - paragraph [ref=f4e212]: Descubre la fórmula que nació de esta investigación.
+            - paragraph [ref=f4e213]: Conoce Immunocal y descubre cómo su proteína de suero rica en cisteína forma parte de una historia dedicada al estudio del glutatión.
+            - generic [ref=f4e214]:
+              - link "Quiero descubrir Immunocal" [ref=f4e215] [cursor=pointer]:
+                - /url: /productos/immunocal-original/
+              - link "Ver productos" [ref=f4e219] [cursor=pointer]:
+                - /url: /productos/
+                - text: Ver productos
+                - generic [aria-hidden] [ref=f4e220]: →
+          - generic [ref=f4e221]:
+            - generic [aria-hidden] [ref=f4e222]: Immunocal
+            - img "Caja azul y sobres auténticos de Immunocal Original." [ref=f4e223]
+  - contentinfo [ref=f4e224]:
+    - generic [ref=f4e225]:
+      - generic [ref=f4e226]:
+        - generic [ref=f4e227]:
+          - link "Immunotec, consultor independiente, inicio" [ref=f4e228] [cursor=pointer]:
+            - /url: /
+            - img "Immunotec · Consultor Independiente · ID 2615166" [ref=f4e229]
+          - paragraph [ref=f4e230]: Consultora independiente de Immunotec · Perú
+        - generic [ref=f4e231]:
+          - paragraph [ref=f4e232]: Explora con calma
+          - link "Inicio" [ref=f4e233] [cursor=pointer]:
+            - /url: /
+          - link "Productos" [ref=f4e234] [cursor=pointer]:
+            - /url: /productos/
+          - link "Ciencia" [ref=f4e235] [cursor=pointer]:
+            - /url: /ciencia/
+          - link "Oportunidad de crecimiento" [ref=f4e236] [cursor=pointer]:
+            - /url: /oportunidad-de-negocio/
+        - generic [ref=f4e237]:
+          - paragraph [ref=f4e238]: Conversemos
+          - paragraph [ref=f4e239]: Presentaciones, disponibilidad y opciones de entrega.
+          - link "Consultar por WhatsApp" [ref=f4e240] [cursor=pointer]:
+            - /url: https://wa.me/51936788854?text=Hola%2C%20llegu%C3%A9%20desde%20su%20p%C3%A1gina%20y%20quisiera%20conocer%20los%20productos%20Immunocal%20y%20c%C3%B3mo%20consultar%20sus%20presentaciones.
+            - text: Consultar por WhatsApp
+            - generic [aria-hidden] [ref=f4e241]: ↗
+      - generic [ref=f4e242]:
+        - generic [ref=f4e243]: Sitio de una consultora independiente. No es el sitio corporativo de Immunotec.
+        - link "Privacidad" [ref=f4e244] [cursor=pointer]:
+          - /url: /legal/privacidad/
+        - link "Transparencia" [ref=f4e245] [cursor=pointer]:
+          - /url: /legal/transparencia/

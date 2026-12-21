@@ -1,0 +1,114 @@
+---
+import { ArrowLeft, ArrowRight } from 'lucide-astro';
+import { pioneers, scientificContributors } from '../../data/sciencePeople';
+import ScientistPortrait from './ScientistPortrait.astro';
+import '../../styles/science-people.css';
+const scientists = [...pioneers, ...scientificContributors];
+---
+
+<section
+  class="sp-section"
+  id="personas-ciencia"
+  aria-labelledby="sp-title"
+  data-analytics-section="science_people"
+  data-science-people
+>
+  <div class="e-wrap sp-wrap">
+    <header class="sp-heading" data-sp-reveal>
+      <p class="sc-eyebrow">Las personas detrás de la ciencia</p>
+      <h2 id="sp-title">Todo comenzó<br /><em>con una investigación.</em></h2>
+      <p>
+        Detrás de Immunocal hay años de investigación y personas que dedicaron
+        su trabajo a comprender el glutatión, conoce a quienes hicieron posible
+        su desarrollo.
+      </p>
+    </header>
+
+    <div
+      class="sp-carousel"
+      role="region"
+      aria-roledescription="carrusel"
+      aria-label="Investigadores y científicos de Immunocal"
+      data-sp-carousel
+    >
+      <button
+        type="button"
+        class="sp-arrow sp-arrow-prev"
+        aria-label="Científico anterior"
+        aria-controls="sp-scientists-track"
+        data-sp-prev
+        data-sp-controls
+        hidden><ArrowLeft size={19} aria-hidden="true" /></button
+      >
+      <div
+        class="sp-scientists-track"
+        id="sp-scientists-track"
+        role="group"
+        tabindex="0"
+        aria-label="Perfiles científicos; desliza para explorar"
+        data-sp-track
+      >
+        {
+          scientists.map((person, index) => (
+            <article
+              class="sp-scientist"
+              aria-labelledby={`sp-${person.id}`}
+              aria-roledescription="diapositiva"
+              aria-label={`${index + 1} de ${scientists.length}`}
+              data-scientist-category={person.category}
+            >
+              <ScientistPortrait person={person} />
+              <div class="sp-scientist-copy">
+                <h3 id={`sp-${person.id}`}>{person.name}</h3>
+                <p class="sp-role">{person.role}</p>
+                <p class="sp-biography">{person.biography}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <button
+        type="button"
+        class="sp-arrow sp-arrow-next"
+        aria-label="Científico siguiente"
+        aria-controls="sp-scientists-track"
+        data-sp-next
+        data-sp-controls
+        hidden><ArrowRight size={19} aria-hidden="true" /></button
+      >
+      <div
+        class="sp-carousel-dots"
+        data-sp-controls
+        hidden
+        aria-label="Elegir perfil"
+      >
+        {
+          scientists.map((person, index) => (
+            <button
+              type="button"
+              class="sp-dot"
+              aria-label={`Ver a ${person.name}`}
+              aria-controls="sp-scientists-track"
+              aria-current={index === 0 ? 'true' : undefined}
+              data-sp-dot={index}
+            >
+              <span />
+            </button>
+          ))
+        }
+      </div>
+      <p
+        class="sp-sr-only"
+        aria-live="polite"
+        aria-atomic="true"
+        data-sp-status
+      >
+      </p>
+    </div>
+  </div>
+</section>
+<script>
+  import { initSciencePeople } from '../../lib/sciencePeople';
+  const root = document.querySelector<HTMLElement>('[data-science-people]');
+  if (root) initSciencePeople(root);
+</script>

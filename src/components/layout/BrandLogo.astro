@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/immunotec-transparente.webp';
+interface Props {
+  footer?: boolean;
+}
+const { footer = false } = Astro.props;
+---
+
+<a
+  href="/"
+  class:list={['consultant-logo', { 'in-footer': footer }]}
+  aria-label="Immunotec, consultor independiente, inicio"
+>
+  <Image
+    src={logo}
+    alt="Immunotec · Consultor Independiente · ID 2615166"
+    width={460}
+    widths={[230, 460]}
+    sizes="230px"
+    format="webp"
+    loading={footer ? 'lazy' : 'eager'}
+    decoding="async"
+  />
+</a>
+<style>
+  .consultant-logo {
+    display: block;
+    flex: 0 0 280px;
+    width: 280px;
+    line-height: 0;
+  }
+  .consultant-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .in-footer {
+    width: min(100%, 300px);
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+  @media (max-width: 640px) {
+    .consultant-logo {
+      flex-basis: 250px;
+      width: 250px;
+      max-width: calc(100% - 56px);
+    }
+    .in-footer {
+      max-width: 100%;
+    }
+  }
+  @media (max-width: 360px) {
+    .consultant-logo {
+      flex-basis: 218px;
+      width: 218px;
+    }
+  }
+</style>

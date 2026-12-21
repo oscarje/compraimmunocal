@@ -1,0 +1,253 @@
+---
+import { Image } from 'astro:assets';
+import backdrop from '../../../public/images/oportunidad-editorial.webp';
+---
+
+<section
+  data-analytics-section="home_opportunity"
+  class="opportunity-editorial"
+  aria-labelledby="opportunity-editorial-title"
+>
+  <Image
+    class="opportunity-editorial-backdrop"
+    src={backdrop}
+    alt=""
+    width={1672}
+    widths={[640, 1000, 1672]}
+    sizes="100vw"
+    format="webp"
+    loading="lazy"
+    fetchpriority="low"
+  />
+  <div class="e-wrap opportunity-editorial-inner">
+    <div class="opportunity-editorial-copy">
+      <p class="opportunity-editorial-eyebrow">
+        OPORTUNIDAD DE NEGOCIO<span aria-hidden="true"></span>
+      </p>
+      <h2 id="opportunity-editorial-title">
+        <span>Tu próximo gran paso </span>{' '}<span>para crecer</span>{' '}<em
+          ><span class="opportunity-underlined"
+            >puede comenzar hoy!<svg
+              viewBox="0 0 350 14"
+              preserveAspectRatio="none"
+              aria-hidden="true"><path d="M3 10 Q173 -3 347 8"></path></svg
+            ></span
+          ></em
+        >
+      </h2>
+      <p class="opportunity-editorial-description">
+        Comparte productos de bienestar y descubre cómo desarrollar tu propio
+        negocio independiente, a tu ritmo y con acompañamiento.
+      </p>
+      <a
+        class="e-button opportunity-editorial-cta"
+        href="/oportunidad-de-negocio/"
+        data-event="recruitment_cta_click"
+        data-placement="home_opportunity_editorial"
+        >Conoce la oportunidad <span aria-hidden="true">→</span></a
+      >
+    </div>
+  </div>
+</section>
+<style>
+  .opportunity-editorial {
+    position: relative;
+    isolation: isolate;
+    background: var(--paper);
+    overflow: hidden;
+    color: var(--ink);
+  }
+  .opportunity-editorial-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 43%;
+  }
+  .opportunity-editorial-inner {
+    display: flex;
+    align-items: center;
+    min-height: 610px;
+    padding-block: 65px;
+  }
+  .opportunity-editorial-copy {
+    width: 43%;
+    max-width: 560px;
+  }
+  .opportunity-editorial-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    margin: 0 0 28px;
+    white-space: nowrap;
+  }
+  .opportunity-editorial-eyebrow > span {
+    width: 42px;
+    height: 1px;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+  .opportunity-editorial h2 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 4.05vw, 64px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0;
+  }
+  .opportunity-editorial h2 > span,
+  .opportunity-editorial h2 > em {
+    display: block;
+  }
+  .opportunity-editorial h2 > em {
+    font-weight: 400;
+    color: var(--blue);
+  }
+  .opportunity-underlined {
+    position: relative;
+    white-space: nowrap;
+  }
+  .opportunity-underlined svg {
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 100%;
+    height: 12px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    opacity: 0.5;
+  }
+  .opportunity-editorial-description {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--muted);
+    max-width: 405px;
+    margin: 32px 0 28px;
+  }
+  @media (min-width: 1600px) {
+    .opportunity-editorial-inner {
+      min-height: 650px;
+    }
+    .opportunity-editorial-backdrop {
+      object-position: center 40%;
+    }
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .opportunity-editorial-inner {
+      min-height: 560px;
+      padding-block: 55px;
+    }
+    .opportunity-editorial-copy {
+      width: 45%;
+    }
+    .opportunity-editorial h2 {
+      font-size: clamp(32px, 4.05vw, 46px);
+    }
+    .opportunity-editorial-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      gap: 12px;
+      margin-bottom: 23px;
+    }
+    .opportunity-editorial-eyebrow > span {
+      width: 26px;
+    }
+    .opportunity-editorial-description {
+      font-size: 14px;
+      margin-top: 28px;
+      max-width: 300px;
+    }
+    .opportunity-editorial-backdrop {
+      object-position: 46% center;
+    }
+  }
+  /* A white veil keeps the photo in the banner and preserves mobile contrast. */
+  @media (max-width: 760px) {
+    .opportunity-editorial::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        90deg,
+        rgb(249 248 244 / 86%) 0%,
+        rgb(249 248 244 / 72%) 62%,
+        rgb(249 248 244 / 48%) 100%
+      );
+      pointer-events: none;
+    }
+    .opportunity-editorial-inner {
+      min-height: 600px;
+      padding-block: 40px;
+    }
+    .opportunity-editorial-copy {
+      width: 100%;
+      max-width: none;
+    }
+    .opportunity-editorial-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-position: 68% center;
+    }
+    .opportunity-editorial h2 {
+      font-size: clamp(32px, 6.5vw, 42px);
+      line-height: 1.15;
+      max-width: 18ch;
+    }
+    .opportunity-editorial h2 > span,
+    .opportunity-editorial h2 > em {
+      display: inline;
+    }
+    .opportunity-editorial-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      gap: 10px;
+      white-space: normal;
+    }
+    .opportunity-editorial-eyebrow > span {
+      width: 20px;
+    }
+    .opportunity-editorial-description {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink);
+      max-width: 42ch;
+      margin: 24px 0;
+    }
+    .opportunity-editorial-cta {
+      min-height: 52px;
+      width: 100%;
+      max-width: 360px;
+      font-size: 14px;
+    }
+    .opportunity-underlined {
+      white-space: normal;
+    }
+    .opportunity-underlined svg {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .opportunity-editorial-cta {
+      transition: none;
+    }
+    .opportunity-editorial-cta:hover {
+      transform: none;
+    }
+  }
+</style>

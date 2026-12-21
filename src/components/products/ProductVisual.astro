@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import { approvedImage } from '../../lib/helpers/assets';
+interface Props {
+  id: string;
+  name: string;
+  eager?: boolean;
+  variant?: 'product' | 'editorial' | 'portrait';
+}
+const { id, name, eager = false, variant = 'product' } = Astro.props;
+const source = approvedImage(id);
+---
+
+<div class:list={['product-art', variant, { 'has-photo': !!source }]}>
+  {
+    source ? (
+      <Image
+        src={source}
+        alt={name}
+        widths={[240, 400, 640]}
+        sizes="(max-width: 480px) 80vw, (max-width: 760px) 44vw, (max-width: 1000px) 30vw, 300px"
+        width={640}
+        format="webp"
+        quality={80}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+      />
+    ) : (
+      <div class="type-composition" aria-label={name}>
+        <span class="visual-baseline">
+          {variant === 'portrait' ? 'Consultor independiente · Perú' : name}
+        </span>
+        {import.meta.env.DEV && (
+          <small class="dev-asset">
+            Desarrollo · Añadir fotografía autorizada: {id}
+          </small>
+        )}
+      </div>
+    )
+  }
+</div>
+<style>
+  .product-art {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--product-bg, #e8eeea);
+  }
+  .product-art :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    max-height: 100%;
+    padding: 8%;
+    filter: drop-shadow(0 25px 22px #173a5212);
+    transition: transform 0.5s;
+  }
+  .editorial :global(img),
+  .portrait :global(img) {
+    object-fit: cover;
+    padding: 0;
+    filter: none;
+  }
+  .type-composition {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(24px, 4vw, 56px);
+    background: linear-gradient(140deg, #ffffff30, transparent);
+    color: var(--ink);
+  }
+  .visual-kicker {
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.15em;
+  }
+  .visual-title {
+    font-family: var(--font-body);
+    font-size: clamp(2.6rem, 5.3vw, 5.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.07em;
+    font-weight: 500;
+    margin: 35px 0;
+  }
+  .visual-title em {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    color: var(--green);
+  }
+  .visual-baseline {
+    font-size: 0.85rem;
+    border-top: 1px solid #173a5220;
+    padding-top: 16px;
+  }
+  .dev-asset {
+    font-size: 0.7rem;
+    line-height: 1.5;
+    margin-top: 12px;
+    color: var(--muted);
+  }
+  .portrait .type-composition {
+    background: #cbd8cd;
+  }
+  .portrait .visual-title {
+    font-size: clamp(3.5rem, 6vw, 6rem);
+  }
+</style>

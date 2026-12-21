@@ -1,0 +1,137 @@
+---
+interface Props {
+  videoId: string;
+  title: string;
+  eyebrow?: string;
+  id: string;
+  start?: number;
+  secondVideoId?: string;
+  secondTitle?: string;
+  secondStart?: number;
+  accent?: string;
+  analyticsSection?: string;
+}
+
+const {
+  videoId,
+  title,
+  eyebrow = '',
+  id,
+  start = 0,
+  secondVideoId,
+  secondTitle = 'Video de Immunotec',
+  secondStart = 0,
+  accent = 'var(--blue)',
+  analyticsSection = 'video',
+} = Astro.props;
+const embedUrl = (id: string, seconds: number) =>
+  `https://www.youtube-nocookie.com/embed/${id}?rel=0${seconds > 0 ? `&start=${Math.floor(seconds)}` : ''}`;
+---
+
+<section
+  class="video-section"
+  aria-labelledby={`${id}-title`}
+  data-analytics-section={analyticsSection}
+  style={`--video-accent:${accent}`}
+>
+  <div class="video-inner">
+    <header class="video-heading">
+      <span>{eyebrow}</span>
+      <h2 id={`${id}-title`}>{title}</h2>
+    </header>
+    <div class:list={['video-grid', { 'has-two': !!secondVideoId }]}>
+      <div class="video-frame">
+        <iframe
+          src={embedUrl(videoId, start)}
+          title={`${title} — video de Immunotec`}
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      {secondVideoId && (
+        <div class="video-frame">
+          <iframe
+            src={embedUrl(secondVideoId, secondStart)}
+            title={secondTitle}
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .video-section {
+    padding: clamp(56px, 7vw, 96px) 0;
+    background: #fff;
+    color: var(--ink);
+  }
+  .video-inner {
+    width: min(var(--content-width), calc(100% - var(--gutter) * 2));
+    margin-inline: auto;
+  }
+  .video-heading {
+    margin: 0 auto 32px;
+    text-align: center;
+  }
+  .video-heading span {
+    display: block;
+    color: var(--video-accent);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+  }
+  .video-heading h2 {
+    margin-top: 12px;
+    font: 400 clamp(32px, 3.8vw, 52px) / 1.1 var(--serif);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .video-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    width: min(100%, 1040px);
+    margin-inline: auto;
+  }
+  .video-grid.has-two {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .video-frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #101a24;
+    box-shadow: 0 18px 54px #18334318;
+  }
+  .video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (max-width: 640px) {
+    .video-section {
+      padding: 48px 0;
+    }
+    .video-heading {
+      margin-bottom: 24px;
+    }
+    .video-grid.has-two {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .video-frame {
+      border-radius: 2px;
+      box-shadow: 0 10px 32px #18334314;
+    }
+  }
+</style>

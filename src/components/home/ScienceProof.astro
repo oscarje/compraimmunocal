@@ -1,0 +1,399 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+// Scoped to this section. Figures are changes from baseline, not guaranteed outcomes.
+const results = [
+  {
+    value: 13,
+    decimals: 0,
+    prefix: '+',
+    display: '+13%',
+    title: 'Potencia muscular',
+    description:
+      'Incremento promedio observado en una prueba de rendimiento físico después de tres meses de suplementación.',
+    journal: 'Journal of Applied Physiology · 1999',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/10517767/',
+  },
+  {
+    value: 39.9,
+    decimals: 1,
+    prefix: '',
+    display: '39,9%',
+    title: 'Mejora de fuerza con ejercicio',
+    description:
+      'Incremento promedio de fuerza observado con Immunocal y entrenamiento físico, frente al 30,9% del grupo que recibió caseína y entrenamiento.',
+    journal: 'The Journal of Nutrition, Health & Aging · 2015',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/25923482/',
+  },
+  {
+    value: 35.5,
+    decimals: 1,
+    prefix: '+',
+    display: '+35,5%',
+    title: 'Glutatión celular',
+    description:
+      'Incremento promedio de glutatión medido en linfocitos después de tres meses de suplementación.',
+    journal: 'Journal of Applied Physiology · 1999',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/10517767/',
+  },
+];
+---
+
+<section
+  data-analytics-section="home_science"
+  class="science-proof"
+  aria-labelledby="science-title"
+  data-science-proof
+>
+  <div class="science-inner">
+    <header class="science-heading">
+      <span class="science-label" data-science-reveal style="--reveal-delay:0ms"
+        >INVESTIGACIÓN Y RESULTADOS</span
+      >
+      <h2 id="science-title" data-science-reveal style="--reveal-delay:60ms">
+        Resultados que vale<br class="desktop-break" /> la pena <em>conocer.</em
+        >
+      </h2>
+      <p
+        class="science-description"
+        data-science-reveal
+        style="--reveal-delay:140ms"
+      >
+        Descubre qué han revelado las investigaciones sobre Immunocal.
+      </p>
+    </header>
+    <div class="science-results">
+      {
+        results.map((result, index) => (
+          <article
+            class="science-result"
+            data-science-reveal
+            style={`--reveal-delay:${220 + index * 120}ms`}
+            aria-labelledby={`science-result-${index}`}
+          >
+            <div class="result-surface">
+              <div class="result-number">
+                <>
+                  <span class="accessible-number">{result.display}</span>
+                  <span class="number-frame" aria-hidden="true">
+                    <>
+                      <span class="number-reserve">{result.display}</span>
+                      <span
+                        class="number-counter"
+                        data-science-count={result.value}
+                        data-decimals={result.decimals}
+                        data-prefix={result.prefix}
+                        data-count-delay={220 + index * 120}
+                      >
+                        {result.display}
+                      </span>
+                    </>
+                  </span>
+                </>
+              </div>
+              <span class="result-accent" aria-hidden="true" />
+              <h3 id={`science-result-${index}`}>{result.title}</h3>
+              <p class="result-description">{result.description}</p>
+              {'context' in result && typeof result.context === 'string' && (
+                <p class="result-context">{result.context}</p>
+              )}
+              <div class="result-evidence">
+                <>
+                  <a
+                    class="study-link"
+                    href={result.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Consultar fuente de ${result.title}: ${result.journal}`}
+                  >
+                    {result.journal}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <footer
+      class="science-closing"
+      data-science-reveal
+      style="--reveal-delay:540ms"
+    >
+      <div class="closing-main">
+        <p>
+          Explora la evidencia, conoce los estudios y descubre sus hallazgos.
+        </p><a class="science-cta" href="/ciencia/"
+          >Consultar investigaciones<ArrowUpRight
+            size={19}
+            aria-hidden="true"
+          /></a
+        >
+      </div>
+    </footer>
+  </div>
+</section>
+<script>
+  import { initScienceProof } from '../../lib/scienceProof';
+  document
+    .querySelectorAll<HTMLElement>('[data-science-proof]')
+    .forEach((root) => initScienceProof(root));
+</script>
+<style>
+  .science-proof {
+    background: var(--pale);
+    color: var(--ink);
+    padding: 88px 0 65px;
+  }
+  .science-inner {
+    width: min(var(--content-width), calc(100% - var(--gutter) * 2));
+    margin-inline: auto;
+  }
+  .science-heading {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    column-gap: 80px;
+    align-items: end;
+    margin-bottom: 52px;
+  }
+  .science-label {
+    grid-column: 1/-1;
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    color: var(--blue);
+    margin-bottom: 24px;
+  }
+  .science-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(34px, 3.8vw, 56px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .science-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 380px;
+    margin: 0 0 4px;
+  }
+  .science-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 42px;
+  }
+  .science-result {
+    min-width: 0;
+    border-top: 1px solid #b5c8d0;
+    padding-top: 30px;
+  }
+  .result-surface {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.25s;
+  }
+  .result-surface:hover {
+    transform: translateY(-3px);
+  }
+  .result-number {
+    font-family: var(--font-body);
+    font-size: clamp(55px, 6.5vw, 94px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.065em;
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    margin-bottom: 28px;
+  }
+  .number-frame {
+    display: inline-grid;
+    position: relative;
+    vertical-align: top;
+  }
+  .number-reserve,
+  .number-counter {
+    grid-area: 1/1;
+  }
+  .number-reserve {
+    visibility: hidden;
+  }
+  .number-counter {
+    justify-self: start;
+  }
+  .accessible-number {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .result-accent {
+    display: none;
+  }
+  .science-result h3 {
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin: 0 0 17px;
+  }
+  .result-description {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+    margin: 0 0 22px;
+  }
+  .result-evidence {
+    margin-top: auto;
+  }
+  .study-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    font-size: 11px;
+    line-height: 1.7;
+    min-height: 44px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .study-link svg,
+  .science-cta svg {
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .study-link:hover {
+    text-decoration: underline;
+    color: var(--blue);
+  }
+  .study-link:hover svg,
+  .science-cta:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .science-closing {
+    border-top: 1px solid #b5c8d0;
+    margin-top: 44px;
+    padding-top: 25px;
+  }
+  .closing-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+  }
+  .closing-main > p {
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 620px;
+    color: var(--muted);
+  }
+  .science-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 44px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 600;
+    text-underline-offset: 5px;
+    color: var(--blue);
+  }
+  .science-enhanced [data-science-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.5s ease var(--reveal-delay, 0ms),
+      transform 0.5s ease var(--reveal-delay, 0ms);
+  }
+  .science-enhanced [data-science-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 1150px) {
+    .science-inner {
+      width: min(var(--content-width), calc(100% - var(--gutter) * 2));
+    }
+    .science-heading {
+      column-gap: 40px;
+    }
+    .science-results {
+      gap: 28px;
+    }
+  }
+  @media (max-width: 760px) {
+    .science-proof {
+      padding: 60px 0 45px;
+    }
+    .science-inner {
+      width: min(var(--content-width), calc(100% - var(--gutter) * 2));
+    }
+    .science-heading {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 32px;
+    }
+    .science-label {
+      font-size: 10px;
+      margin-bottom: 18px;
+    }
+    .science-description {
+      margin-top: 22px;
+      font-size: 15px;
+    }
+    .desktop-break {
+      display: none;
+    }
+    .science-results {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .science-result {
+      padding-top: 24px;
+    }
+    .result-number {
+      font-size: 72px;
+      margin-bottom: 20px;
+    }
+    .result-description {
+      font-size: 15px;
+    }
+    .study-link {
+      font-size: 12px;
+    }
+    .closing-main {
+      flex-direction: column;
+      align-items: start;
+      gap: 16px;
+    }
+    .science-closing {
+      margin-top: 30px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .science-proof [data-science-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .result-surface,
+    .study-link svg,
+    .science-cta svg {
+      transition: none;
+    }
+    .result-surface:hover {
+      transform: none;
+    }
+  }
+</style>

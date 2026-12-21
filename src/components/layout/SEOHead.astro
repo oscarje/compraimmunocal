@@ -1,0 +1,82 @@
+---
+import { site } from '../../config/site';
+import {
+  canonicalUrl,
+  indexablePaths,
+  pageGraph,
+  serializeSchema,
+} from '../../config/seo';
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  schema?: Record<string, unknown>;
+  image?: string;
+  imageAlt?: string;
+}
+const {
+  title,
+  description,
+  noindex = false,
+  type = 'website',
+  schema,
+  image = '/images/social-immunocal.webp',
+  imageAlt = 'Immunocal · Consultor independiente',
+} = Astro.props;
+const path = Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname;
+const canonical = canonicalUrl(path, site.url);
+const blocked = !site.indexing || noindex || !indexablePaths.has(path);
+const socialImage = new URL(image, site.url).href;
+const graph = pageGraph({
+  path,
+  base: site.url,
+  title,
+  description,
+  image: socialImage,
+  siteName: site.name,
+  schema,
+});
+---
+
+<meta charset="UTF-8" /><meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/>
+<title>{title}</title><meta name="description" content={description} /><link
+  rel="canonical"
+  href={canonical}
+/>
+<meta
+  name="robots"
+  content={blocked
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large'}
+/><meta name="theme-color" content="#123B5D" />
+<meta property="og:type" content={type} /><meta
+  property="og:locale"
+  content="es_PE"
+/><meta property="og:site_name" content={site.name} /><meta
+  property="og:title"
+  content={`${title}`}
+/><meta property="og:description" content={description} /><meta
+  property="og:url"
+  content={canonical}
+/><meta property="og:image" content={socialImage} /><meta
+  property="og:image:alt"
+  content={imageAlt}
+/>
+<meta name="twitter:card" content="summary_large_image" /><meta
+  name="twitter:title"
+  content={`${title}`}
+/><meta name="twitter:description" content={description} /><meta
+  name="twitter:image"
+  content={socialImage}
+/>
+<link rel="icon" href="/favicon-immunotec.png" type="image/png" sizes="64x64" />
+{
+  site.verification && (
+    <meta name="google-site-verification" content={site.verification} />
+  )
+}
+<script type="application/ld+json" set:html={serializeSchema(graph)} />
