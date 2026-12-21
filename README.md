@@ -4,17 +4,17 @@ Portal independiente de información sobre Immunotec, nutrición e investigació
 
 ## Estado de entrega
 
-El código incluye 23 páginas de contenido y una 404, cuatro guías de producto, seis artículos, dos registros bibliográficos, filtros, navegación responsive, consentimiento y analítica desacoplada. Comercialización, WhatsApp, indexación y etiquetas externas están apagados por defecto. La recepción de prospectos es deliberadamente un componente deshabilitado y un endpoint que responde 503, no un sistema de captación listo para activarse.
+El catálogo tiene ocho fichas de producto. Se generan 12 páginas de contenido y una 404. WhatsApp está activo. La indexación es automática con URL pública HTTPS. La medición es opcional. El receptor de prospectos está deshabilitado.
 
-**Validación actual:** dependencias instaladas, comprobación Astro sin errores, pruebas de lógica y build de 24 páginas completados. La revisión visual en navegador y las autorizaciones comerciales siguen pendientes. Ver [reporte de validación](docs/deployment/validation.md).
+[Informe técnico y pruebas locales](docs/maintenance/optimizacion.md).
 
 ## Requisitos e instalación
 
-Node.js 22.12+ (línea 22) o Node 24 LTS y npm 10+. Se selecciona Astro 6 como rama estable compatible con Node 22.22.2 del entorno; `^6.0.0` resuelve la última versión de esa rama. Revisar `npm view astro@6 engines` al instalar. La versión latest consultada exige Node 22.23.4+ y no es compatible con el runtime actual. Se debe generar y conservar `package-lock.json` al completar la primera instalación; usar `npm ci` desde entonces.
+Node.js 22.12+ de la línea 22 o Node 24+. Se incluye el archivo de bloqueo.
 
 ```bash
-npm install
-cp .env.example .env
+npm ci
+cp -n .env.example .env
 npm run dev
 ```
 
@@ -60,7 +60,7 @@ Las rutas antiguas del blog, presentación personal, presentación de Immunotec 
 2. Validar etiquetas y disponibilidad peruanas, condiciones comerciales actuales, certificaciones y licencia de fotografías. No sustituirlas por documentación internacional.
 3. Configurar el dominio real (`PUBLIC_SITE_URL`) y proteger la revisión con Cloudflare Access. `noindex` no es control de acceso.
 4. Revisar privacidad y proveedores, consentimiento y GTM. Las credenciales privadas nunca usan prefijo `PUBLIC_`.
-5. Activar cada bandera solo con aprobación documentada. Comercialización + bandera específica + identidad validada son requisitos para enlaces. La indexación requiere además su propio permiso.
+5. Activar cada bandera solo con aprobación documentada. Comercialización + bandera específica + identidad validada son requisitos para la tienda oficial. La indexación se activa al configurar el origen HTTPS público.
 6. El formulario necesita implementación adicional del receptor, validación, seguridad y conservación; `PUBLIC_LEAD_FORM_ENABLED` por sí sola **no lo habilita**.
 
 SEO y Search Console: [configuración y publicación](docs/maintenance/seo.md).

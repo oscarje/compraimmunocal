@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -34,11 +35,39 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   if (/<meta[^>]+http-equiv="refresh"/i.test(html)) redirectPages.push(file);
   else pages.push(file);
 }
+const headers = await readFile(join(root, '_headers'), 'utf8');
 const titles = new Set();
 const descriptions = new Set();
 for (const route of required) await stat(join(root, route, 'index.html'));
 for (const file of pages) {
   const html = await readFile(file, 'utf8');
+  assert.doesNotMatch(html, /<iframe\b|WhatsApp pendiente de habilitación/);
+  for (const [, code] of html.matchAll(
+    /<script type="module">([\s\S]*?)<\/script>/g,
+  ))
+    assert.ok(
+      headers.includes(createHash('sha256').update(code).digest('base64')),
+      file,
+    );
+  let level = 0;
+  for (const [, heading] of html.matchAll(/<h([1-6])\b/g)) {
+    assert.ok(Number(heading) <= level + 1, `${file}: h${level} → h${heading}`);
+    level = Number(heading);
+  }
+  for (const [tag, href] of html.matchAll(/<a\b[^>]*?href="([^"]+)"[^>]*>/g)) {
+    if (href.startsWith('#') && href.length > 1)
+      assert.ok(html.includes(`id="${href.slice(1)}"`), href);
+    if (href.startsWith('/') || href.startsWith('#')) continue;
+    const url = new URL(href);
+    assert.equal(url.protocol, 'https:', href);
+    assert.ok(!url.username && !url.password);
+    if (tag.includes('target="_blank"')) assert.match(tag, /noopener/);
+    if (url.hostname === 'wa.me') {
+      assert.equal(url.pathname, '/51943205979');
+      assert.deepEqual([...url.searchParams.keys()], ['text']);
+      assert.ok(url.searchParams.get('text').trim());
+    }
+  }
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
   const description = html.match(
     /<meta\s+name="description"\s+content="([^"]+)"/,
@@ -76,17 +105,11 @@ for (const file of pages) {
   }
   for (const image of html.matchAll(/<img\b[^>]*>/g))
     assert.match(image[0], /\salt(?:=|\s|>)/, `${file}: image without alt`);
-  if (
-    process.env.PUBLIC_COMMERCIAL_AUTHORIZED !== 'true' ||
-    process.env.PUBLIC_INDEXING_ENABLED !== 'true'
-  )
+  if (headers.includes('X-Robots-Tag: noindex') || file.endsWith('404.html'))
     assert.match(html, /noindex, (?:follow|nofollow)/);
-  if (process.env.PUBLIC_COMMERCIAL_AUTHORIZED !== 'true') {
-    assert.doesNotMatch(
-      html,
-      /href="https:\/\/www.immunotec.com\/es-PE\/consultores/,
-    );
-  }
+  else assert.match(html, /content="index, follow, max-image-preview:large"/);
+  if (process.env.PUBLIC_OFFICIAL_STORE_ENABLED !== 'true')
+    assert.doesNotMatch(html, /data-event="official_store_click"/);
 }
 assert.ok(
   files.some((p) => p.endsWith('404.html')),

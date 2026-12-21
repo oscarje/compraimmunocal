@@ -27,6 +27,8 @@ export function parseConsent(
   }
 }
 export const eventKeys = {
+  video_play: ['section_id'],
+  business_contact_click: ['placement'],
   page_attention: ['attention_seconds'],
   scroll_depth: ['percent_scrolled'],
   section_view: ['section_id', 'product_id'],
@@ -51,7 +53,6 @@ export const eventKeys = {
   recruitment_page_view: ['page_path'],
   recruitment_cta_click: ['placement'],
   generate_lead: ['lead_type'],
-  view_product: ['product_slug'],
   view_ingredients: ['product_slug'],
   whatsapp_click: [
     'contact_type',
@@ -85,7 +86,7 @@ export function campaignAttribution(search: string): Record<string, string> {
     'utm_term',
   ]) {
     const value = safeIdentifier(input.get(key));
-    if (value) output[key] = value;
+    if (value && !/(?:\d[-_]?){9}/.test(value)) output[key] = value;
   }
   return output;
 }

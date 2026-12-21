@@ -18,14 +18,7 @@ No se añadieron precios, disponibilidad, estrellas ni reseñas inventadas. Prod
 
 ## Activar en el dominio final
 
-La configuración actual aún no tiene un dominio de producción y `PUBLIC_INDEXING_ENABLED` está desactivado. No se cambian esos valores a un dominio ficticio. Para publicar:
-
-```dotenv
-PUBLIC_SITE_URL=https://TU-DOMINIO-REAL
-PUBLIC_INDEXING_ENABLED=true
-```
-
-La configuración existente requiere además `PUBLIC_COMMERCIAL_AUTHORIZED=true`. Esta bandera ya está habilitada en el entorno local revisado; los despliegues pueden tener variables distintas. Las variables `PUBLIC_` se incorporan en el build: recompilar y desplegar después de modificarlas. Mantener la indexación apagada en Preview.
+La indexación es automática al compilar con `PUBLIC_SITE_URL` configurada con el origen HTTPS real. Omite esa variable en vistas previas locales.
 
 Tras generar la publicación:
 

@@ -5,6 +5,7 @@ export default [
   {
     ignores: [
       'dist/**',
+      'test-results/**',
       '.astro/**',
       'node_modules/**',
       '.agents/**',

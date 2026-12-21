@@ -45,6 +45,19 @@ for (const file of files.filter((file) => file.endsWith('.html'))) {
     `${path}: canonical incorrecto`,
   );
   assert.ok(!new URL(canonical).search && !new URL(canonical).hash);
+  assert.equal(
+    html.match(/<meta property="og:url" content="([^"]+)"/)?.[1],
+    canonical,
+  );
+  const imageURL = html.match(
+    /<meta property="og:image" content="([^"]+)"/,
+  )?.[1];
+  assert.equal(new URL(imageURL).origin, origin);
+  assert.equal(
+    html.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1],
+    imageURL,
+  );
+  await stat(join(root, decodeURIComponent(new URL(imageURL).pathname)));
   const robots = html.match(/<meta name="robots" content="([^"]+)"/)?.[1] || '';
   if (robots.startsWith('index,')) {
     assert.ok(
@@ -113,5 +126,5 @@ console.log(
 );
 if (!indexable)
   console.log(
-    'Publicación pendiente: configura el dominio final y activa PUBLIC_INDEXING_ENABLED con la configuración comercial autorizada.',
+    'Publicación pendiente: configura PUBLIC_SITE_URL con el origen HTTPS final.',
   );

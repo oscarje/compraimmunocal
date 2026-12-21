@@ -1,6 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import { ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-astro';
+import { ZoomIn, X, ChevronLeft, ChevronRight } from '@lucide/astro';
 import type { ImageMetadata } from 'astro';
 import { approvedImage } from '../../lib/helpers/assets';
 import { productCreative } from '../../data/productCreative';
@@ -116,7 +116,8 @@ const galleryImages = await Promise.all(
               alt=""
               width={96}
               format="webp"
-              loading="eager"
+              loading="lazy"
+              fetchpriority="low"
             />
           </span>
         </button>

@@ -8,7 +8,7 @@ import ProductStory from './ProductStory.astro';
 import VideoSection from '../media/VideoSection.astro';
 import VideoTestimonials from '../media/VideoTestimonials.astro';
 import { productCreative } from '../../data/productCreative';
-import { Check, ArrowUpRight } from 'lucide-astro';
+import { Check, ArrowUpRight } from '@lucide/astro';
 import ProductCard from './ProductCard.astro';
 import { productCommerce } from '../../data/productCommerce';
 import '../../styles/product-detail.css';
@@ -125,6 +125,7 @@ const themeStyle = `--pd-blue:${creative.accent};--pd-surface:${creative.surface
               <p class="pd-buy-caption">
                 Escríbenos para resolver tus dudas y hacer tu pedido.
               </p>
+              <a class="pd-faq-link" href="#preguntas">Preguntas frecuentes</a>
               <ul class="pd-highlights">
                 {
                   content.benefits.map((benefit) => (
@@ -238,15 +239,17 @@ const themeStyle = `--pd-blue:${creative.accent};--pd-surface:${creative.surface
         />
       )
     }
-    {id === 'immunocal-sport' && (
-      <VideoTestimonials
-        id="sport-testimonials"
-        title="Experiencias con Immunocal Sport"
-        videos={sportTestimonials}
-        accent={creative.accent}
-        analyticsSection="product_testimonials"
-      />
-    )}
+    {
+      id === 'immunocal-sport' && (
+        <VideoTestimonials
+          id="sport-testimonials"
+          title="Experiencias con Immunocal Sport"
+          videos={sportTestimonials}
+          accent={creative.accent}
+          analyticsSection="product_testimonials"
+        />
+      )
+    }
     <section
       class="pd-guide"
       id="preguntas"
@@ -260,11 +263,11 @@ const themeStyle = `--pd-blue:${creative.accent};--pd-surface:${creative.surface
         </header>
         <div class="pd-questions">
           {
-            content.questions.map(({ question, answer }) => (
+            content.questions.map(({ question, answer }, index) => (
               <details
                 class="pd-question"
                 name={`questions-${id}`}
-                data-analytics-detail={question}
+                data-analytics-detail={`faq_${index + 1}`}
               >
                 <summary>
                   {question}
@@ -311,7 +314,7 @@ const themeStyle = `--pd-blue:${creative.accent};--pd-surface:${creative.surface
         name={name}
         id={id}
         placement="product_mobile_bar"
-        label="Comprar"
+        label="WhatsApp"
       />
     </div>
   </article>

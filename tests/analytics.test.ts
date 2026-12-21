@@ -8,8 +8,12 @@ import { CONSENT_KEY } from '../src/lib/analytics/core.ts';
 async function fixture(
   enabled = true,
   initial?: { analytics: boolean; marketing: boolean },
+  search = '?utm_source=google&email=personal@example.com',
+  previousCampaign?: string,
 ) {
   const storage = new Map<string, string>();
+  if (previousCampaign)
+    storage.set('consultores-attribution', previousCampaign);
   if (initial)
     storage.set(
       CONSENT_KEY,
@@ -49,8 +53,8 @@ async function fixture(
     sessionStorage: mockStorage,
     location: {
       pathname: '/productos/immunocal-original/',
-      origin: 'https://consultores.example',
-      search: '?utm_source=google&email=personal@example.com',
+      origin: 'https://site.test',
+      search,
       reload: () => {},
     },
     document: {
@@ -136,7 +140,17 @@ async function fixture(
       );
       callbacks.get('consultores:consent')?.({});
     },
-    click: (eventName = 'whatsapp_click', contactChannel?: string) =>
+    gallery: () =>
+      callbacks.get('immunocal:gallery')?.({
+        detail: { action: 'select', index: 2 },
+      }),
+    video: () =>
+      callbacks.get('immunocal:video')?.({ detail: { section: 'home_video' } }),
+    click: (
+      eventName = 'whatsapp_click',
+      contactChannel?: string,
+      contactType = 'product',
+    ) =>
       callbacks.get('click')?.({
         target: {
           closest: (selector: string) =>
@@ -147,7 +161,7 @@ async function fixture(
                     contactChannel,
                     productId: 'immunocal-original',
                     placement: 'product_detail',
-                    contactType: 'product',
+                    contactType,
                   },
                 }
               : null,
@@ -176,7 +190,7 @@ test('analytics consent loads GTM once, tracks one page, sanitizes URL and separ
   const view = f.events().find((e) => e.event === 'page_view')!;
   assert.equal(
     view.page_location,
-    'https://consultores.example/productos/immunocal-original/',
+    'https://site.test/productos/immunocal-original/',
   );
   assert.equal(view.page_referrer, '');
   assert.ok(!JSON.stringify(f.events()).includes('personal@example.com'));
@@ -290,5 +304,57 @@ test('analytics readiness fires on category grant, including after marketing-onl
   assert.equal(
     f.events().find((event) => event.event === 'page_view')?.campaign_source,
     'google',
+  );
+});
+
+test('video and contact signals are consented, distinct and never sales', async () => {
+  const f = await fixture();
+  f.video();
+  f.click();
+  assert.equal(f.events().length, 0);
+  f.consent(true, false);
+  f.video();
+  f.click();
+  f.click('whatsapp_click', undefined, 'recruitment');
+  const count = (name: string) =>
+    f.events().filter((e) => e.event === name).length;
+  assert.equal(count('video_play'), 1);
+  assert.equal(count('whatsapp_click'), 2);
+  assert.equal(count('business_contact_click'), 1);
+  assert.equal(count('product_contact_click'), 1);
+  assert.equal(count('purchase'), 0);
+  assert.equal(count('generate_lead'), 0);
+  assert.ok(!JSON.stringify(f.events()).includes('personal@example.com'));
+});
+
+test('internal visits preserve sanitized attribution and one event per gallery selection', async () => {
+  const next = await fixture(
+    true,
+    { analytics: true, marketing: false },
+    '',
+    JSON.stringify({
+      utm_source: 'instagram',
+      utm_term: 'private@example.com',
+    }),
+  );
+  next.gallery();
+  next.click('select_item');
+  next.click('official_store_click');
+  for (const type of [
+    'page_view',
+    'view_item',
+    'product_gallery_select',
+    'select_item',
+    'official_store_click',
+  ]) {
+    const items = next.events().filter((e) => e.event === type);
+    assert.equal(items.length, 1, type);
+    assert.equal(items[0]?.campaign_source, 'instagram');
+    assert.equal(items[0]?.campaign_term, undefined);
+  }
+  assert.equal(
+    next.events().find((e) => e.event === 'product_gallery_select')
+      ?.image_index,
+    3,
   );
 });

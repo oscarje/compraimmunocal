@@ -65,6 +65,9 @@ function track(event: EventName, params: Record<string, unknown> = {}) {
     page_type: safeIdentifier(config?.dataset.pageType) || 'information',
     product_id: safeIdentifier(product?.dataset.productView) || 'general',
     section_id: 'none',
+    contact_type: 'none',
+    intent: 'none',
+    source_section: 'none',
     placement: 'none',
     detail_id: 'none',
     image_index: 0,
@@ -85,7 +88,6 @@ export function trackPageView(pageType: string) {
 }
 export function trackProductView(item: ProductItem) {
   track('view_item', { items: [item] });
-  track('view_product', { product_slug: safeIdentifier(item.item_id) });
 }
 export function trackProductSelection(item: ProductItem) {
   track('select_item', {
@@ -165,7 +167,9 @@ function applyConsent(value: Consent | null) {
       } catch {
         /* Optional storage. */
       }
-    const stored = read('consultores-attribution', true);
+    const stored = Object.keys(campaign).length
+      ? JSON.stringify(campaign)
+      : read('consultores-attribution', true);
     if (stored)
       try {
         const parsed = JSON.parse(stored) as Record<string, string>;
@@ -219,7 +223,7 @@ document.addEventListener('consultores:consent', () =>
   applyConsent(parseConsent(read(CONSENT_KEY))),
 );
 window.addEventListener('storage', (event) => {
-  if (event.key === CONSENT_KEY) {
+  if (event.key === CONSENT_KEY || event.key === null) {
     const next = parseConsent(event.newValue);
     const revoke =
       (consent?.analytics && !next?.analytics) ||
@@ -312,28 +316,39 @@ document.addEventListener('click', (event) => {
     case 'view_ingredients':
       track('view_ingredients', { product_slug: safeIdentifier(productId) });
       break;
-    case 'whatsapp_click':
+    case 'whatsapp_click': {
+      const business =
+        target.dataset.intent === 'opportunity' ||
+        target.dataset.contactType === 'recruitment';
+      const intent = business
+        ? 'opportunity'
+        : productId === 'general'
+          ? 'general'
+          : 'product';
       track('whatsapp_click', {
         placement: safeIdentifier(placement),
         source_section: safeIdentifier(
           target.dataset.sourceSection || placement,
         ),
         product_slug: safeIdentifier(productId),
-        intent:
-          target.dataset.intent === 'opportunity' ||
-          target.dataset.contactType === 'recruitment'
-            ? 'opportunity'
-            : 'product',
-        contact_type:
-          target.dataset.contactType === 'product' ? 'product' : 'recruitment',
+        intent,
+        contact_type: business ? 'recruitment' : intent,
         product_id: safeIdentifier(productId),
       });
-      if (target.dataset.contactType === 'product')
-        trackContactClick(productId, placement);
+      if (business)
+        track('business_contact_click', {
+          placement: safeIdentifier(placement),
+        });
+      else if (productId !== 'general') trackContactClick(productId, placement);
       break;
+    }
   }
 });
 
+document.addEventListener('immunocal:video', (event) => {
+  const section = safeIdentifier((event as CustomEvent).detail?.section);
+  if (section) track('video_play', { section_id: section });
+});
 // Manual carousel navigation is interest, never a product view or a sale.
 document.addEventListener('immunocal:hero-change', (event) => {
   const detail = (

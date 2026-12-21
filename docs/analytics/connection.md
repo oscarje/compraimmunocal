@@ -54,6 +54,9 @@ campaign_medium
 campaign_name
 campaign_content
 campaign_term
+contact_type
+intent
+source_section
 ```
 
 En **Activadores**, crea dos activadores de tipo **Evento personalizado**:
@@ -62,7 +65,7 @@ En **Activadores**, crea dos activadores de tipo **Evento personalizado**:
 - `Eventos de la web`: activa la coincidencia por expresión regular y usa esta lista cerrada:
 
 ```regex
-^(page_view|view_item_list|select_item|view_item|view_product|product_impression|page_attention|section_view|section_attention|scroll_depth|product_gallery_select|product_gallery_zoom|product_detail_open|navigation_click|hero_cta_click|hero_slide_select|product_finder_select|contact_intent_click|product_contact_click|official_store_click|whatsapp_click|recruitment_page_view|recruitment_cta_click|business_opportunity_cta_click|business_opportunity_secondary_cta_click)$
+^(page_view|view_item_list|select_item|view_item|video_play|business_contact_click|product_impression|page_attention|section_view|section_attention|scroll_depth|product_gallery_select|product_gallery_zoom|product_detail_open|navigation_click|hero_cta_click|hero_slide_select|product_finder_select|contact_intent_click|product_contact_click|official_store_click|whatsapp_click|recruitment_page_view|recruitment_cta_click|business_opportunity_cta_click|business_opportunity_secondary_cta_click)$
 ```
 
 No envíes `consent_updated`, `analytics_ready` ni `consented_container_load` a GA4 como eventos de negocio.
@@ -83,7 +86,7 @@ No envíes `consent_updated`, `analytics_ready` ni `consented_container_load` a 
 
 - Identificador de medición: el mismo `G-…`.
 - Nombre del evento: `{{Event}}`.
-- Parámetros: añade los 19 campos anteriores, con su correspondiente `{{DLV - campo}}`.
+- Parámetros: añade los 22 campos anteriores, con su correspondiente `{{DLV - campo}}`.
 - Activador: **Eventos de la web**.
 - Exige también `analytics_storage`.
 
@@ -130,7 +133,7 @@ En **Explorar**, crea estas pestañas:
 | Informe               | Filas                        | Filtro                                           | Métricas                                      |
 | --------------------- | ---------------------------- | ------------------------------------------------ | --------------------------------------------- |
 | Páginas populares     | Ruta de página               | —                                                | Vistas, usuarios, sesiones, interacción media |
-| Productos consultados | `product_id`                 | `event_name = view_product`                      | Usuarios y número de eventos                  |
+| Productos consultados | `product_id`                 | `event_name = view_item`                         | Usuarios y número de eventos                  |
 | Atención por producto | `product_id`                 | `event_name = page_attention`; excluir `general` | Suma de `attention_seconds`, usuarios         |
 | Secciones atendidas   | Página y `section_id`        | `event_name = section_attention`                 | Suma de `attention_seconds`, usuarios         |
 | Profundidad           | Página y `percent_scrolled`  | `event_name = scroll_depth`                      | Usuarios                                      |
@@ -162,3 +165,11 @@ En GTM abre **Vista previa** y conecta tu dominio:
 7. Retira el permiso desde el pie: el documento se recarga y las nuevas cargas opcionales deben detenerse.
 
 Las señales se muestrean una vez por segundo mientras el documento está activo. Una impresión exige visibilidad suficiente y un segundo acumulado, pero una transición muy rápida entre muestras puede no registrarse. Se deduplica por producto y ubicación en cada documento. Los lotes de atención se envían cada 30 segundos y al ocultar o salir; el navegador puede perder el último lote. Los rechazos de cookies y bloqueadores también reducen la cobertura: ningún panel muestra el 100 % de lo que hacen todos los visitantes.
+
+## Contactos, vídeo y publicidad
+
+- Usa únicamente `whatsapp_click` como conversión de salida. Distingue las consultas con `intent` (product, opportunity o general). Los eventos `product_contact_click` y `business_contact_click` describen el contexto del mismo gesto. Exclúyelos de las conversiones. La ficha emite solo `view_item`.
+- `video_play` registra la solicitud de reproducción al activar la miniatura. El navegador o YouTube pueden impedir que comience. No se transmite el título. No instalar un segundo detector automático de vídeo.
+- En GTM, condicionar Google Ads y Meta Pixel al permiso de marketing vigente. Para inicializar después de aceptar, usar `consent_updated` con `marketing_allowed` verdadero, una vez por página. Exigir además los permisos de publicidad de Google. El código limita los eventos de interacción a quienes aceptaron analítica. Para reutilizarlos en publicidad deben coexistir ambos permisos.
+- Elegir una única vía para contar el contacto en Ads. Si se importa desde GA4, evitar otra conversión directa del mismo clic. En Meta usar Contact, sin compra, precio, coincidencia avanzada ni datos del visitante. No copiar la URL de WhatsApp, mensajes ni consultas del navegador a las etiquetas.
+- Validar en vista previa la CSP y el comportamiento de etiquetas reales antes de la activación. La configuración local no incluye identificadores de proveedores. Comprobar que la retirada de cualquier permiso impide nuevos envíos.

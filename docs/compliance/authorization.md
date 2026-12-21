@@ -2,15 +2,15 @@
 
 La configuración hace que los estados iniciales fallen de forma cerrada. Todas las variables públicas son visibles en el HTML/JS y nunca deben contener secretos. Son controles de operación, no sustituyen la autorización escrita.
 
-| Función            | Condiciones necesarias                                                                                                    | Inicial                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Indexación         | `PUBLIC_COMMERCIAL_AUTHORIZED=true` + `PUBLIC_INDEXING_ENABLED=true` + dominio real                                       | noindex y X-Robots-Tag; robots permite leer las directivas |
-| WhatsApp           | autorización comercial + `PUBLIC_WHATSAPP_ENABLED=true` + `PUBLIC_PRIVACY_APPROVED=true` + nombre + número peruano válido | Botón deshabilitado; no href wa.me                         |
-| Canal de consultor | autorización comercial + `PUBLIC_OFFICIAL_STORE_ENABLED=true` + nombre + HTTPS en www.immunotec.com                       | Botón deshabilitado                                        |
-| GTM                | `PUBLIC_ANALYTICS_ENABLED=true` + privacidad revisada + GTM válido + consentimiento opcional                              | Ninguna solicitud a GTM                                    |
-| GA4 / Clarity      | Lo anterior y permiso de analítica + reglas GTM revisadas                                                                 | Sin etiquetas                                              |
-| Meta / Ads         | Lo anterior y permiso de marketing + reglas GTM revisadas                                                                 | Sin etiquetas                                              |
-| Formulario         | Aún requiere receptor seguro, contratos y revisión. Las banderas reservadas no lo activan                                 | Fieldset disabled y API 503                                |
+| Función            | Condiciones necesarias                                                                              | Inicial                            |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Indexación         | PUBLIC_SITE_URL con origen HTTPS público                                                            | Automática con dominio configurado |
+| WhatsApp           | Número público en el código                                                                         | Activo                             |
+| Canal de consultor | autorización comercial + `PUBLIC_OFFICIAL_STORE_ENABLED=true` + nombre + HTTPS en www.immunotec.com | Botón deshabilitado                |
+| GTM                | `PUBLIC_ANALYTICS_ENABLED=true` + privacidad revisada + GTM válido + consentimiento opcional        | Ninguna solicitud a GTM            |
+| GA4 / Clarity      | Lo anterior y permiso de analítica + reglas GTM revisadas                                           | Sin etiquetas                      |
+| Meta / Ads         | Lo anterior y permiso de marketing + reglas GTM revisadas                                           | Sin etiquetas                      |
+| Formulario         | Aún requiere receptor seguro, contratos y revisión. Las banderas reservadas no lo activan           | Fieldset disabled y API 503        |
 
 No habilitar por inferencia de que un documento corporativo es público. Conservar evidencia fechada de autorización de páginas externas, marca, enlaces, fotografías y campañas. La publicación editorial y la aprobación publicitaria son procesos distintos.
 

@@ -1,4 +1,5 @@
 ---
+import VideoPlayer from './VideoPlayer.astro';
 interface Props {
   videoId: string;
   title: string;
@@ -24,8 +25,6 @@ const {
   accent = 'var(--blue)',
   analyticsSection = 'video',
 } = Astro.props;
-const embedUrl = (id: string, seconds: number) =>
-  `https://www.youtube-nocookie.com/embed/${id}?rel=0${seconds > 0 ? `&start=${Math.floor(seconds)}` : ''}`;
 ---
 
 <section
@@ -41,27 +40,19 @@ const embedUrl = (id: string, seconds: number) =>
     </header>
     <div class:list={['video-grid', { 'has-two': !!secondVideoId }]}>
       <div class="video-frame">
-        <iframe
-          src={embedUrl(videoId, start)}
-          title={`${title} — video de Immunotec`}
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+        <VideoPlayer videoId={videoId} title={title} start={start} />
       </div>
-      {secondVideoId && (
-        <div class="video-frame">
-          <iframe
-            src={embedUrl(secondVideoId, secondStart)}
-            title={secondTitle}
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
-      )}
+      {
+        secondVideoId && (
+          <div class="video-frame">
+            <VideoPlayer
+              videoId={secondVideoId}
+              title={secondTitle}
+              start={secondStart}
+            />
+          </div>
+        )
+      }
     </div>
   </div>
 </section>
@@ -112,7 +103,7 @@ const embedUrl = (id: string, seconds: number) =>
     background: #101a24;
     box-shadow: 0 18px 54px #18334318;
   }
-  .video-frame iframe {
+  .video-frame :global(iframe) {
     display: block;
     width: 100%;
     height: 100%;

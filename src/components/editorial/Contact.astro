@@ -8,6 +8,7 @@ interface Props {
   label?: string;
   section?: string;
   secondary?: boolean;
+  variant?: 'editorial' | 'hero' | 'buy';
 }
 const {
   product,
@@ -16,6 +17,7 @@ const {
   label = 'Consultar por WhatsApp',
   section = 'content',
   secondary = false,
+  variant = 'editorial',
 } = Astro.props;
 const defaultMessage =
   intent === 'opportunity'
@@ -30,7 +32,11 @@ const url = whatsappUrl(message);
 ---
 
 <a
-  class:list={['e-button', { secondary }]}
+  class:list={[
+    variant === 'buy' ? 'pd-buy' : variant === 'hero' ? 'btn' : 'e-button',
+    { secondary },
+  ]}
+  data-item-name={product}
   href={url}
   target="_blank"
   rel="noopener noreferrer"
@@ -42,6 +48,5 @@ const url = whatsappUrl(message);
   data-intent={intent === 'opportunity' ? 'opportunity' : 'product'}
   data-contact-type={intent === 'opportunity' ? 'recruitment' : 'product'}
 >
-  {label}
-  <span aria-hidden="true">↗</span>
+  <slot>{label}<span aria-hidden="true">↗</span></slot>
 </a>

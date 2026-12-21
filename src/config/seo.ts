@@ -14,8 +14,19 @@ export const indexablePaths = new Set([
   '/productos/immunotec-cafe/',
 ]);
 
-export function siteOrigin(value: string): string {
-  const url = new URL(value);
+export const indexing = true;
+
+export function canIndex(origin: string) {
+  const url = new URL(origin);
+  return (
+    indexing &&
+    url.protocol === 'https:' &&
+    !/(^|\.)(localhost|example)$|^127\.|^\[::1\]$/.test(url.hostname)
+  );
+}
+
+export function siteOrigin(value?: string): string {
+  const url = new URL(value || 'http://localhost:4321');
   if (
     !['https:', 'http:'].includes(url.protocol) ||
     url.username ||
@@ -123,43 +134,43 @@ export const productSEO: Record<
   { title: string; description: string }
 > = {
   'immunocal-original': {
-    title: 'Immunocal Original en Perú | Compra por WhatsApp',
+    title: 'Immunocal Original en Perú | Preparación y presentación',
     description:
-      'Conoce Immunocal Original, una proteína de suero con cisteína que tu cuerpo utiliza para producir glutatión, y consulta su preparación y disponibilidad por WhatsApp en Perú.',
+      'Consulta la presentación de Immunocal Original en Perú, su proteína de suero con cisteína, cómo prepararlo y su disponibilidad por WhatsApp.',
   },
   'immunocal-platinum': {
-    title: 'Immunocal Platinum en Perú | Proteína con un aporte extra',
+    title: 'Immunocal Platinum en Perú | Suero, minerales y creatina',
     description:
-      'Conoce Immunocal Platinum, que reúne la base de suero de Immunocal con minerales y creatina en una sola mezcla, y consulta disponibilidad por WhatsApp en Perú.',
+      'Explora la composición de Immunocal Platinum con proteína de suero, minerales y creatina. Consulta su preparación y disponibilidad en Perú.',
   },
   'immunocal-sport': {
     title: 'Immunocal Sport en Perú | Nutrición para tu entrenamiento',
     description:
-      'Conoce Immunocal Sport, una combinación de proteína de suero y Nitro Boost para acompañar tu alimentación deportiva, y consulta por WhatsApp en Perú.',
+      'Conoce los componentes de Immunocal Sport y Nitro Boost, cómo prepararlos y cómo consultar su disponibilidad en Perú por WhatsApp.',
   },
   'immunocal-optimizer': {
     title: 'Immunocal Optimizer en Perú | Tu complemento vegetal',
     description:
-      'Conoce Immunocal Optimizer, una mezcla de frutas y verduras que puedes añadir a tus bebidas, y consulta cómo prepararlo y pedirlo por WhatsApp en Perú.',
+      'Descubre la mezcla de frutas y verduras de Immunocal Optimizer. Revisa sus ingredientes y preparación y consulta disponibilidad en Perú.',
   },
   'immunocal-performance': {
     title: 'Optimizer Performance en Perú | Cafeína con sabor naranja',
     description:
-      'Conoce Optimizer Performance, una bebida de sabor naranja con cafeína vegetal, vitaminas C y B12 y selenio, y consulta su disponibilidad por WhatsApp en Perú.',
+      'Consulta los ingredientes de Optimizer Performance, bebida de naranja con cafeína vegetal, vitaminas C y B12 y selenio, y cómo pedirla en Perú.',
   },
   'immunocal-omega-gen-v': {
     title: 'Omega Gen V en Perú | Omega-3 para tu cuidado diario',
     description:
-      'Conoce Omega Gen V, una combinación en cápsulas con omega-3 y otros ingredientes, y consulta por WhatsApp cómo pedirlo en Perú.',
+      'Revisa los ingredientes y la presentación en cápsulas de Omega Gen V con omega-3. Consulta cómo pedirlo en Perú por WhatsApp.',
   },
   'immunocal-probio-3': {
     title: 'Probio 3+ en Perú | Atención a tu bienestar digestivo',
     description:
-      'Conoce Probio 3+, una fórmula con probióticos, prebiótico, arándano rojo y vitamina C, y consulta disponibilidad por WhatsApp en Perú.',
+      'Conoce la fórmula de Probio 3+ con probióticos, prebiótico, arándano rojo y vitamina C. Consulta su presentación y disponibilidad en Perú.',
   },
   'immunotec-cafe': {
-    title: 'Immunotec Café en Perú | Tu café, a tu manera',
+    title: 'Immunotec Café en Perú | Preparación e ingredientes',
     description:
-      'Disfruta Immunotec Café negro, con leche, frío o caliente, una mezcla con ganoderma y shiitake que preparas sin cafetera, y consulta por WhatsApp en Perú.',
+      'Descubre cómo preparar Immunotec Café con ganoderma y shiitake, frío o caliente, sin cafetera. Consulta disponibilidad en Perú por WhatsApp.',
   },
 };

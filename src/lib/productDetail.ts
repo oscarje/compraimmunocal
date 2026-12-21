@@ -28,7 +28,13 @@ export function initProductDetail(root: HTMLElement): void {
     large.replaceChildren(copy);
   };
   const select = (index: number, focus = false) => {
-    selected = (index + frames.length) % frames.length;
+    if (!frames.length) return;
+    const next = (index + frames.length) % frames.length;
+    if (next === selected) {
+      if (focus) thumbs[selected]?.focus();
+      return;
+    }
+    selected = next;
     frames.forEach((frame, i) => (frame.hidden = i !== selected));
     thumbs.forEach((thumb, i) =>
       thumb.setAttribute('aria-pressed', String(i === selected)),

@@ -26,7 +26,10 @@ import Contact from '../../components/editorial/Contact.astro';
     style="padding-top:25px"
   >
     <div class="e-wrap">
-      <div class="restored-product-grid" data-product-list>
+      <h2 class="sr-only">Presentaciones disponibles</h2><div
+        class="restored-product-grid"
+        data-product-list
+      >
         {products.map((product) => <ProductCard product={product} />)}
       </div>
     </div>

@@ -50,7 +50,7 @@ test('campaign attribution allows only approved identifier parameters', () => {
   );
   assert.deepEqual(
     campaignAttribution(
-      '?utm_content=hello%40example.com&utm_term=51999123456&utm_campaign=two%20words',
+      '?utm_source=contacto-943-205-979&utm_content=hello%40example.com&utm_term=51999123456&utm_campaign=two%20words',
     ),
     {},
   );

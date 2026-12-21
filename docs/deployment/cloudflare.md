@@ -4,27 +4,25 @@ Destino: **Cloudflare Pages**, salida estática SSG. No se ha creado ni desplega
 
 ## Preparar el build
 
-1. Completar `npm install` en un entorno con acceso a npm y Node compatible. La instalación en esta sesión falló por DNS; no hay lockfile. Confirmar la versión estable compatible de Astro 6, ejecutar controles y conservar el lockfile.
+1. Ejecutar `npm ci` con el archivo de bloqueo del repositorio.
 2. Ejecutar `npm run validate`, `npm run format:check` y `npm run test:e2e`. Corregir problemas reales antes de publicar.
 3. Configurar proyecto Pages con raíz este repositorio, preset Astro, comando `npm run build`, salida `dist`, Node 24 LTS (o versión compatible confirmada).
-4. Mantener todas las banderas apagadas en Preview y Production durante revisión. Las variables son de build; cambiarlas exige reconstruir el sitio. No colocar tokens en variables `PUBLIC_`.
-5. Configurar `PUBLIC_SITE_URL` con el dominio final HTTPS para canonical y sitemap. La dirección `.example` es un placeholder deliberado y debe sustituirse antes de publicar. No es un dominio existente del propietario.
+4. Omitir `PUBLIC_SITE_URL` en las compilaciones de revisión. Las variables son de build; cambiarlas exige reconstruir el sitio. No colocar tokens en variables `PUBLIC_`.
+5. Configurar `PUBLIC_SITE_URL` con el dominio final HTTPS para canonical y sitemap. Si se omite el origen, la vista previa usa localhost. El build indexable requiere HTTPS.
 
 ## Privacidad de la revisión
 
 `noindex`, robots y X-Robots-Tag impiden solicitar indexación, pero **no autentican ni hacen privado el sitio**. Antes de compartir una URL desplegada, protegerla con Cloudflare Access y una política explícita de usuarios/correos permitidos. Proteger tanto el dominio propio como los dominios `pages.dev` y de Preview; comprobar desde una sesión sin autorización que no se obtiene el contenido. Si la configuración del plan no permite proteger un alias, deshabilitar ese acceso o mantener la revisión en local.
 
-La primera revisión puede hacerse localmente en `127.0.0.1:4321`; no se abre a la red. Una publicación pública necesita un cambio deliberado de acceso y autorizaciones, además de banderas de indexación.
+La primera revisión puede hacerse localmente en `127.0.0.1:4321`; no se abre a la red. Una publicación pública necesita un cambio deliberado de acceso y autorizaciones.
 
 ## Variables públicas
 
 Ver `.env.example` y [matriz de autorizaciones](../compliance/authorization.md).
 
 - `PUBLIC_SITE_URL`: dominio canónico HTTPS, sin datos ni secretos.
-- `PUBLIC_COMMERCIAL_AUTHORIZED`: autorización documentada del sitio/actividad.
-- `PUBLIC_INDEXING_ENABLED`: permite indexar solo junto con la anterior.
-- `PUBLIC_CONSULTANT_NAME`: identidad visible validada.
-- `PUBLIC_WHATSAPP_ENABLED`, `PUBLIC_WHATSAPP_NUMBER`: requieren gates adicionales; número Perú, formato internacional.
+- El código activa la autorización comercial y la indexación. Sin origen HTTPS, la revisión conserva noindex.
+- WhatsApp usa el número público de `src/lib/helpers/contact.ts` y la identidad de `src/config/site.ts`.
 - `PUBLIC_OFFICIAL_STORE_ENABLED`, `PUBLIC_OFFICIAL_CONSULTANT_URL`: solo HTTPS `www.immunotec.com` y autorización.
 - `PUBLIC_ANALYTICS_ENABLED`, `PUBLIC_GTM_ID`, `PUBLIC_PRIVACY_APPROVED`: activación técnica sujeta a consentimiento.
 - `PUBLIC_GOOGLE_SITE_VERIFICATION`: token de verificación, no clave privada.
@@ -38,7 +36,7 @@ Registrar el dominio autorizado del propietario y asociarlo en Pages. Configurar
 
 Astro genera `robots.txt`; una integración `astro:build:done` genera `_headers` de acuerdo con las autorizaciones del build. En modo revisión se envía noindex y se permite rastrear el HTML para leer esa directiva; no se genera ni se anuncia un sitemap. La integración oficial se activa con la indexación y limita el sitemap a las rutas vigentes de contenido. Después de autorización e indexación explícita, regenerar y enviar `/sitemap-index.xml` a Search Console. No indexar páginas duplicadas de Preview; restringirlas por acceso y headers.
 
-Los headers incluyen nosniff, frame DENY y política de capacidades. Una CSP estricta con GTM requiere inventario real de destinos y tratamiento de scripts/JSON-LD; no se incluye una política genérica que rompa el consentimiento. Añadir una política probada al habilitar proveedores. Evaluar HSTS tras consolidar dominio/HTTPS.
+El build genera `dist/_headers` con CSP, hashes de los módulos en línea y orígenes de scripts permitidos. Verificar la cabecera efectiva al servir los archivos, en especial si el alojamiento transforma el HTML. Revisar los destinos de las etiquetas reales antes de activarlas.
 
 ## Lista antes de liberar acceso público
 

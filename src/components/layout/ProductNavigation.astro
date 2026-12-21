@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { ChevronDown, ArrowUpRight } from 'lucide-astro';
+import { ChevronDown, ArrowUpRight } from '@lucide/astro';
 const products = (await getCollection('products')).sort(
   (a, b) => a.data.order - b.data.order,
 );

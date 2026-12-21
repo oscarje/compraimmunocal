@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight } from 'lucide-astro';
+import { ArrowUpRight } from '@lucide/astro';
 import { heroSlides } from '../../data/heroSlides';
 import {
   heroSizes,
@@ -146,7 +146,22 @@ const slides = await Promise.all(
   </div>
   <div class="hero-controls" data-hero-controls hidden>
     <div class="container control-layout">
-      <div class="slide-indicators" aria-label="Seleccionar diapositiva">
+      <button
+        class="hero-playback"
+        type="button"
+        data-hero-playback
+        aria-label="Pausar reproducción automática"
+        ><span aria-hidden="true" data-pause-icon>Ⅱ</span><span
+          aria-hidden="true"
+          data-play-icon
+          hidden>▶</span
+        ></button
+      >
+      <div
+        role="group"
+        class="slide-indicators"
+        aria-label="Seleccionar diapositiva"
+      >
         {
           slides.map(({ slide }, index) => (
             <button
@@ -186,6 +201,7 @@ const slides = await Promise.all(
   }
   .hero-slide {
     grid-area: 1/1;
+    min-width: 0;
     position: relative;
     background: var(--hero-background);
     opacity: 0;
@@ -291,10 +307,6 @@ const slides = await Promise.all(
   }
   .campaign-actions :global(.btn.secondary:hover) {
     background: #ffffff80;
-  }
-  .campaign-actions :global(button:disabled) {
-    opacity: 0.65;
-    cursor: not-allowed;
   }
   .campaign-signature {
     display: block;
@@ -452,7 +464,9 @@ const slides = await Promise.all(
     }
     .campaign-actions :global(.btn) {
       flex: 1;
-      min-width: 170px;
+      min-width: min(100%, 170px);
+      white-space: normal;
+      text-align: center;
     }
     .campaign-signature {
       grid-row: 7;
@@ -467,7 +481,7 @@ const slides = await Promise.all(
       bottom: 18px;
     }
   }
-  @media (max-width: 380px) {
+  @media (max-width: 414px) {
     .campaign-actions {
       flex-direction: column;
     }
@@ -533,7 +547,8 @@ const slides = await Promise.all(
     }
     .campaign-copy h1,
     .campaign-copy h2 {
-      font-size: clamp(2.1rem, 7vw, 3rem);
+      font-size: clamp(1.85rem, 9vw, 3rem);
+      overflow-wrap: anywhere;
     }
     .campaign-subtitle {
       font-size: 1.6rem;
@@ -558,6 +573,14 @@ const slides = await Promise.all(
 </style>
 
 <style>
+  .hero-playback {
+    color: var(--hero-controls-color, var(--ink));
+    min-width: 36px;
+    min-height: 44px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
   .control-layout {
     display: flex;
     justify-content: center;
@@ -600,8 +623,8 @@ const slides = await Promise.all(
   }
   @media (max-width: 640px) {
     .slide-indicators {
-      gap: 9px;
-      width: min(100%, 350px);
+      gap: clamp(3px, 1vw, 9px);
+      width: min(calc(100% - 36px), 350px);
     }
     .slide-indicator {
       width: 34px;
@@ -615,14 +638,5 @@ const slides = await Promise.all(
     .indicator-line {
       transition: none;
     }
-  }
-</style>
-
-<style is:global>
-  html.hero-assets-js [data-hero-slider]:not([data-hero-ready]) .hero-stage,
-  html.hero-assets-js [data-hero-slider]:not([data-hero-ready]) .hero-controls {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
   }
 </style>

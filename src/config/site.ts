@@ -1,17 +1,14 @@
-import { siteOrigin } from './seo';
+import { canIndex, siteOrigin } from './seo';
+const url = siteOrigin(import.meta.env.PUBLIC_SITE_URL);
 const on = (value: unknown) => value === 'true';
 export const site = {
   name: 'Immunocal · Consultor independiente',
   locale: 'es-PE',
   currency: 'PEN',
   verified: '2026-11-09',
-  url: siteOrigin(
-    import.meta.env.PUBLIC_SITE_URL || 'https://consultores.example',
-  ),
-  commercial: on(import.meta.env.PUBLIC_COMMERCIAL_AUTHORIZED),
-  indexing:
-    on(import.meta.env.PUBLIC_COMMERCIAL_AUTHORIZED) &&
-    on(import.meta.env.PUBLIC_INDEXING_ENABLED),
+  url,
+  commercial: true,
+  indexing: canIndex(url),
   consultant: 'Hilda España',
   officialStore: on(import.meta.env.PUBLIC_OFFICIAL_STORE_ENABLED),
   officialUrl: import.meta.env.PUBLIC_OFFICIAL_CONSULTANT_URL || '',

@@ -677,3 +677,15 @@
 [hidden] {
   display: none !important;
 }
+@media (max-width: 980px) {
+  .e-nav nav.open a,
+  .e-nav nav.open button:not([hidden]) {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .e-nav nav.open {
+    overscroll-behavior: contain;
+    padding-inline: clamp(16px, 5vw, 32px);
+  }
+}

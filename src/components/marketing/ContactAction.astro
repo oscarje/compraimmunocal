@@ -1,6 +1,6 @@
 ---
-import { MessageCircle, ArrowUpRight } from 'lucide-astro';
-import { whatsappUrl } from '../../lib/helpers/contact';
+import { MessageCircle, ArrowUpRight } from '@lucide/astro';
+import Contact from '../editorial/Contact.astro';
 interface Props {
   label?: string;
   product?: string;
@@ -15,30 +15,16 @@ const {
   placement,
   secondary = false,
 } = Astro.props;
-const url = whatsappUrl(
-  `Hola, vi ${product} en su página. Quiero consultar el precio vigente, la disponibilidad y cómo puedo recibirlo.`,
-);
 ---
 
-<a
-  class:list={['btn', { secondary: secondary }]}
-  href={url}
-  target="_blank"
-  rel="noopener noreferrer"
-  data-event="whatsapp_click"
-  data-product-id={productId}
-  data-contact-type="product"
-  data-placement={placement}
+<Contact
+  variant="hero"
+  product={product}
+  slug={productId}
+  section={placement}
+  secondary={secondary}
 >
   <MessageCircle size={18} />
   {label}
   <ArrowUpRight size={17} />
-</a>
-<button
-  class:list={['btn', { secondary: secondary }]}
-  disabled
-  title="WhatsApp pendiente de habilitación"
->
-  <MessageCircle size={18} />
-  {label}
-</button>
+</Contact>

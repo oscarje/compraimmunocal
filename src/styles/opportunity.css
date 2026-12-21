@@ -426,8 +426,7 @@
 }
 @keyframes opp-arrive {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;

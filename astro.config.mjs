@@ -1,23 +1,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { indexablePaths, siteOrigin } from './src/config/seo.ts';
+import { canIndex, indexablePaths, siteOrigin } from './src/config/seo.ts';
 import tailwindcss from '@tailwindcss/vite';
 import { loadEnv } from 'vite';
-import { writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 const env = {
   ...loadEnv(process.env.NODE_ENV || 'production', process.cwd(), ''),
   ...process.env,
 };
-const approved =
-  env.PUBLIC_COMMERCIAL_AUTHORIZED === 'true' &&
-  env.PUBLIC_INDEXING_ENABLED === 'true';
-const site = siteOrigin(env.PUBLIC_SITE_URL || 'https://consultores.example');
-if (
-  approved &&
-  (!site.startsWith('https://') || new URL(site).hostname.endsWith('.example'))
-) {
-  throw new Error('La indexación requiere un dominio HTTPS real y autorizado.');
-}
+const site = siteOrigin(env.PUBLIC_SITE_URL);
+const approved = canIndex(site);
 export default defineConfig({
   site,
   output: 'static',
@@ -79,9 +72,22 @@ export default defineConfig({
       name: 'consultores-security-headers',
       hooks: {
         'astro:build:done': async ({ dir }) => {
+          // Astro can inline small modules. Permit only the exact build output.
+          const hashes = new Set();
+          for (const file of await readdir(dir, { recursive: true })) {
+            if (!file.endsWith('.html')) continue;
+            const html = await readFile(new URL(file, dir), 'utf8');
+            for (const [, code] of html.matchAll(
+              /<script type="module">([\s\S]*?)<\/script>/g,
+            )) {
+              hashes.add(
+                `'sha256-${createHash('sha256').update(code).digest('base64')}'`,
+              );
+            }
+          }
           await writeFile(
             new URL('_headers', dir),
-            `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n${approved ? '' : '  X-Robots-Tag: noindex, nofollow\n'}\n/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/images/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n`,
+            `/*\n  Content-Security-Policy: base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://www.youtube-nocookie.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; script-src 'self' ${[...hashes].join(' ')} https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://*.clarity.ms; upgrade-insecure-requests\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n${approved ? '' : '  X-Robots-Tag: noindex, nofollow\n'}\n/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/images/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n`,
           );
         },
       },

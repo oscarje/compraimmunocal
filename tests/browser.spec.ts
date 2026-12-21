@@ -272,3 +272,48 @@ test('cookie choices stay in a compact nonmodal panel and removed footer pages a
   expect(choice.analytics).toBe(false);
   expect(choice.marketing).toBe(false);
 });
+
+import { indexablePaths } from '../src/config/seo';
+for (const width of [320, 360, 375, 390, 414, 768, 1024, 1440, 1920]) {
+  test(`responsive routes at ${width}px`, async ({ page }) => {
+    test.setTimeout(120000);
+    await page.setViewportSize({ width, height: 900 });
+    await page.route('https://**/*', (route) => route.abort());
+    for (const path of [...indexablePaths, '/404']) {
+      await page.goto(path);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - innerWidth,
+        ),
+        path,
+      ).toBeLessThanOrEqual(1);
+      await expect(page.locator('iframe')).toHaveCount(0);
+      if (path === '/')
+        await expect(
+          page.locator(
+            '.hero-slide.is-active .campaign-actions [data-event="whatsapp_click"]',
+          ),
+        ).toHaveCount(1);
+    }
+  });
+}
+test('video activation preserves the start time and mobile contact avoids consent', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route('https://**/*', (route) => route.abort());
+  await page.goto('/productos/immunocal-original/');
+  await expect(page.locator('[data-mobile-buy]')).toBeHidden();
+  await page.getByRole('button', { name: 'Rechazar', exact: true }).click();
+  await page.locator('#preguntas').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-mobile-buy]')).toBeVisible();
+  const preview = page.locator('.video-preview').first();
+  await preview.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.video-frame iframe')).toHaveAttribute(
+    'src',
+    /start=14/,
+  );
+});

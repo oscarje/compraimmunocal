@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { ArrowLeft, ArrowRight } from 'lucide-astro';
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import ProductCard from '../products/ProductCard.astro';
 interface Props {
   products: CollectionEntry<'products'>[];
@@ -33,6 +33,7 @@ const { products } = Astro.props;
         hidden><ArrowLeft size={22} /></button
       ><div
         class="product-track"
+        role="group"
         data-product-list
         tabindex="0"
         aria-label="Productos: desplázate horizontalmente"
@@ -62,6 +63,7 @@ const { products } = Astro.props;
     let focused = false;
     let hovered = false;
     let interacting = false;
+    let visible = false;
     const stop = () => {
       window.clearTimeout(timer);
       timer = undefined;
@@ -80,6 +82,7 @@ const { products } = Astro.props;
     const schedule = () => {
       stop();
       if (
+        visible &&
         !motion.matches &&
         !focused &&
         !hovered &&
@@ -137,6 +140,10 @@ const { products } = Astro.props;
       interacting = false;
       schedule();
     });
+    new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      schedule();
+    }).observe(root);
     document.addEventListener('visibilitychange', schedule);
     motion.addEventListener('change', schedule);
     schedule();

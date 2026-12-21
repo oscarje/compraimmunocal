@@ -39,11 +39,7 @@ const links = [
 ---
 
 <!doctype html>
-<html
-  lang="es-PE"
-  data-type="product"
-  class:list={{ 'hero-assets-js': pageType === 'home' }}
->
+<html lang="es-PE" data-type={pageType}>
   <head
     ><SEOHead
       title={title}
@@ -59,7 +55,7 @@ const links = [
       as="font"
       type="font/woff2"
       crossorigin
-    /><slot name="head" /><meta name="page-type" content="product" /><meta
+    /><slot name="head" /><meta name="page-type" content={pageType} /><meta
       name="site-kind"
       content="other"
     /></head
@@ -133,18 +129,27 @@ const links = [
         </div>
       </div>
     </footer>
-    <CookieConsent /><AnalyticsScripts pageType={pageType} />
+    {
+      site.analytics && site.privacyApproved && (
+        <Fragment>
+          <CookieConsent />
+          <AnalyticsScripts pageType={pageType} />
+        </Fragment>
+      )
+    }
     <script>
       const toggle = document.querySelector<HTMLButtonElement>('.e-menu');
       const nav = document.querySelector<HTMLElement>('#navigation');
       function closeMenu() {
         toggle?.setAttribute('aria-expanded', 'false');
+        toggle?.setAttribute('aria-label', 'Abrir menú');
         nav?.classList.remove('open');
         nav?.dispatchEvent(new Event('navigation:close'));
       }
       toggle?.addEventListener('click', () => {
         const open = toggle.getAttribute('aria-expanded') !== 'true';
         toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
         nav?.classList.toggle('open', open);
       });
       document.addEventListener('keydown', (e) => {
@@ -159,6 +164,15 @@ const links = [
       nav
         ?.querySelectorAll('a')
         .forEach((a) => a.addEventListener('click', closeMenu));
+      document.addEventListener('click', (event) => {
+        if (
+          event.target instanceof Node &&
+          !nav?.contains(event.target) &&
+          !toggle?.contains(event.target) &&
+          nav?.classList.contains('open')
+        )
+          closeMenu();
+      });
       if (toggle) toggle.disabled = false;
     </script>
   </body>

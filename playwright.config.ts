@@ -11,8 +11,6 @@ export default defineConfig({
       PUBLIC_ANALYTICS_ENABLED: 'true',
       PUBLIC_PRIVACY_APPROVED: 'true',
       PUBLIC_GTM_ID: 'GTM-TEST123',
-      PUBLIC_COMMERCIAL_AUTHORIZED: 'false',
-      PUBLIC_WHATSAPP_ENABLED: 'false',
       PUBLIC_OFFICIAL_STORE_ENABLED: 'false',
     },
   },

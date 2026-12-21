@@ -1,5 +1,5 @@
 ---
-import { whatsappUrl } from '../../lib/helpers/contact';
+import Contact from '../editorial/Contact.astro';
 interface Props {
   name: string;
   id: string;
@@ -13,22 +13,14 @@ const {
   label = 'Comprar por WhatsApp',
 } = Astro.props;
 const message = `Hola, me interesa ${name}. ¿Me confirmas el precio y la disponibilidad para hacer mi pedido?`;
-const href = whatsappUrl(message);
 ---
 
-<a
-  class="pd-buy"
-  href={href}
-  target="_blank"
-  rel="noopener noreferrer"
-  data-event="whatsapp_click"
-  data-product-id={id}
-  data-product-slug={id}
-  data-item-name={name}
-  data-placement={placement}
-  data-source-section={placement}
-  data-intent="product"
-  data-contact-type="product"
+<Contact
+  variant="buy"
+  product={name}
+  message={message}
+  slug={id}
+  section={placement}
 >
   <svg
     viewBox="0 0 24 24"
@@ -42,4 +34,4 @@ const href = whatsappUrl(message);
     ></path>
   </svg>
   {label}
-</a>
+</Contact>

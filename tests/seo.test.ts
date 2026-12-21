@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  canIndex,
   canonicalUrl,
   siteOrigin,
   serializeSchema,
@@ -80,4 +81,10 @@ test('only current editorial routes are indexable and every product has unique m
     );
     assert.ok(metadata.title.length <= 65);
   }
+});
+
+test('HTTPS sites are indexed automatically, local previews are excluded', () => {
+  assert.equal(canIndex('https://site.test'), true);
+  assert.equal(canIndex(siteOrigin()), false);
+  assert.equal(canIndex('https://localhost'), false);
 });

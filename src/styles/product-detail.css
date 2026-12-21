@@ -704,7 +704,23 @@
     padding-inline: 20px;
     font-size: 13px;
   }
+  body:has(#consent-banner:not([hidden]), #navigation.open, dialog[open])
+    .pd-mobile-buy {
+    display: none;
+  }
+  html:has(.pd-mobile-buy) {
+    scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
   body:has(.pd-mobile-buy) {
     padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
+}
+.pd-faq-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--pd-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

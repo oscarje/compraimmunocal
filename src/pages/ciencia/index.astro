@@ -5,12 +5,12 @@ import {
   ShieldCheck,
   RefreshCw,
   HeartPulse,
-  Waves,
+  WavesHorizontal,
   ArrowUpRight,
   Leaf,
   Microscope,
   FlaskConical,
-} from 'lucide-astro';
+} from '@lucide/astro';
 import cellular from '../../../public/images/ciencia/celula-transparente.webp';
 import Layout from '../../layouts/EditorialLayout.astro';
 import VideoSection from '../../components/media/VideoSection.astro';
@@ -176,9 +176,11 @@ const patentRecords = [
           </div>
           <div class="sc-benefit">
             <div class="sc-benefit-heading">
-              <Waves size={23} stroke-width={1.4} aria-hidden="true" /><h2>
-                Ayuda a eliminar sustancias
-              </h2>
+              <WavesHorizontal
+                size={23}
+                stroke-width={1.4}
+                aria-hidden="true"
+              /><h2>Ayuda a eliminar sustancias</h2>
             </div><p>
               Participa en procesos que permiten transformar y eliminar ciertos
               compuestos del organismo.
@@ -377,7 +379,7 @@ const patentRecords = [
                       />
                     </>
                   </div>
-                  <h4>{record.title}</h4>
+                  <h3>{record.title}</h3>
                   <div class="sc-patent-item-meta">
                     <span>PATENTE: {record.id}</span>
                   </div>
