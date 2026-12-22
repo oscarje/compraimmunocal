@@ -11,6 +11,18 @@ const env = {
 };
 const site = siteOrigin(env.PUBLIC_SITE_URL);
 const approved = canIndex(site);
+if (approved && process.argv.includes('build')) {
+  const missing = ['PUBLIC_ANALYTICS_ENABLED', 'PUBLIC_PRIVACY_APPROVED'].filter(
+    (key) => env[key] !== 'true',
+  );
+  if (!/^GTM-[A-Z0-9]+$/.test(env.PUBLIC_GTM_ID?.trim() || ''))
+    missing.push('PUBLIC_GTM_ID');
+  if (missing.length)
+    console.warn(
+      `[GTM] Analítica desactivada o incompleta. Revisa las variables de compilación en Cloudflare: ${missing.join(', ')}.`,
+    );
+  else console.log('[GTM] Configuración lista. La carga requiere consentimiento.');
+}
 export default defineConfig({
   site,
   output: 'static',
