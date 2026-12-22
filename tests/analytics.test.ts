@@ -65,9 +65,9 @@ async function fixture(
       querySelector: (selector: string) => {
         if (selector === '#analytics-config')
           return {
+            content: 'GTM-TEST123',
             dataset: {
               enabled: String(enabled),
-              gtm: 'GTM-TEST123',
               pageType: 'product',
             },
           };
@@ -184,7 +184,10 @@ test('analytics consent loads GTM once, tracks one page, sanitizes URL and separ
   const f = await fixture();
   f.consent(true, false);
   f.consent(true, false);
-  assert.equal(f.requested.length, 1);
+  assert.deepEqual(f.requested, [
+    'https://www.googletagmanager.com/gtm.js?id=GTM-TEST123',
+  ]);
+  assert.equal(f.events().filter((e) => e.event === 'gtm.js').length, 1);
   assert.equal(f.events().filter((e) => e.event === 'page_view').length, 1);
   assert.equal(f.events().filter((e) => e.event === 'view_item').length, 1);
   const view = f.events().find((e) => e.event === 'page_view')!;
@@ -357,4 +360,54 @@ test('internal visits preserve sanitized attribution and one event per gallery s
       ?.image_index,
     3,
   );
+});
+
+test('GTM import routes consented events once to the requested GA4 stream', async () => {
+  const { containerVersion: container } = JSON.parse(
+    await readFile(
+      new URL('../docs/analytics/GTM-K3GTTVRT.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  assert.equal(container.container.publicId, 'GTM-K3GTTVRT');
+  assert.equal(container.tag.length, 2);
+  const [config, events] = container.tag;
+  for (const tag of container.tag) {
+    assert.equal(tag.parameter[0].value, 'G-TQ6SQJ9NSJ');
+    assert.equal(
+      tag.consentSettings.consentType.list[0].value,
+      'analytics_storage',
+    );
+  }
+  assert.equal(config.parameter[1].list[0].map[0].value, 'send_page_view');
+  assert.equal(config.parameter[1].list[0].map[1].value, 'false');
+  assert.equal(events.parameter[1].value, '{{Event}}');
+  const names = new Set(
+    container.variable.map((v: { name: string }) => v.name),
+  );
+  for (const [, name] of JSON.stringify(container.tag).matchAll(
+    /{{(DLV - [a-z_]+)}}/g,
+  ))
+    assert.ok(names.has(name));
+  const [ready, allowed] = container.trigger;
+  assert.equal(
+    ready.customEventFilter[0].parameter[1].value,
+    'analytics_ready',
+  );
+  const filter = new RegExp(allowed.customEventFilter[0].parameter[1].value);
+  const f = await fixture();
+  f.consent(true, false);
+  f.consent(true, false);
+  f.click();
+  const forwarded = f.events().filter((e) => filter.test(String(e.event)));
+  for (const name of ['page_view', 'view_item', 'whatsapp_click'])
+    assert.equal(forwarded.filter((e) => e.event === name).length, 1);
+  for (const name of [
+    'analytics_ready',
+    'consent_updated',
+    'gtm.js',
+    'purchase',
+    'generate_lead',
+  ])
+    assert.equal(filter.test(name), false);
 });

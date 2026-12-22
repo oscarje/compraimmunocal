@@ -6,14 +6,14 @@ interface Props {
 const { pageType = 'information' } = Astro.props;
 ---
 
-<div
+<meta
+  name="gtm-container"
+  content={site.gtm}
   id="analytics-config"
-  hidden
   data-enabled={String(site.analytics && site.privacyApproved)}
-  data-gtm={site.gtm}
   data-page-type={pageType}
->
-</div>
+/>
+
 <script>
   import '../../lib/analytics/client';
 </script>

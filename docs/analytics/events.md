@@ -33,7 +33,7 @@ Se conservan los emisores compatibles `product_finder_select`, `contact_intent_c
 
 Cada evento lleva ruta, ubicación y referencia saneadas, tipo de página, producto de la ficha cuando corresponde, y atribución UTM autorizada. Los parámetros de sección y atención se restablecen para no heredar valores del evento anterior. No se recopilan textos de formularios, teclas, coordenadas del puntero, correos, teléfonos ni mensajes.
 
-`analytics_ready`, `consent_updated` y `consented_container_load` son señales técnicas para GTM, excluidas de los informes de negocio. GA4 y Clarity se activan con `analytics_ready` y el permiso `analytics_storage`; marketing por sí solo no autoriza estadísticas. Al retirar el permiso se detienen los contadores y el banner recarga para terminar los proveedores cargados.
+`analytics_ready`, `consent_updated` y `gtm.js` son señales técnicas para GTM, excluidas de los informes de negocio. GA4 y Clarity se activan con `analytics_ready` y el permiso `analytics_storage`; marketing por sí solo no autoriza estadísticas. Al retirar el permiso se detienen los contadores y el banner recarga para terminar los proveedores cargados.
 
 La atención se limita al documento visible y enfocado, con actividad durante los últimos 60 segundos; no equivale a lectura demostrada. Las secciones simultáneas pueden solaparse. Las impresiones se deduplican por producto y ubicación por documento. El muestreo, el rechazo de consentimiento, bloqueadores y la salida del navegador pueden producir pérdida de datos.
 

@@ -40,8 +40,13 @@ const links = [
 
 <!doctype html>
 <html lang="es-PE" data-type={pageType}>
-  <head
-    ><SEOHead
+  <head>
+    {
+      site.analytics && site.privacyApproved && (
+        <AnalyticsScripts pageType={pageType} />
+      )
+    }
+    <SEOHead
       title={title}
       description={description}
       noindex={noindex}
@@ -129,14 +134,7 @@ const links = [
         </div>
       </div>
     </footer>
-    {
-      site.analytics && site.privacyApproved && (
-        <Fragment>
-          <CookieConsent />
-          <AnalyticsScripts pageType={pageType} />
-        </Fragment>
-      )
-    }
+    {site.analytics && site.privacyApproved && <CookieConsent />}
     <script>
       const toggle = document.querySelector<HTMLButtonElement>('.e-menu');
       const nav = document.querySelector<HTMLElement>('#navigation');

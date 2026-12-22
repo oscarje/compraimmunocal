@@ -1,6 +1,6 @@
 # Conectar las estadísticas de la web
 
-La instrumentación está implementada. Para recibir datos faltan las cuentas, los identificadores y la publicación de las etiquetas. La web no incorpora credenciales ni crea cuentas automáticamente.
+La configuración de ImmunoBienestar está preparada para importar y probar en Google Tag Manager. Para recibir datos hay que publicar las etiquetas y desplegar la web con la analítica habilitada.
 
 ## Qué podrás consultar
 
@@ -18,6 +18,12 @@ La instrumentación está implementada. Para recibir datos faltan las cuentas, l
 | ¿Dónde hacen clic y qué problemas encuentran?    | Mapas de calor y grabaciones cuando conectes Clarity                     | Clarity                                 |
 
 GA4 añade sus informes de sesiones, usuarios, dispositivos, navegadores y ubicación aproximada según su configuración. Atención es una estimación de visibilidad y actividad, no seguimiento de ojos ni una prueba de lectura. Las visitas anteriores a la conexión no se recuperan.
+
+## Importación para ImmunoBienestar
+
+El archivo [GTM-K3GTTVRT.json](GTM-K3GTTVRT.json) configura la propiedad G-TQ6SQJ9NSJ. En el contenedor GTM-K3GTTVRT, abre Administrar → Importar contenedor y selecciona un espacio de trabajo nuevo. Elige Combinar y revisa las diferencias antes de confirmar. Si ya hay etiquetas para este flujo, comprueba que no se activen dos veces. La importación sustituye los pasos manuales de creación de variables, activadores y etiquetas de las secciones 2 y 3.
+
+En Vista previa, acepta la analítica y visita dos fichas distintas. Verifica en DebugView una vista por página y un evento whatsapp_click por pulsación. Revisa product_id en el botón de compra de cada ficha. Usa solo whatsapp_click como evento clave de contacto. Publica el contenedor una vez comprobado el resultado.
 
 ## 1. Crear GA4
 
@@ -68,7 +74,7 @@ En **Activadores**, crea dos activadores de tipo **Evento personalizado**:
 ^(page_view|view_item_list|select_item|view_item|video_play|business_contact_click|product_impression|page_attention|section_view|section_attention|scroll_depth|product_gallery_select|product_gallery_zoom|product_detail_open|navigation_click|hero_cta_click|hero_slide_select|product_finder_select|contact_intent_click|product_contact_click|official_store_click|whatsapp_click|recruitment_page_view|recruitment_cta_click|business_opportunity_cta_click|business_opportunity_secondary_cta_click)$
 ```
 
-No envíes `consent_updated`, `analytics_ready` ni `consented_container_load` a GA4 como eventos de negocio.
+No envíes `consent_updated`, `analytics_ready` ni `gtm.js` a GA4 como eventos de negocio.
 
 ## 3. Crear las dos etiquetas de Google
 
@@ -110,13 +116,13 @@ El cargador es solo GTM: no instales otro script de Clarity en Astro. Fuentes: [
 En `.env` local y en las variables de **Production** del alojamiento —por ejemplo Cloudflare Pages— configura:
 
 ```dotenv
-PUBLIC_SITE_URL=https://TU-DOMINIO-REAL
-PUBLIC_GTM_ID=GTM-TUCONTENEDOR
+PUBLIC_SITE_URL=https://immunobienestar.com
+PUBLIC_GTM_ID=GTM-K3GTTVRT
 PUBLIC_ANALYTICS_ENABLED=true
 PUBLIC_PRIVACY_APPROVED=true
 ```
 
-Los identificadores `G-…` y Clarity se configuran en GTM; el código solo necesita `GTM-…`. Los valores mostrados son ejemplos y deben sustituirse. Mantén apagada la analítica de Preview si no quieres mezclar tus pruebas con las visitas reales.
+Los identificadores `G-…` y Clarity se configuran en GTM; el código solo necesita `GTM-…`. El contenedor se carga una sola vez después del consentimiento. No añadas otra instalación de GTM. Mantén apagada la analítica de Preview si no quieres mezclar tus pruebas con las visitas reales.
 
 Comprueba primero las variables con `npm run analytics:check`. Este comando detecta campos pendientes sin mostrar credenciales y no verifica recepción en Google.
 

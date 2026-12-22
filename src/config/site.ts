@@ -15,7 +15,7 @@ export const site = {
   leads: on(import.meta.env.PUBLIC_LEAD_FORM_ENABLED),
   privacyApproved: on(import.meta.env.PUBLIC_PRIVACY_APPROVED),
   analytics: on(import.meta.env.PUBLIC_ANALYTICS_ENABLED),
-  gtm: import.meta.env.PUBLIC_GTM_ID || '',
+  gtm: import.meta.env.PUBLIC_GTM_ID || 'GTM-K3GTTVRT',
   verification: import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '',
 };
 export const sources = {

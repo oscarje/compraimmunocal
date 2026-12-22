@@ -15,7 +15,7 @@ declare global {
     dataLayer: unknown[];
   }
 }
-const config = document.querySelector<HTMLElement>('#analytics-config');
+const config = document.querySelector<HTMLMetaElement>('#analytics-config');
 const enabled = config?.dataset.enabled === 'true';
 let consent: Consent | null = null;
 let loaded = false;
@@ -141,17 +141,17 @@ function applyConsent(value: Consent | null) {
     enabled &&
     (value?.analytics || value?.marketing) &&
     !loaded &&
-    /^GTM-[A-Z0-9]+$/.test(config?.dataset.gtm || '')
+    /^GTM-[A-Z0-9]+$/.test(config?.content || '')
   ) {
     loaded = true;
-    // Deliberately no gtm.js event: standard All Pages tags must not fire a second GA4 page_view.
+    // Start the GTM container only after consent. GA4 receives page_view separately.
     window.dataLayer.push({
       'gtm.start': Date.now(),
-      event: 'consented_container_load',
+      event: 'gtm.js',
     });
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtm.js?id=${config?.dataset.gtm}`;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${config?.content}`;
     script.id = 'consultores-gtm';
     document.head.append(script);
   }
